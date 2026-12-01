@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PANTHEON - Livro de Regras do Sistema</title>
-<link rel="icon" type="image/svg+xml" href="../image/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../image/favicon.svg">
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -139,16 +139,16 @@
 
     /* Mystical background particles simulation */
     .mystic-bg {
-  background:
-    radial-gradient(1px 1px at 20px 30px, rgba(214, 158, 46, 0.3), rgba(0, 0, 0, 0)),
-    radial-gradient(1px 1px at 40px 70px, rgba(255, 255, 255, 0.15), rgba(0, 0, 0, 0)),
-    radial-gradient(2px 2px at 90px 40px, rgba(147, 51, 234, 0.2), rgba(0, 0, 0, 0)),
-    radial-gradient(1px 1px at 160px 120px, rgba(214, 158, 46, 0.2), rgba(0, 0, 0, 0));
+      background:
+        radial-gradient(1px 1px at 20px 30px, rgba(214, 158, 46, 0.3), rgba(0, 0, 0, 0)),
+        radial-gradient(1px 1px at 40px 70px, rgba(255, 255, 255, 0.15), rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 90px 40px, rgba(147, 51, 234, 0.2), rgba(0, 0, 0, 0)),
+        radial-gradient(1px 1px at 160px 120px, rgba(214, 158, 46, 0.2), rgba(0, 0, 0, 0));
 
-  background-color: #090807;
-  background-repeat: repeat;
-  background-size: 200px 200px;
-}
+      background-color: #090807;
+      background-repeat: repeat;
+      background-size: 200px 200px;
+    }
   </style>
 </head>
 
@@ -158,6 +158,10 @@
   <header class="border-b-2 border-gold-600/60 bg-parchment-dark/90 sticky top-0 z-40 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row justify-between items-center gap-3">
       <div class="flex items-center space-x-3">
+        <a href="../index.html"
+          class="px-3 py-1.5 rounded bg-stone-900 border border-stone-700 hover:border-gold-500 text-xs font-cinzel text-stone-300">
+          ← Início
+        </a>
         <i class="fa-solid fa-ankh text-gold-500 text-3xl glow-gold"></i>
         <div>
           <h1 class="font-decorative text-2xl md:text-3xl text-gold-400 tracking-wider glow-gold">PANTHEON</h1>
@@ -216,7 +220,8 @@
           <i class="fa-solid fa-circle-info"></i> Regra de Ouro
         </h3>
         <p class="leading-relaxed">
-          Em geral as ações costumam utilizar <strong class="text-stone-200">2 Atributos</strong> (Atributo A + Atributo B). A soma dos
+          Em geral as ações costumam utilizar <strong class="text-stone-200">2 Atributos</strong> (Atributo A + Atributo
+          B). A soma dos
           dois determina a quantidade de d20s.
         </p>
         <p class="leading-relaxed border-t border-stone-800 pt-2">
@@ -445,7 +450,8 @@
                   <td class="py-2.5 px-4 font-bold text-red-400 text-xs">Defesa</td>
                   <td class="py-2.5 px-4 font-semibold text-stone-200">Defender / Aparar Golpe</td>
                   <td class="py-2.5 px-4 font-mono text-gold-300 text-xs">Vigor + Percepção</td>
-                  <td class="py-2.5 px-4 text-xs">Resistência física para absorver impacto combinada com a leitura rápida do ataque.</td>
+                  <td class="py-2.5 px-4 text-xs">Resistência física para absorver impacto combinada com a leitura
+                    rápida do ataque.</td>
                 </tr>
                 <tr class="hover:bg-stone-900/40">
                   <td class="py-2.5 px-4 font-bold text-red-400 text-xs">Defesa</td>
@@ -463,31 +469,36 @@
                   <td class="py-2.5 px-4 font-bold text-emerald-400 text-xs">Exploração</td>
                   <td class="py-2.5 px-4 font-semibold text-stone-200">Furtividade & Ocultação</td>
                   <td class="py-2.5 px-4 font-mono text-gold-300 text-xs">Destreza + Percepção</td>
-                  <td class="py-2.5 px-4 text-xs">Mover-se em silêncio notando e aproveitando os pontos cegos do ambiente.</td>
+                  <td class="py-2.5 px-4 text-xs">Mover-se em silêncio notando e aproveitando os pontos cegos do
+                    ambiente.</td>
                 </tr>
                 <tr class="hover:bg-stone-900/40">
                   <td class="py-2.5 px-4 font-bold text-emerald-400 text-xs">Exploração</td>
                   <td class="py-2.5 px-4 font-semibold text-stone-200">Perceber Perigo / Armadilha</td>
                   <td class="py-2.5 px-4 font-mono text-gold-300 text-xs">Percepção + Destreza</td>
-                  <td class="py-2.5 px-4 text-xs">Instinto ambiental apurado com capacidade de reação corporal imediata.</td>
+                  <td class="py-2.5 px-4 text-xs">Instinto ambiental apurado com capacidade de reação corporal imediata.
+                  </td>
                 </tr>
                 <tr class="hover:bg-stone-900/40">
                   <td class="py-2.5 px-4 font-bold text-purple-400 text-xs">Mental</td>
                   <td class="py-2.5 px-4 font-semibold text-stone-200">Investigar Pistas / Cena</td>
                   <td class="py-2.5 px-4 font-mono text-gold-300 text-xs">Erudição + Percepção</td>
-                  <td class="py-2.5 px-4 text-xs">Análise técnica e deduções lógicas cruzadas com observação detalhada.</td>
+                  <td class="py-2.5 px-4 text-xs">Análise técnica e deduções lógicas cruzadas com observação detalhada.
+                  </td>
                 </tr>
                 <tr class="hover:bg-stone-900/40">
                   <td class="py-2.5 px-4 font-bold text-amber-400 text-xs">Social</td>
                   <td class="py-2.5 px-4 font-semibold text-stone-200">Persuasão & Negociação</td>
                   <td class="py-2.5 px-4 font-mono text-gold-300 text-xs">Autoridade + Percepção</td>
-                  <td class="py-2.5 px-4 text-xs">Imposição de presença social combinada com a leitura emocional do interlocutor.</td>
+                  <td class="py-2.5 px-4 text-xs">Imposição de presença social combinada com a leitura emocional do
+                    interlocutor.</td>
                 </tr>
                 <tr class="hover:bg-stone-900/40">
                   <td class="py-2.5 px-4 font-bold text-amber-400 text-xs">Social</td>
                   <td class="py-2.5 px-4 font-semibold text-stone-200">Intimidação Moral</td>
                   <td class="py-2.5 px-4 font-mono text-gold-300 text-xs">Autoridade + Ímpeto</td>
-                  <td class="py-2.5 px-4 text-xs">Projeção da firmeza da alma e imposição de comando sobre o oponente.</td>
+                  <td class="py-2.5 px-4 text-xs">Projeção da firmeza da alma e imposição de comando sobre o oponente.
+                  </td>
                 </tr>
                 <tr class="hover:bg-stone-900/40">
                   <td class="py-2.5 px-4 font-bold text-indigo-400 text-xs">Espiritual</td>
@@ -521,7 +532,8 @@
             <!-- Pausa Curta -->
             <div class="bg-stone-950/90 border border-amber-900/60 p-4 rounded-lg space-y-2">
               <div class="flex items-center gap-2 border-b border-stone-800 pb-2">
-                <div class="w-7 h-7 rounded bg-amber-950 border border-amber-600 flex items-center justify-center text-amber-400 text-xs">
+                <div
+                  class="w-7 h-7 rounded bg-amber-950 border border-amber-600 flex items-center justify-center text-amber-400 text-xs">
                   <i class="fa-solid fa-clock"></i>
                 </div>
                 <h4 class="font-cinzel font-bold text-amber-400 text-xs">1. Pausa Curta (15–30 min)</h4>
@@ -532,13 +544,17 @@
               <div class="space-y-1.5 border-t border-stone-900 pt-2 text-[11px]">
                 <div class="bg-stone-900 p-2 rounded border border-stone-800 space-y-1">
                   <strong class="text-emerald-400 font-cinzel block text-[10px]">Com Ração / Água:</strong>
-                  <div class="text-stone-300">• <strong>PE-F:</strong> Recupera <span class="text-gold-400 font-mono font-bold">1d6 + Vigor</span></div>
-                  <div class="text-stone-300">• <strong>PE-M:</strong> Recupera <span class="text-sky-400 font-mono font-bold">1d6 + Ímpeto</span></div>
+                  <div class="text-stone-300">• <strong>PE-F:</strong> Recupera <span
+                      class="text-gold-400 font-mono font-bold">1d6 + Vigor</span></div>
+                  <div class="text-stone-300">• <strong>PE-M:</strong> Recupera <span
+                      class="text-sky-400 font-mono font-bold">1d6 + Ímpeto</span></div>
                 </div>
                 <div class="bg-stone-900 p-2 rounded border border-stone-800 space-y-1">
                   <strong class="text-amber-400 font-cinzel block text-[10px]">Sem Ração / Água:</strong>
-                  <div class="text-stone-300">• <strong>PE-F:</strong> Recupera <span class="text-gold-400 font-mono font-bold">1d4</span></div>
-                  <div class="text-stone-300">• <strong>PE-M:</strong> Recupera <span class="text-sky-400 font-mono font-bold">1d4</span></div>
+                  <div class="text-stone-300">• <strong>PE-F:</strong> Recupera <span
+                      class="text-gold-400 font-mono font-bold">1d4</span></div>
+                  <div class="text-stone-300">• <strong>PE-M:</strong> Recupera <span
+                      class="text-sky-400 font-mono font-bold">1d4</span></div>
                 </div>
                 <p class="text-stone-500 text-[10px] italic">
                   *Não cura HP nem SAN sem auxílio médico ou espiritual.
@@ -549,7 +565,8 @@
             <!-- Descanso Longo -->
             <div class="bg-stone-950/90 border border-sky-900/60 p-4 rounded-lg space-y-2">
               <div class="flex items-center gap-2 border-b border-stone-800 pb-2">
-                <div class="w-7 h-7 rounded bg-sky-950 border border-sky-600 flex items-center justify-center text-sky-400 text-xs">
+                <div
+                  class="w-7 h-7 rounded bg-sky-950 border border-sky-600 flex items-center justify-center text-sky-400 text-xs">
                   <i class="fa-solid fa-bed"></i>
                 </div>
                 <h4 class="font-cinzel font-bold text-sky-400 text-xs">2. Descanso Longo (8 Horas)</h4>
@@ -558,17 +575,24 @@
                 Noite inteira de sono contínuo (mínimo de 6h de sono real) em local seguro ou acampamento.
               </p>
               <ul class="text-stone-300 space-y-1 border-t border-stone-900 pt-2 text-[11px]">
-                <li><strong class="text-sky-300">Esforço:</strong> Restaura <span class="text-gold-400 font-bold">100% do PE-F e PE-M</span>.</li>
-                <li><strong class="text-red-400">HP (Seguro / Estalagem):</strong> Recupera <span class="text-gold-400 font-mono font-bold">1d6 + (Vigor × 2)</span>.</li>
-                <li><strong class="text-amber-400">HP (Inóspito / Precário):</strong> Recupera <span class="text-gold-400 font-mono font-bold">1d4 + Vigor</span>.</li>
-                <li><strong class="text-purple-400">SAN:</strong> Recupera <span class="text-purple-300 font-mono font-bold">1 + Ímpeto</span> (ou <span class="text-purple-300 font-mono font-bold">1 + [Ímpeto × 2]</span> se houver conforto e refeição).</li>
+                <li><strong class="text-sky-300">Esforço:</strong> Restaura <span class="text-gold-400 font-bold">100%
+                    do PE-F e PE-M</span>.</li>
+                <li><strong class="text-red-400">HP (Seguro / Estalagem):</strong> Recupera <span
+                    class="text-gold-400 font-mono font-bold">1d6 + (Vigor × 2)</span>.</li>
+                <li><strong class="text-amber-400">HP (Inóspito / Precário):</strong> Recupera <span
+                    class="text-gold-400 font-mono font-bold">1d4 + Vigor</span>.</li>
+                <li><strong class="text-purple-400">SAN:</strong> Recupera <span
+                    class="text-purple-300 font-mono font-bold">1 + Ímpeto</span> (ou <span
+                    class="text-purple-300 font-mono font-bold">1 + [Ímpeto × 2]</span> se houver conforto e refeição).
+                </li>
               </ul>
             </div>
 
             <!-- Sono Interrompido -->
             <div class="bg-stone-950/90 border border-red-900/60 p-4 rounded-lg space-y-2">
               <div class="flex items-center gap-2 border-b border-stone-800 pb-2">
-                <div class="w-7 h-7 rounded bg-red-950 border border-red-600 flex items-center justify-center text-red-400 text-xs">
+                <div
+                  class="w-7 h-7 rounded bg-red-950 border border-red-600 flex items-center justify-center text-red-400 text-xs">
                   <i class="fa-solid fa-triangle-exclamation"></i>
                 </div>
                 <h4 class="font-cinzel font-bold text-red-400 text-xs">3. Sono Parcial (4–6h)</h4>
@@ -577,10 +601,15 @@
                 Acampamento emboscado, perigo iminente ou turnos de vigília sob extrema ameaça.
               </p>
               <ul class="text-stone-300 space-y-1 border-t border-stone-900 pt-2 text-[11px]">
-                <li><strong class="text-amber-400">Esforço:</strong> Restaura apenas <span class="text-gold-400 font-bold">metade do PE-F e PE-M</span>.</li>
-                <li><strong class="text-red-400">HP:</strong> Restaura apenas <span class="text-gold-400 font-mono font-bold">1d6 HP</span>.</li>
-                <li><strong class="text-purple-400">SAN:</strong> <span class="text-red-400 font-bold">Não recupera Sanidade</span>.</li>
-                <li><strong class="text-stone-300">Resistência:</strong> Exige teste de <span class="text-gold-300">Ímpeto + Vigor (DT 13)</span> para não acionar a condição <em class="text-amber-400">Cansado</em> (-1 em rolagens físicas).</li>
+                <li><strong class="text-amber-400">Esforço:</strong> Restaura apenas <span
+                    class="text-gold-400 font-bold">metade do PE-F e PE-M</span>.</li>
+                <li><strong class="text-red-400">HP:</strong> Restaura apenas <span
+                    class="text-gold-400 font-mono font-bold">1d6 HP</span>.</li>
+                <li><strong class="text-purple-400">SAN:</strong> <span class="text-red-400 font-bold">Não recupera
+                    Sanidade</span>.</li>
+                <li><strong class="text-stone-300">Resistência:</strong> Exige teste de <span
+                    class="text-gold-300">Ímpeto + Vigor (DT 13)</span> para não acionar a condição <em
+                    class="text-amber-400">Cansado</em> (-1 em rolagens físicas).</li>
               </ul>
             </div>
 
@@ -606,11 +635,16 @@
                     Exige o gasto de 1 uso de item de cura (Kit, Bandagem ou Improviso).
                   </p>
                   <ul class="text-stone-300 text-[11px] space-y-0.5 list-disc list-inside">
-                    <li><strong class="text-emerald-400">Com Habilidade Medicina:</strong> Teste de Erudição + Destreza + Medicina contra <span class="text-gold-400 font-mono font-bold">DT 14</span> (Gasta 1 Ação Principal).</li>
-                    <li><strong class="text-red-400">Sem Habilidade Medicina:</strong> Teste de Erudição + Destreza + Medicina contra <span class="text-gold-400 font-mono font-bold">DT 17</span> (Gasta 2 Ações / Turno Inteiro).</li>
+                    <li><strong class="text-emerald-400">Com Habilidade Medicina:</strong> Teste de Erudição + Destreza
+                      + Medicina contra <span class="text-gold-400 font-mono font-bold">DT 14</span> (Gasta 1 Ação
+                      Principal).</li>
+                    <li><strong class="text-red-400">Sem Habilidade Medicina:</strong> Teste de Erudição + Destreza +
+                      Medicina contra <span class="text-gold-400 font-mono font-bold">DT 17</span> (Gasta 2 Ações /
+                      Turno Inteiro).</li>
                   </ul>
                   <p class="text-stone-400 text-[10px] italic pt-0.5">
-                    *Tira do risco de morte imediata e deixa o alvo com 1 HP inconsciente. A estabilização dura apenas até o término do combate; sem atendimento urgente após a luta, o aliado pode falecer.
+                    *Tira do risco de morte imediata e deixa o alvo com 1 HP inconsciente. A estabilização dura apenas
+                    até o término do combate; sem atendimento urgente após a luta, o aliado pode falecer.
                   </p>
                 </div>
 
@@ -621,9 +655,12 @@
                   </p>
                   <ul class="text-stone-300 text-[11px] space-y-0.5 list-disc list-inside">
                     <li><strong class="text-red-400">Resultado &lt; DT 15:</strong> Falha na aplicação.</li>
-                    <li><strong class="text-amber-300">Resultado ≥ DT 15:</strong> Cura <span class="text-gold-400 font-mono">Bônus do Item / 2</span> em HP.</li>
-                    <li><strong class="text-emerald-300">Resultado ≥ DT 18:</strong> Cura <span class="text-gold-400 font-mono">(Bônus do Item / 2) + Erudição</span> em HP.</li>
-                    <li><strong class="text-gold-300">20 Natural (Crítico):</strong> Cura <span class="text-gold-400 font-mono">(Bônus do Item / 2) + 1d4 + Erudição</span> em HP.</li>
+                    <li><strong class="text-amber-300">Resultado ≥ DT 15:</strong> Cura <span
+                        class="text-gold-400 font-mono">Bônus do Item / 2</span> em HP.</li>
+                    <li><strong class="text-emerald-300">Resultado ≥ DT 18:</strong> Cura <span
+                        class="text-gold-400 font-mono">(Bônus do Item / 2) + Erudição</span> em HP.</li>
+                    <li><strong class="text-gold-300">20 Natural (Crítico):</strong> Cura <span
+                        class="text-gold-400 font-mono">(Bônus do Item / 2) + 1d4 + Erudição</span> em HP.</li>
                   </ul>
                   <p class="text-emerald-400 text-[10px] font-bold pt-0.5">
                     ✓ Efeito Secundário: Estanca imediatamente a condição Sangrando.
@@ -643,24 +680,37 @@
                   </p>
                   <ul class="text-stone-300 text-[11px] space-y-0.5 list-disc list-inside">
                     <li><strong class="text-red-400">Resultado &lt; DT 14:</strong> Falha.</li>
-                    <li><strong class="text-amber-300">Resultado ≥ DT 14:</strong> Cura <span class="text-gold-400 font-mono">100% do Bônus do Item</span> em HP.</li>
-                    <li><strong class="text-emerald-300">Resultado ≥ DT 18:</strong> Cura <span class="text-gold-400 font-mono">Bônus do Item + Erudição</span> em HP.</li>
-                    <li><strong class="text-gold-300">20 Natural (Crítico):</strong> Cura <span class="text-gold-400 font-mono">Bônus do Item + 2d4 + Erudição</span> em HP e anula uma sequela temporária (Atordoado/Cansado).</li>
+                    <li><strong class="text-amber-300">Resultado ≥ DT 14:</strong> Cura <span
+                        class="text-gold-400 font-mono">100% do Bônus do Item</span> em HP.</li>
+                    <li><strong class="text-emerald-300">Resultado ≥ DT 18:</strong> Cura <span
+                        class="text-gold-400 font-mono">Bônus do Item + Erudição</span> em HP.</li>
+                    <li><strong class="text-gold-300">20 Natural (Crítico):</strong> Cura <span
+                        class="text-gold-400 font-mono">Bônus do Item + 2d4 + Erudição</span> em HP e anula uma sequela
+                      temporária (Atordoado/Cansado).</li>
                   </ul>
                 </div>
 
                 <!-- Tabela de Suprimentos -->
-                <div class="bg-stone-900 p-2.5 rounded border border-stone-800 space-y-1.5 text-[11px] border-t border-stone-800">
-                  <strong class="text-gold-300 font-cinzel block text-[10px] uppercase tracking-wider">Propriedades dos Itens Médicos:</strong>
+                <div
+                  class="bg-stone-900 p-2.5 rounded border border-stone-800 space-y-1.5 text-[11px] border-t border-stone-800">
+                  <strong class="text-gold-300 font-cinzel block text-[10px] uppercase tracking-wider">Propriedades dos
+                    Itens Médicos:</strong>
                   <ul class="space-y-1 text-stone-300 text-[11px]">
                     <li>
-                      <strong class="text-gold-400">Kit Médico:</strong> Exige Habilidade de Medicina. Concede <span class="text-emerald-400 font-bold">+2 no teste</span> e cura <span class="text-gold-300 font-mono">2d8 HP</span> (<span class="text-emerald-400 font-bold">+4 no teste</span> em estabilização).
+                      <strong class="text-gold-400">Kit Médico:</strong> Exige Habilidade de Medicina. Concede <span
+                        class="text-emerald-400 font-bold">+2 no teste</span> e cura <span
+                        class="text-gold-300 font-mono">2d8 HP</span> (<span class="text-emerald-400 font-bold">+4 no
+                        teste</span> em estabilização).
                     </li>
                     <li>
-                      <strong class="text-gold-400">Bandagem:</strong> Não exige habilidade. Cura <span class="text-gold-300 font-mono">2d4 HP</span> (<span class="text-emerald-400 font-bold">+2 no teste</span> em estabilização).
+                      <strong class="text-gold-400">Bandagem:</strong> Não exige habilidade. Cura <span
+                        class="text-gold-300 font-mono">2d4 HP</span> (<span class="text-emerald-400 font-bold">+2 no
+                        teste</span> em estabilização).
                     </li>
                     <li>
-                      <strong class="text-gold-400">Item Improvisado:</strong> Não exige habilidade. Cura <span class="text-gold-300 font-mono">1d4 HP</span> (somente se tiver Habilidade em Medicina; leigos não curam HP no improviso, apenas realizam a rolagem de estabilização sem bônus).
+                      <strong class="text-gold-400">Item Improvisado:</strong> Não exige habilidade. Cura <span
+                        class="text-gold-300 font-mono">1d4 HP</span> (somente se tiver Habilidade em Medicina; leigos
+                      não curam HP no improviso, apenas realizam a rolagem de estabilização sem bônus).
                     </li>
                   </ul>
                 </div>
@@ -678,7 +728,8 @@
               <div class="bg-stone-900/60 p-2.5 rounded border border-purple-900/30 space-y-1">
                 <strong class="text-purple-300 font-cinzel block">1. Apoio Moral (Interlúdio / Descanso)</strong>
                 <p class="text-stone-300">
-                  Um aliado dedica tempo conversando e consolando o personagem. Rola <strong>Autoridade + Percepção</strong> (Perícia <em>Intuição</em> ou <em>Vontade</em>).
+                  Um aliado dedica tempo conversando e consolando o personagem. Rola <strong>Autoridade +
+                    Percepção</strong> (Perícia <em>Intuição</em> ou <em>Vontade</em>).
                 </p>
                 <div class="text-emerald-400 font-mono">
                   Sucesso: Recupera 1d4 + Autoridade do Orador em SAN.
@@ -688,8 +739,11 @@
               <div class="bg-stone-900/60 p-2.5 rounded border border-purple-900/30 space-y-1">
                 <strong class="text-purple-300 font-cinzel block">2. Itens de Conforto & Vícios</strong>
                 <p class="text-stone-300">
-                  • <strong>Bebida Quente / Comida Predileta:</strong> Restaura <span class="text-purple-300 font-mono">+1d4 SAN</span> durante o descanso.
-                  <br>• <strong>Cigarro / Estimulante Forte:</strong> Restaura <span class="text-purple-300 font-mono">1d6 SAN ou PE-M</span> imediatamente, mas causa a perda do mesmo valor em HP.
+                  • <strong>Bebida Quente / Comida Predileta:</strong> Restaura <span
+                    class="text-purple-300 font-mono">+1d4 SAN</span> durante o descanso.
+                  <br>• <strong>Cigarro / Estimulante Forte:</strong> Restaura <span
+                    class="text-purple-300 font-mono">1d6 SAN ou PE-M</span> imediatamente, mas causa a perda do mesmo
+                  valor em HP.
                 </p>
               </div>
             </div>
@@ -712,7 +766,7 @@
           </p>
         </div>
 
-       <!-- Três Pilares de Atributos -->
+        <!-- Três Pilares de Atributos -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 
           <!-- MENTE -->
@@ -726,11 +780,13 @@
             <ul class="space-y-3 text-xs">
               <li class="bg-stone-900 p-2.5 rounded border border-stone-800">
                 <strong class="text-gold-300 block font-cinzel text-sm">Percepção</strong>
-                <span class="text-stone-300">Atenção aos detalhes, instinto tático, consciência ambiental, visão/audição e leitura de campo.</span>
+                <span class="text-stone-300">Atenção aos detalhes, instinto tático, consciência ambiental, visão/audição
+                  e leitura de campo.</span>
               </li>
               <li class="bg-stone-900 p-2.5 rounded border border-stone-800">
                 <strong class="text-gold-300 block font-cinzel text-sm">Erudição</strong>
-                <span class="text-stone-300">Aprendizado formal, memória técnica, dedução lógica, medicina, análise de mecanismos e sigilos.</span>
+                <span class="text-stone-300">Aprendizado formal, memória técnica, dedução lógica, medicina, análise de
+                  mecanismos e sigilos.</span>
               </li>
             </ul>
           </div>
@@ -746,15 +802,18 @@
             <ul class="space-y-3 text-xs">
               <li class="bg-stone-900 p-2.5 rounded border border-stone-800">
                 <strong class="text-gold-300 block font-cinzel text-sm">Potência</strong>
-                <span class="text-stone-300">Força bruta e capacidade de causar impacto. Usado em golpes corporais, arrombamento e carga.</span>
+                <span class="text-stone-300">Força bruta e capacidade de causar impacto. Usado em golpes corporais,
+                  arrombamento e carga.</span>
               </li>
               <li class="bg-stone-900 p-2.5 rounded border border-stone-800">
                 <strong class="text-gold-300 block font-cinzel text-sm">Vigor</strong>
-                <span class="text-stone-300">Resistência física, estamina, resiliência biológica e tolerância a ferimentos e fadiga.</span>
+                <span class="text-stone-300">Resistência física, estamina, resiliência biológica e tolerância a
+                  ferimentos e fadiga.</span>
               </li>
               <li class="bg-stone-900 p-2.5 rounded border border-stone-800">
                 <strong class="text-gold-300 block font-cinzel text-sm">Destreza</strong>
-                <span class="text-stone-300">Coordenação motora, agilidade, reflexos corporais, furtividade e precisão fina com mãos e armas.</span>
+                <span class="text-stone-300">Coordenação motora, agilidade, reflexos corporais, furtividade e precisão
+                  fina com mãos e armas.</span>
               </li>
             </ul>
           </div>
@@ -770,11 +829,13 @@
             <ul class="space-y-3 text-xs">
               <li class="bg-stone-900 p-2.5 rounded border border-stone-800">
                 <strong class="text-gold-300 block font-cinzel text-sm">Autoridade</strong>
-                <span class="text-stone-300">Projeção exterior da alma: presença social, liderança, lábia, persuasão, diplomacia e imponência.</span>
+                <span class="text-stone-300">Projeção exterior da alma: presença social, liderança, lábia, persuasão,
+                  diplomacia e imponência.</span>
               </li>
               <li class="bg-stone-900 p-2.5 rounded border border-stone-800">
                 <strong class="text-gold-300 block font-cinzel text-sm">Ímpeto</strong>
-                <span class="text-stone-300">Força interior da alma: manutenção da Sanidade (SAN), convicção mística e firmeza contra o pânico.</span>
+                <span class="text-stone-300">Força interior da alma: manutenção da Sanidade (SAN), convicção mística e
+                  firmeza contra o pânico.</span>
               </li>
             </ul>
           </div>
@@ -791,7 +852,8 @@
                 <i class="fa-solid fa-layer-group text-gold-500"></i> Limites & Progressão de Atributos
               </h3>
               <p class="text-xs text-stone-400">
-                O desenvolvimento do personagem é travado por etapas biológicas e espirituais. O teto máximo de qualquer atributo e perícia expande conforme ele amadurece e se expõe ao mundo.
+                O desenvolvimento do personagem é travado por etapas biológicas e espirituais. O teto máximo de qualquer
+                atributo e perícia expande conforme ele amadurece e se expõe ao mundo.
               </p>
             </div>
             <span class="text-xs text-stone-400 font-mono">Desenvolvimento Biológico</span>
@@ -804,10 +866,13 @@
             <div class="bg-stone-950/90 border border-stone-800 p-4 rounded-lg space-y-2">
               <div class="flex items-center justify-between border-b border-stone-800 pb-2">
                 <h4 class="font-cinzel font-bold text-stone-300 text-sm">1. Criação (Infância)</h4>
-                <span class="px-2 py-0.5 rounded bg-stone-900 border border-gold-600/40 text-gold-400 font-mono text-xs font-bold">TETO: 2</span>
+                <span
+                  class="px-2 py-0.5 rounded bg-stone-900 border border-gold-600/40 text-gold-400 font-mono text-xs font-bold">TETO:
+                  2</span>
               </div>
               <p class="text-stone-400 text-[11px] leading-relaxed">
-                Na infância, o corpo e a mente ainda estão em desenvolvimento. Nenhum atributo pode ultrapassar o valor <strong>2</strong> durante a distribuição inicial.
+                Na infância, o corpo e a mente ainda estão em desenvolvimento. Nenhum atributo pode ultrapassar o valor
+                <strong>2</strong> durante a distribuição inicial.
               </p>
             </div>
 
@@ -815,10 +880,13 @@
             <div class="bg-stone-950/90 border border-amber-900/60 p-4 rounded-lg space-y-2">
               <div class="flex items-center justify-between border-b border-stone-800 pb-2">
                 <h4 class="font-cinzel font-bold text-amber-400 text-sm">2. Evolução da Raiz</h4>
-                <span class="px-2 py-0.5 rounded bg-amber-950 border border-amber-600 text-amber-300 font-mono text-xs font-bold">TETO: 3</span>
+                <span
+                  class="px-2 py-0.5 rounded bg-amber-950 border border-amber-600 text-amber-300 font-mono text-xs font-bold">TETO:
+                  3</span>
               </div>
               <p class="text-stone-400 text-[11px] leading-relaxed">
-                Ao avançar na Árvore de Raiz e conquistar o aprendizado do ofício familiar, o limite máximo de atributos expande para <strong>3</strong>.
+                Ao avançar na Árvore de Raiz e conquistar o aprendizado do ofício familiar, o limite máximo de atributos
+                expande para <strong>3</strong>.
               </p>
             </div>
 
@@ -826,10 +894,13 @@
             <div class="bg-stone-950/90 border border-gold-600/60 p-4 rounded-lg space-y-2">
               <div class="flex items-center justify-between border-b border-stone-800 pb-2">
                 <h4 class="font-cinzel font-bold text-gold-400 text-sm">3. Fase Adulta (Vocação)</h4>
-                <span class="px-2 py-0.5 rounded bg-gold-950 border border-gold-400 text-gold-300 font-mono text-xs font-bold">TETO: 4</span>
+                <span
+                  class="px-2 py-0.5 rounded bg-gold-950 border border-gold-400 text-gold-300 font-mono text-xs font-bold">TETO:
+                  4</span>
               </div>
               <p class="text-stone-400 text-[11px] leading-relaxed">
-                Ao ingressar na Vocação adulta, o personagem atinge o ápice mortal padrão, liberando o limite natural absoluto de até <strong>4</strong> pontos.
+                Ao ingressar na Vocação adulta, o personagem atinge o ápice mortal padrão, liberando o limite natural
+                absoluto de até <strong>4</strong> pontos.
               </p>
             </div>
 
@@ -837,16 +908,19 @@
             <div class="bg-stone-950/90 border border-purple-900/80 p-4 rounded-lg space-y-2">
               <div class="flex items-center justify-between border-b border-stone-800 pb-2">
                 <h4 class="font-cinzel font-bold text-purple-400 text-sm">4. Transgressão Mística</h4>
-                <span class="px-2 py-0.5 rounded bg-purple-950 border border-purple-500 text-purple-300 font-mono text-xs font-bold">TETO: 5+</span>
+                <span
+                  class="px-2 py-0.5 rounded bg-purple-950 border border-purple-500 text-purple-300 font-mono text-xs font-bold">TETO:
+                  5+</span>
               </div>
               <p class="text-stone-400 text-[11px] leading-relaxed">
-                Poderes arcanos, marcas do Véu Negro, rituais proibidos ou pactos de Equivalência permitem <strong>quebrar o limite mortal</strong> de 4.
+                Poderes arcanos, marcas do Véu Negro, rituais proibidos ou pactos de Equivalência permitem
+                <strong>quebrar o limite mortal</strong> de 4.
               </p>
             </div>
 
           </div>
 
-          
+
 
           <!-- BLOCO INTEGRADO: REGRA DE PERÍCIAS & CONVERSÃO -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
@@ -857,11 +931,14 @@
                 <i class="fa-solid fa-shield-halved text-gold-500"></i> Tetos Máximos de Perícia
               </h4>
               <p class="text-stone-300 text-[11px] leading-relaxed">
-                Para manter a relevância da rolagem dos dados e evitar a inflação de bônus, as Perícias possuem tetos de desenvolvimento travados por fase biológica:
+                Para manter a relevância da rolagem dos dados e evitar a inflação de bônus, as Perícias possuem tetos de
+                desenvolvimento travados por fase biológica:
               </p>
               <ul class="text-stone-300 space-y-1.5 list-disc list-inside text-[11px]">
-                <li><strong>Cap na Infância / Raiz:</strong> Bônus máximo de <strong class="text-amber-400">+7</strong> em qualquer perícia individual.</li>
-                <li><strong>Cap na Fase Adulta / Vocação:</strong> Bônus máximo de <strong class="text-gold-400">+10</strong> em qualquer perícia (Teto Absoluto Mortal).</li>
+                <li><strong>Cap na Infância / Raiz:</strong> Bônus máximo de <strong class="text-amber-400">+7</strong>
+                  em qualquer perícia individual.</li>
+                <li><strong>Cap na Fase Adulta / Vocação:</strong> Bônus máximo de <strong
+                    class="text-gold-400">+10</strong> em qualquer perícia (Teto Absoluto Mortal).</li>
               </ul>
             </div>
 
@@ -874,8 +951,10 @@
                 O acúmulo extremo de prática em um ofício expande a própria biologia ou capacidade mental do personagem:
               </p>
               <ul class="text-stone-300 space-y-1.5 list-disc list-inside text-[11px]">
-                <li><strong class="text-emerald-300">Taxa de Conversão:</strong> O jogador pode sacrificar <strong>5 Pontos de Perícia</strong> para adquirir <strong>+1 Ponto de Atributo relacionado</strong>.</li>
-                <li><strong>Respeito ao Teto:</strong> A conversão não permite ultrapassar o Teto de Atributo da fase biológica atual.</li>
+                <li><strong class="text-emerald-300">Taxa de Conversão:</strong> O jogador pode sacrificar <strong>5
+                    Pontos de Perícia</strong> para adquirir <strong>+1 Ponto de Atributo relacionado</strong>.</li>
+                <li><strong>Respeito ao Teto:</strong> A conversão não permite ultrapassar o Teto de Atributo da fase
+                  biológica atual.</li>
               </ul>
             </div>
 
@@ -887,7 +966,10 @@
               <i class="fa-solid fa-skull text-purple-400"></i> Mecânica de Quebra de Limite (Transgressão)
             </div>
             <p class="text-stone-300 text-[11px] leading-relaxed">
-              Ultrapassar o valor 4 em qualquer atributo não é algo humano. Para subir um atributo para 5 ou mais, o personagem deve adquirir um <em>Estigma do Véu</em>, uma <em>Dádiva dos Tronos</em> ou pagar um <strong>Preço Vitalício de Equivalência</strong> (como perda permanente de SAN, mutação somática ou um sacrifício físico).
+              Ultrapassar o valor 4 em qualquer atributo não é algo humano. Para subir um atributo para 5 ou mais, o
+              personagem deve adquirir um <em>Estigma do Véu</em>, uma <em>Dádiva dos Tronos</em> ou pagar um
+              <strong>Preço Vitalício de Equivalência</strong> (como perda permanente de SAN, mutação somática ou um
+              sacrifício físico).
             </p>
           </div>
 
@@ -902,7 +984,8 @@
               <i class="fa-solid fa-chart-simple text-gold-500"></i> Estatísticas de Sobrevivência
             </h3>
             <p class="text-xs text-stone-400">
-              Os limites físicos, energéticos e mentais calculados a partir dos seus atributos e ajustados pela sua Raiz.
+              Os limites físicos, energéticos e mentais calculados a partir dos seus atributos e ajustados pela sua
+              Raiz.
             </p>
           </div>
 
@@ -912,12 +995,14 @@
             <!-- CARD HP -->
             <div class="bg-stone-950/90 border border-red-900/60 p-4 rounded-lg space-y-2">
               <div class="flex items-center gap-2 border-b border-stone-800 pb-2">
-                <div class="w-7 h-7 rounded bg-red-950 border border-red-600 flex items-center justify-center text-red-400 text-xs">
+                <div
+                  class="w-7 h-7 rounded bg-red-950 border border-red-600 flex items-center justify-center text-red-400 text-xs">
                   <i class="fa-solid fa-droplet"></i>
                 </div>
                 <h4 class="font-cinzel font-bold text-red-400 text-xs">Pontos de Vida (HP)</h4>
               </div>
-              <div class="bg-stone-900 p-2 rounded border border-red-900/30 text-center font-mono text-gold-400 text-[11px] font-bold">
+              <div
+                class="bg-stone-900 p-2 rounded border border-red-900/30 text-center font-mono text-gold-400 text-[11px] font-bold">
                 10 + (Vigor × 3) + Raiz
               </div>
               <p class="text-stone-300 text-[11px] leading-relaxed">
@@ -928,12 +1013,14 @@
             <!-- CARD SAN -->
             <div class="bg-stone-950/90 border border-purple-900/60 p-4 rounded-lg space-y-2">
               <div class="flex items-center gap-2 border-b border-stone-800 pb-2">
-                <div class="w-7 h-7 rounded bg-purple-950 border border-purple-600 flex items-center justify-center text-purple-400 text-xs">
+                <div
+                  class="w-7 h-7 rounded bg-purple-950 border border-purple-600 flex items-center justify-center text-purple-400 text-xs">
                   <i class="fa-solid fa-brain"></i>
                 </div>
                 <h4 class="font-cinzel font-bold text-purple-400 text-xs">Sanidade (SAN)</h4>
               </div>
-              <div class="bg-stone-900 p-2 rounded border border-purple-900/30 text-center font-mono text-gold-400 text-[11px] font-bold">
+              <div
+                class="bg-stone-900 p-2 rounded border border-purple-900/30 text-center font-mono text-gold-400 text-[11px] font-bold">
                 10 + (Ímpeto × 3) + Raiz
               </div>
               <p class="text-stone-300 text-[11px] leading-relaxed">
@@ -944,12 +1031,14 @@
             <!-- CARD PE-FÍSICO -->
             <div class="bg-stone-950/90 border border-amber-900/60 p-4 rounded-lg space-y-2">
               <div class="flex items-center gap-2 border-b border-stone-800 pb-2">
-                <div class="w-7 h-7 rounded bg-amber-950 border border-amber-600 flex items-center justify-center text-amber-400 text-xs">
+                <div
+                  class="w-7 h-7 rounded bg-amber-950 border border-amber-600 flex items-center justify-center text-amber-400 text-xs">
                   <i class="fa-solid fa-person-running"></i>
                 </div>
                 <h4 class="font-cinzel font-bold text-amber-400 text-xs">Esforço Físico (PE-F)</h4>
               </div>
-              <div class="bg-stone-900 p-2 rounded border border-amber-900/30 text-center font-mono text-gold-400 text-[11px] font-bold">
+              <div
+                class="bg-stone-900 p-2 rounded border border-amber-900/30 text-center font-mono text-gold-400 text-[11px] font-bold">
                 5 + Destreza + Vigor + Raiz
               </div>
               <p class="text-stone-300 text-[11px] leading-relaxed">
@@ -960,12 +1049,14 @@
             <!-- CARD PE-MENTAL -->
             <div class="bg-stone-950/90 border border-sky-900/60 p-4 rounded-lg space-y-2">
               <div class="flex items-center gap-2 border-b border-stone-800 pb-2">
-                <div class="w-7 h-7 rounded bg-sky-950 border border-sky-600 flex items-center justify-center text-sky-400 text-xs">
+                <div
+                  class="w-7 h-7 rounded bg-sky-950 border border-sky-600 flex items-center justify-center text-sky-400 text-xs">
                   <i class="fa-solid fa-wand-magic-sparkles"></i>
                 </div>
                 <h4 class="font-cinzel font-bold text-sky-400 text-xs">Esforço Mental (PE-M)</h4>
               </div>
-              <div class="bg-stone-900 p-2 rounded border border-sky-900/30 text-center font-mono text-gold-400 text-[11px] font-bold">
+              <div
+                class="bg-stone-900 p-2 rounded border border-sky-900/30 text-center font-mono text-gold-400 text-[11px] font-bold">
                 5 + Ímpeto + Erudição + Raiz
               </div>
               <p class="text-stone-300 text-[11px] leading-relaxed">
@@ -981,8 +1072,14 @@
               <i class="fa-solid fa-triangle-exclamation text-amber-500"></i> Regras Importantes de Aplicação
             </div>
             <ul class="text-stone-300 space-y-1 list-disc list-inside text-[11px]">
-              <li><strong>Escolha de Raiz Principal:</strong> Se o personagem possuir <em>Raiz Dupla</em> ou <em>Herança Singular</em>, escolha apenas <strong>1 Raiz Principal</strong> para fornecer a base dos recursos.</li>
-              <li><strong>Condição de Órfão (Autodidata):</strong> Não possui bônus de profissão familiar, mas recebe modificador fixo de <span class="text-emerald-400 font-bold">+2 HP</span> | <span class="text-amber-400 font-bold">+2 PE-F</span> | <span class="text-sky-400 font-bold">+2 PE-M</span> | <span class="text-red-400 font-bold">-2 SAN</span> e <strong class="text-gold-300">+1 Ponto de Atributo Livre</strong> na criação.</li>
+              <li><strong>Escolha de Raiz Principal:</strong> Se o personagem possuir <em>Raiz Comum</em> (2 raízes
+                diferentes), apenas a <strong>1ª Raiz (Primária)</strong> fornece os modificadores de recursos (HP, SAN,
+                PE-F e PE-M).</li>
+              <li><strong>Condição de Órfão (Autodidata):</strong> Não possui bônus de profissão familiar, mas recebe
+                modificador fixo de <span class="text-emerald-400 font-bold">+2 HP</span> | <span
+                  class="text-amber-400 font-bold">+2 PE-F</span> | <span class="text-sky-400 font-bold">+2 PE-M</span>
+                | <span class="text-red-400 font-bold">-2 SAN</span> e <strong class="text-gold-300">+1 Ponto de
+                  Atributo Livre</strong> na criação.</li>
             </ul>
           </div>
 
@@ -994,7 +1091,8 @@
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs text-stone-300 border-collapse">
                 <thead>
-                  <tr class="border-b border-gold-600/40 font-cinzel text-gold-300 text-[11px] uppercase bg-stone-950/80">
+                  <tr
+                    class="border-b border-gold-600/40 font-cinzel text-gold-300 text-[11px] uppercase bg-stone-950/80">
                     <th class="py-2.5 px-3">Raiz / Profissão</th>
                     <th class="py-2.5 px-3 text-center text-red-400">HP</th>
                     <th class="py-2.5 px-3 text-center text-purple-400">SAN</th>
@@ -1010,7 +1108,8 @@
                     <td class="py-2 px-3 text-center font-mono text-stone-500">+0</td>
                     <td class="py-2 px-3 text-center font-mono font-bold text-gold-400">+2</td>
                     <td class="py-2 px-3 text-center font-mono text-stone-500">+0</td>
-                    <td class="py-2 px-3 text-stone-400 text-[11px]">Resistência corporal calejada pelo trabalho pesado.</td>
+                    <td class="py-2 px-3 text-stone-400 text-[11px]">Resistência corporal calejada pelo trabalho pesado.
+                    </td>
                   </tr>
                   <tr class="hover:bg-stone-900/40">
                     <td class="py-2 px-3 font-bold text-stone-200">Ferreiro</td>
@@ -1026,7 +1125,8 @@
                     <td class="py-2 px-3 text-center font-mono font-bold text-gold-400">+2</td>
                     <td class="py-2 px-3 text-center font-mono font-bold text-gold-400">+2</td>
                     <td class="py-2 px-3 text-center font-mono text-stone-500">+0</td>
-                    <td class="py-2 px-3 text-stone-400 text-[11px]">Patrulha constante e preparo mental para a vigília.</td>
+                    <td class="py-2 px-3 text-stone-400 text-[11px]">Patrulha constante e preparo mental para a vigília.
+                    </td>
                   </tr>
                   <tr class="hover:bg-stone-900/40">
                     <td class="py-2 px-3 font-bold text-stone-200">Caçador</td>
@@ -1074,7 +1174,8 @@
                     <td class="py-2 px-3 text-center font-mono font-bold text-gold-400">+4</td>
                     <td class="py-2 px-3 text-center font-mono text-stone-500">+0</td>
                     <td class="py-2 px-3 text-center font-mono font-bold text-gold-400">+4</td>
-                    <td class="py-2 px-3 text-stone-400 text-[11px]">Controle emocional e preparo contra o sofrimento.</td>
+                    <td class="py-2 px-3 text-stone-400 text-[11px]">Controle emocional e preparo contra o sofrimento.
+                    </td>
                   </tr>
                   <tr class="hover:bg-stone-900/40">
                     <td class="py-2 px-3 font-bold text-stone-200">Escriba / Devoto</td>
@@ -1082,7 +1183,8 @@
                     <td class="py-2 px-3 text-center font-mono font-bold text-gold-400">+6</td>
                     <td class="py-2 px-3 text-center font-mono text-stone-500">+0</td>
                     <td class="py-2 px-3 text-center font-mono font-bold text-gold-400">+2</td>
-                    <td class="py-2 px-3 text-stone-400 text-[11px]">Fervor doutrinário e proteção espiritual contra a dúvida.</td>
+                    <td class="py-2 px-3 text-stone-400 text-[11px]">Fervor doutrinário e proteção espiritual contra a
+                      dúvida.</td>
                   </tr>
                 </tbody>
               </table>
@@ -1091,7 +1193,7 @@
 
         </div>
 
-<!-- ================= SEÇÃO: SISTEMA DE CARGA & INVENTÁRIO ================= -->
+        <!-- ================= SEÇÃO: SISTEMA DE CARGA & INVENTÁRIO ================= -->
         <div class="bg-parchment gold-border p-5 rounded-lg space-y-5">
 
           <!-- Header da Seção -->
@@ -1114,10 +1216,11 @@
             <div class="bg-stone-950/90 border border-red-900/60 p-4 rounded-lg space-y-2">
               <div class="flex items-center justify-between border-b border-stone-800 pb-2">
                 <h4 class="font-cinzel font-bold text-red-400 text-xs">Itens Pesados</h4>
-                <span class="px-2 py-0.5 rounded bg-red-950 border border-red-700 text-red-300 font-mono text-[11px] font-bold">Vigor</span>
+                <span
+                  class="px-2 py-0.5 rounded bg-red-950 border border-red-700 text-red-300 font-mono text-[11px] font-bold">Vigor</span>
               </div>
               <p class="text-stone-300 text-[11px] leading-relaxed">
-                Armaduras Pesadas, Escudos Torre, Armas de Duas Mãos, Baús e Toras. 
+                Armaduras Pesadas, Escudos Torre, Armas de Duas Mãos, Baús e Toras.
               </p>
               <div class="bg-stone-900 p-2 rounded border border-red-900/30 text-stone-400 text-[10px] italic">
                 *Personagens com <strong>Vigor 0</strong> possuem limite 0 e não conseguem carregar itens pesados.
@@ -1128,7 +1231,9 @@
             <div class="bg-stone-950/90 border border-amber-900/60 p-4 rounded-lg space-y-2">
               <div class="flex items-center justify-between border-b border-stone-800 pb-2">
                 <h4 class="font-cinzel font-bold text-amber-400 text-xs">Itens Médios</h4>
-                <span class="px-2 py-0.5 rounded bg-amber-950 border border-amber-700 text-amber-300 font-mono text-[11px] font-bold">Vigor + 1</span>
+                <span
+                  class="px-2 py-0.5 rounded bg-amber-950 border border-amber-700 text-amber-300 font-mono text-[11px] font-bold">Vigor
+                  + 1</span>
               </div>
               <p class="text-stone-300 text-[11px] leading-relaxed">
                 Armaduras Médias, Escudos Médios, Armas de Uma Mão e Cordas.
@@ -1139,7 +1244,9 @@
             <div class="bg-stone-950/90 border border-sky-900/60 p-4 rounded-lg space-y-2">
               <div class="flex items-center justify-between border-b border-stone-800 pb-2">
                 <h4 class="font-cinzel font-bold text-sky-400 text-xs">Itens Leves</h4>
-                <span class="px-2 py-0.5 rounded bg-sky-950 border border-sky-700 text-sky-300 font-mono text-[11px] font-bold">Vigor + 2</span>
+                <span
+                  class="px-2 py-0.5 rounded bg-sky-950 border border-sky-700 text-sky-300 font-mono text-[11px] font-bold">Vigor
+                  + 2</span>
               </div>
               <p class="text-stone-300 text-[11px] leading-relaxed">
                 Armaduras Leves, Escudos Leves (Broquel), Adagas, Kits Médicos, Rações de Viagem e Tochas.
@@ -1150,7 +1257,9 @@
             <div class="bg-stone-950/90 border border-emerald-900/60 p-4 rounded-lg space-y-2">
               <div class="flex items-center justify-between border-b border-stone-800 pb-2">
                 <h4 class="font-cinzel font-bold text-emerald-400 text-xs">Bolso de Miudezas</h4>
-                <span class="px-2 py-0.5 rounded bg-emerald-950 border border-emerald-700 text-emerald-300 font-mono text-[11px] font-bold">10 (Fixo)</span>
+                <span
+                  class="px-2 py-0.5 rounded bg-emerald-950 border border-emerald-700 text-emerald-300 font-mono text-[11px] font-bold">10
+                  (Fixo)</span>
               </div>
               <p class="text-stone-300 text-[11px] leading-relaxed">
                 Bandagens avulsas, moedas, papéis, ervas, poções pequenas, chaves e trapos.
@@ -1167,11 +1276,15 @@
                 <i class="fa-solid fa-arrows-split-up-and-left text-gold-500"></i> Regra de Conversão Descendente
               </h4>
               <p class="text-stone-300 text-[11px] leading-relaxed">
-                Se o personagem optar por não utilizar um slot de categoria maior, ele pode converter esse espaço para carregar itens menores:
+                Se o personagem optar por não utilizar um slot de categoria maior, ele pode converter esse espaço para
+                carregar itens menores:
               </p>
               <ul class="text-stone-300 space-y-1 list-disc list-inside text-[11px]">
-                <li><strong class="text-red-400">1 Slot Pesado:</strong> Pode ser trocado por <span class="text-amber-400 font-bold">1 Médio + 1 Leve</span> <u>OU</u> por <span class="text-sky-400 font-bold">3 Leves</span>.</li>
-                <li><strong class="text-amber-400">1 Slot Médio:</strong> Pode ser trocado por <span class="text-sky-400 font-bold">2 Leves</span>.</li>
+                <li><strong class="text-red-400">1 Slot Pesado:</strong> Pode ser trocado por <span
+                    class="text-amber-400 font-bold">1 Médio + 1 Leve</span> <u>OU</u> por <span
+                    class="text-sky-400 font-bold">3 Leves</span>.</li>
+                <li><strong class="text-amber-400">1 Slot Médio:</strong> Pode ser trocado por <span
+                    class="text-sky-400 font-bold">2 Leves</span>.</li>
               </ul>
             </div>
 
@@ -1180,10 +1293,13 @@
                 <i class="fa-solid fa-ban text-red-500"></i> Trava Ascendente de Carga
               </h4>
               <p class="text-stone-300 text-[11px] leading-relaxed">
-                O caminho inverso é <strong>estritamente proibido</strong>. Juntar vários itens leves ou médios não concede a capacidade biológica de carregar um Item Pesado extra se o personagem não tiver o Vigor necessário.
+                O caminho inverso é <strong>estritamente proibido</strong>. Juntar vários itens leves ou médios não
+                concede a capacidade biológica de carregar um Item Pesado extra se o personagem não tiver o Vigor
+                necessário.
               </p>
               <p class="text-stone-400 text-[10px] italic border-t border-stone-900 pt-1.5">
-                Exemplo: Um personagem de Vigor 0 não pode somar 3 slots leves para tentar carregar um Machado de Duas Mãos.
+                Exemplo: Um personagem de Vigor 0 não pode somar 3 slots leves para tentar carregar um Machado de Duas
+                Mãos.
               </p>
             </div>
 
@@ -1201,7 +1317,8 @@
                 <i class="fa-solid fa-person-running text-gold-500"></i> Sistema de Deslocamento & Mobilidade
               </h3>
               <p class="text-xs text-stone-400">
-                A capacidade de movimentação tática do personagem calculada a partir dos seus reflexos e coordenação motora.
+                A capacidade de movimentação tática do personagem calculada a partir dos seus reflexos e coordenação
+                motora.
               </p>
             </div>
             <span class="text-xs text-stone-400 font-mono">Cálculo Base: 5m + Destreza</span>
@@ -1214,9 +1331,12 @@
             <div class="bg-stone-950/90 border border-amber-900/60 p-4 rounded-lg space-y-2">
               <div class="flex items-center justify-between border-b border-stone-800 pb-2">
                 <h4 class="font-cinzel font-bold text-amber-400 text-xs">Deslocamento Base</h4>
-                <span class="px-2 py-0.5 rounded bg-amber-950 border border-amber-700 text-amber-300 font-mono text-[11px] font-bold">1 Ação de Movimento</span>
+                <span
+                  class="px-2 py-0.5 rounded bg-amber-950 border border-amber-700 text-amber-300 font-mono text-[11px] font-bold">1
+                  Ação de Movimento</span>
               </div>
-              <div class="bg-stone-900 p-2 rounded border border-amber-900/30 text-center font-mono text-gold-400 text-xs font-bold">
+              <div
+                class="bg-stone-900 p-2 rounded border border-amber-900/30 text-center font-mono text-gold-400 text-xs font-bold">
                 5 + Destreza (em metros)
               </div>
               <p class="text-stone-300 text-[11px] leading-relaxed">
@@ -1228,9 +1348,12 @@
             <div class="bg-stone-950/90 border border-sky-900/60 p-4 rounded-lg space-y-2">
               <div class="flex items-center justify-between border-b border-stone-800 pb-2">
                 <h4 class="font-cinzel font-bold text-sky-400 text-xs">Ação de Corrida</h4>
-                <span class="px-2 py-0.5 rounded bg-sky-950 border border-sky-700 text-sky-300 font-mono text-[11px] font-bold">Principal + Movimento</span>
+                <span
+                  class="px-2 py-0.5 rounded bg-sky-950 border border-sky-700 text-sky-300 font-mono text-[11px] font-bold">Principal
+                  + Movimento</span>
               </div>
-              <div class="bg-stone-900 p-2 rounded border border-sky-900/30 text-center font-mono text-gold-400 text-xs font-bold">
+              <div
+                class="bg-stone-900 p-2 rounded border border-sky-900/30 text-center font-mono text-gold-400 text-xs font-bold">
                 (5 + Destreza) × 2 (em metros)
               </div>
               <p class="text-stone-300 text-[11px] leading-relaxed">
@@ -1242,13 +1365,17 @@
             <div class="bg-stone-950/90 border border-red-900/60 p-4 rounded-lg space-y-2">
               <div class="flex items-center justify-between border-b border-stone-800 pb-2">
                 <h4 class="font-cinzel font-bold text-red-400 text-xs">Terreno Difícil & Furtividade</h4>
-                <span class="px-2 py-0.5 rounded bg-red-950 border border-red-700 text-red-300 font-mono text-[11px] font-bold">Custo Dobrado</span>
+                <span
+                  class="px-2 py-0.5 rounded bg-red-950 border border-red-700 text-red-300 font-mono text-[11px] font-bold">Custo
+                  Dobrado</span>
               </div>
-              <div class="bg-stone-900 p-2 rounded border border-red-900/30 text-center font-mono text-gold-400 text-xs font-bold">
-                Metade do deslocamento base 
+              <div
+                class="bg-stone-900 p-2 rounded border border-red-900/30 text-center font-mono text-gold-400 text-xs font-bold">
+                Metade do deslocamento base
               </div>
               <p class="text-stone-300 text-[11px] leading-relaxed">
-                Mover-se em terrenos acidentados (lama, escombros), agachado ou tentando não fazer barulho reduz o avanço pela metade.
+                Mover-se em terrenos acidentados (lama, escombros), agachado ou tentando não fazer barulho reduz o
+                avanço pela metade.
               </p>
             </div>
 
@@ -1257,10 +1384,14 @@
           <!-- Nota sobre Penalidades de Equipamento -->
           <div class="bg-stone-950 p-3.5 rounded border border-gold-600/40 text-xs space-y-1">
             <div class="font-cinzel font-bold text-gold-300 flex items-center gap-2">
-              <i class="fa-solid fa-triangle-exclamation text-amber-500"></i> Modificadores de Deslocamento por Equipamento
+              <i class="fa-solid fa-triangle-exclamation text-amber-500"></i> Modificadores de Deslocamento por
+              Equipamento
             </div>
             <p class="text-stone-300 text-[11px] leading-relaxed">
-              O valor final do deslocamento pode ser reduzido por estigmas, ferimentos ou pela utilização de equipamentos volumosos (como <strong>Armaduras Pesadas</strong>, que aplicam reduções fixas de <span class="text-red-400 font-bold">-1m</span> ou <span class="text-red-400 font-bold">-2m</span> no total percorrido).
+              O valor final do deslocamento pode ser reduzido por estigmas, ferimentos ou pela utilização de
+              equipamentos volumosos (como <strong>Armaduras Pesadas</strong>, que aplicam reduções fixas de <span
+                class="text-red-400 font-bold">-1m</span> ou <span class="text-red-400 font-bold">-2m</span> no total
+              percorrido).
             </p>
           </div>
 
@@ -1306,80 +1437,130 @@
         <!-- Concept Header -->
         <div class="bg-parchment gold-border p-5 rounded-lg space-y-3">
           <h2 class="font-cinzel text-xl font-bold text-gold-400 flex items-center gap-2">
-            <i class="fa-solid fa-tree"></i> Sistema de Raiz & Vocação
+            <i class="fa-solid fa-tree"></i> Sistema de Raiz, Vocação & Estigmas
           </h2>
           <p class="text-stone-300 text-sm leading-relaxed">
             Em <strong>Pantheon</strong>, a formação de um indivíduo não vem de "classes abstratas", mas da vivência
-            real, trabalho duro na infância (<strong>Raiz</strong>) e das escolhas da vida adulta
-            (<strong>Vocação</strong>).
+            real na infância (<strong>Raiz</strong>), da especialização na vida adulta (<strong>Vocação</strong>) e das
+            marcas
+            extraordinárias despertadas durante a jornada (<strong>Estigmas</strong>).
           </p>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
             <div class="bg-stone-950/80 p-4 rounded border border-amber-900/40 space-y-2">
-              <h3 class="font-cinzel font-bold text-amber-400 text-base flex items-center gap-2">
-                <i class="fa-solid fa-seedling"></i> 1. A Raiz (Infância & Herança)
+              <h3 class="font-cinzel font-bold text-amber-400 text-sm flex items-center gap-2">
+                <i class="fa-solid fa-seedling"></i> 1. A Raiz (Infância)
               </h3>
               <p class="text-stone-300 text-xs leading-relaxed">
-                Representa os aprendizados práticos adquiridos ajudando a família na juventude. Concede <strong>
-                  Perícias Básicas</strong> e <strong>uma árvore de evolução própria</strong>.
+                Fundamentos práticos aprendidos na juventude ajudando a família. Concede <strong>Perícias
+                  Iniciais</strong>, modificadores de recursos e acesso às <strong>Árvores de Raiz</strong> básicas.
               </p>
             </div>
 
             <div class="bg-stone-950/80 p-4 rounded border border-gold-600/40 space-y-2">
-              <h3 class="font-cinzel font-bold text-gold-400 text-base flex items-center gap-2">
-                <i class="fa-solid fa-user-shield"></i> 2. A Vocação (Vida Adulta)
+              <h3 class="font-cinzel font-bold text-gold-400 text-sm flex items-center gap-2">
+                <i class="fa-solid fa-user-shield"></i> 2. A Vocação (Adulto)
               </h3>
               <p class="text-stone-300 text-xs leading-relaxed">
-                O caminho especializado assumido na maturidade. Concede <strong>3 Perícias Avançadas</strong> e
-                <strong>1 Habilidade Ativa de Vocação</strong>.
+                Profissão definitiva liberada na maturidade (Estágio 3 ou pelo Mestre). Libera <strong>Árvores de
+                  Vocação</strong> avançadas, com afinidade total se continuar sua raiz de infância.
+              </p>
+            </div>
+
+            <div class="bg-stone-950/80 p-4 rounded border border-purple-700/50 space-y-2">
+              <h3 class="font-cinzel font-bold text-purple-400 text-sm flex items-center gap-2">
+                <i class="fa-solid fa-burst"></i> 3. Estigmas (Únicos)
+              </h3>
+              <p class="text-stone-300 text-xs leading-relaxed">
+                Árvores especiais ou paranormais (como <em>Mutação</em> e <em>Alquimia</em>) concedidas pelo Mestre via
+                RP. Não possuem vínculo com raízes nem sofrem debuff de afinidade.
               </p>
             </div>
           </div>
         </div>
 
-        <!-- Condição Familiar / Heranças -->
+        <!-- Condições Familiares de Raiz -->
         <div class="bg-parchment gold-border p-5 rounded-lg space-y-4">
           <h3 class="font-cinzel text-lg font-bold text-gold-400 flex items-center gap-2">
             <i class="fa-solid fa-people-roof"></i> Condições Familiares de Raiz
           </h3>
-          <p class="text-xs text-stone-400">A estrutura familiar de onde o personagem surgiu altera como sua Raiz é
-            distribuída:</p>
+          <p class="text-xs text-stone-400">A estrutura familiar de onde o personagem surgiu define o acesso às Árvores
+            de Raiz e seus ramos exclusivos:</p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
 
             <div class="bg-stone-950 p-4 rounded border border-stone-800 space-y-1.5">
-              <span class="font-cinzel font-bold text-gold-300 text-sm block">1. Raiz Singular (Aprendizado
-                Misto)</span>
-              <p class="text-stone-300">Você aprendeu com ambos os pais em áreas distintas. Formação versátil.</p>
+              <span class="font-cinzel font-bold text-gold-300 text-sm block">1. Raiz Comum (Origem Mista · 2
+                Raízes)</span>
+              <p class="text-stone-300">Pais com ofícios diferentes — o padrão comum da sociedade. Formação versátil com
+                amplitude de perícias.</p>
               <div class="text-gold-500 font-mono text-[11px] pt-1">
-                Perícias: +2 em duas principais, +1 em uma secundária, +1 em mundo.
+                Acesso às 2 Árvores de Raiz básicas dos pais (sem ramos secretos). Perícias: +2 em duas principais, +1
+                secundária e +1 mundo de cada raiz.
               </div>
             </div>
 
-            <div class="bg-stone-950 p-4 rounded border border-stone-800 space-y-1.5">
-              <span class="font-cinzel font-bold text-gold-300 text-sm block">2. Herança Singular (Foco Único)</span>
-              <p class="text-stone-300">Treinado exclusivamente por um único mestre ou pai especialista.</p>
-              <div class="text-gold-500 font-mono text-[11px] pt-1">
-                Perícias: +3 principal A, +2 principal B, +2 em uma secundária, +2 mundo. Habilidade inicial mais forte.
+            <div class="bg-stone-950 p-4 rounded border border-amber-700/50 space-y-1.5">
+              <span class="font-cinzel font-bold text-amber-300 text-sm block">2. Legado Familiar (Negócio de Família ·
+                1 Raiz)</span>
+              <p class="text-stone-300">Ambos os pais compartilham o mesmo ofício e tradição passada por gerações.</p>
+              <div class="text-amber-400 font-mono text-[11px] pt-1">
+                1 Árvore de Raiz + <strong>Ramo Exclusivo de Legado (★)</strong> (técnicas tradicionais refinadas).
+                Perícias: +2 nas duas principais, +1 nas duas secundárias e +1 mundo.
               </div>
             </div>
 
-            <div class="bg-stone-950 p-4 rounded border border-stone-800 space-y-1.5">
-              <span class="font-cinzel font-bold text-gold-300 text-sm block">3. Raiz Dupla (Tradição Familiar)</span>
-              <p class="text-stone-300">Ambos os pais exerciam a mesma profissão. Foco total em uma especialidade.</p>
-              <div class="text-gold-500 font-mono text-[11px] pt-1">
-                Perícias: +2 em duas principais, +1 nas duas secundárias, +1 em mundo. Permite explorar completamente ramificações restritas.
+            <div class="bg-stone-950 p-4 rounded border border-purple-700/50 space-y-1.5">
+              <span class="font-cinzel font-bold text-purple-300 text-sm block">3. Ensinamento Único (Tutela / Mestre ·
+                1 Raiz)</span>
+              <p class="text-stone-300">Criado por apenas um dos pais ou por um tutor isolado; aprendeu atalhos, truques
+                e segredos de ofício.</p>
+              <div class="text-purple-300 font-mono text-[11px] pt-1">
+                1 Árvore de Raiz + <strong>Ramo Exclusivo de Truques & Segredos (✦)</strong>. Perícias: +3 principal A,
+                +2 principal B, +2 secundária e +2 mundo.
               </div>
             </div>
 
-            <div class="bg-stone-950 p-4 rounded border border-stone-800 space-y-1.5">
-              <span class="font-cinzel font-bold text-red-400 text-sm block">4. Autodidata (Órfão)</span>
-              <p class="text-stone-300">Sem aprendizado familiar. Cresceu sobrevivendo nas ruas ou no improviso.</p>
+            <div class="bg-stone-950 p-4 rounded border border-red-900/50 space-y-1.5">
+              <span class="font-cinzel font-bold text-red-400 text-sm block">4. Órfão / Autodidata</span>
+              <p class="text-stone-300">Sem ofício familiar definido. Cresceu sobrevivendo na marra, adaptando-se ao
+                improviso.</p>
               <div class="text-red-400 font-mono text-[11px] pt-1">
-                Fixos: Sobrevivência +2, Atletismo +2, Reflexo +2, Intuição +2. +2 Passatempos Extras.
+                Acesso à <strong>Árvore Própria do Órfão</strong> + 1 Ponto de Atributo livre + 2 Passatempos extras.
+                Fixos: Sobrevivência +2, Atletismo +2, Reflexo +2, Intuição +2.
               </div>
             </div>
 
+          </div>
+        </div>
+
+        <!-- Regras de Afinidade de Vocação & Estigmas -->
+        <div class="bg-parchment gold-border p-5 rounded-lg space-y-4">
+          <h3 class="font-cinzel text-lg font-bold text-gold-400 flex items-center gap-2">
+            <i class="fa-solid fa-diagram-project"></i> Afinidade de Vocação & Estigmas
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="bg-stone-950 p-3.5 rounded border border-emerald-800/50 space-y-1">
+              <strong class="font-cinzel text-emerald-400 block">Continuação da Raiz (Afinidade Total)</strong>
+              <p class="text-stone-300">Escolher como Vocação Principal a mesma profissão de uma de suas Raízes faz a
+                árvore funcionar 100% normalmente (mantendo inclusive ramos de <em>Legado</em> ou <em>Ensinamento
+                  Único</em>).</p>
+            </div>
+
+            <div class="bg-stone-950 p-3.5 rounded border border-amber-800/50 space-y-1">
+              <strong class="font-cinzel text-amber-400 block">Nova Carreira (Sem Raiz Base)</strong>
+              <p class="text-stone-300">Mudar de área na vida adulta aplica penalidade de adaptação: todas as
+                ramificações <strong>Restritivas viram Exclusivas</strong> e não há acesso a ramos de <em>Legado</em> ou
+                <em>Único</em>.
+              </p>
+            </div>
+
+            <div class="bg-stone-950 p-3.5 rounded border border-sky-800/50 space-y-1">
+              <strong class="font-cinzel text-sky-400 block">Vocação Secundária de Raiz</strong>
+              <p class="text-stone-300">Qualquer raiz da infância que não for sua Vocação Principal pode ser explorada
+                parcialmente: <strong>todas as ramificações viram Exclusivas</strong> (apenas 1 caminho linear).</p>
+            </div>
           </div>
         </div>
 
@@ -1416,7 +1597,7 @@
         <!-- Intro Banner -->
         <div class="bg-parchment gold-border-heavy p-6 rounded-lg relative overflow-hidden">
           <div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
-            <i class="fa-solid fa-swords text-9xl text-gold-500"></i>
+            <i class="fa-solid fa-hand-fist text-9xl text-gold-500"></i>
           </div>
           <h2 class="font-cinzel text-2xl font-bold text-gold-400 mb-2 glow-gold flex items-center gap-3">
             <i class="fa-solid fa-shield-halved"></i> Economia de Combate & Manobras Táticas
@@ -1444,8 +1625,8 @@
               </li>
               <li class="bg-stone-950 p-2.5 rounded border border-stone-800">
                 <strong class="text-gold-300 font-cinzel text-sm block">2. Ação de Movimento</strong>
-                Deslocamento corporal. Padrão de 6 metros se realizar uma Ação Principal, ou 9 metros se usar o turno
-                exclusivamente para correr.
+                Deslocamento corporal. Padrão de 5 + Destreza (em metros), ou o dobro ao usar a Ação de Corrida
+                (Principal + Movimento).
               </li>
               <li class="bg-stone-950 p-2.5 rounded border border-stone-800">
                 <strong class="text-gold-300 font-cinzel text-sm block">3. Ação Livre / Bônus</strong>
@@ -1517,7 +1698,7 @@
                 Utiliza a estrutura de um escudo ou a lâmina de uma arma para absorver ou desviar a força do golpe.
               </p>
               <div class="bg-stone-900 p-2 rounded font-mono text-gold-400 text-[11px]">
-                Teste de Defesa = Maior d20(Vigor+Astúcia) + Defesa + (GD × 2)
+                Teste de Defesa = Maior d20(Vigor+Percepção) + Defesa + (GD × 2)
               </div>
               <ul class="text-stone-400 space-y-1 list-disc list-inside text-[11px]">
                 <li><strong class="text-emerald-400">Defesa Completa (Resultado ≥ Ataque):</strong> Anula 100% do dano.
@@ -1538,14 +1719,15 @@
                 Utiliza agilidade pura e reflexos para sair da trajetória do ataque sem contato físico direto.
               </p>
               <div class="bg-stone-900 p-2 rounded font-mono text-sky-300 text-[11px]">
-                Teste de Esquiva = Maior d20 (Destreza + Astúcia) + Reflexo
+                Teste de Esquiva = Maior d20 (Destreza + Percepção) + Reflexo
               </div>
               <ul class="text-stone-400 space-y-1 list-disc list-inside text-[11px]">
                 <li><strong class="text-emerald-400">Sucesso (Resultado ≥ Ataque):</strong> Anula 100% do dano e de
                   efeitos secundários.</li>
                 <li><strong class="text-red-400">Falha (Resultado &lt; Ataque):</strong> Não há meio-termo na esquiva;
                   sofre 100% do dano.</li>
-                <li><strong class="text-amber-400">Armas de longo alcance:</strong> Só é possível esquivar se o atacante tirar
+                <li><strong class="text-amber-400">Armas de longo alcance:</strong> Só é possível esquivar se o atacante
+                  tirar
                   menos de 15 no dado puro.</li>
               </ul>
             </div>
@@ -1554,10 +1736,13 @@
           <!-- Contra-Ataque (Reação Complexa) -->
           <div class="bg-stone-950 p-4 rounded border border-amber-900/50 space-y-2">
             <div class="flex justify-between items-center">
-
+              <h4 class="font-cinzel font-bold text-amber-400 text-sm flex items-center gap-2">
+                <i class="fa-solid fa-hand-fist text-amber-500"></i> Contra-Ataque (Reação Complexa)
+              </h4>
               <span
-                class="px-1.5 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800 font-mono text-[10px]">1
-                PE + Reação Complexa</span>
+                class="px-1.5 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800 font-mono text-[10px]">
+                Reação Complexa
+              </span>
             </div>
             <p class="text-stone-300 text-xs leading-relaxed">
               Ao ser alvo de um ataque corpo a corpo, você pode declarar um <strong>Contra-Ataque</strong> instintivo
@@ -1579,27 +1764,29 @@
           </div>
         </div>
 
-       <!-- 3. Sistema de Combos -->
+        <!-- 3. Sistema de Combos -->
         <div class="bg-parchment gold-border p-5 rounded-lg space-y-4">
           <div class="border-b border-gold-600/40 pb-2 flex flex-col sm:flex-row justify-between sm:items-center gap-2">
             <div>
               <h3 class="font-cinzel text-lg text-gold-400 font-bold flex items-center gap-2 glow-gold">
                 <i class="fa-solid fa-users-gear text-gold-500"></i> Sistema de Combos & Táticas em Grupo
               </h3>
-              <p class="text-xs text-stone-400">Ações coordenadas entre dois ou mais combatentes. A falha pode gerar riscos severos ao grupo.</p>
+              <p class="text-xs text-stone-400">Ações coordenadas entre dois ou mais combatentes. A falha pode gerar
+                riscos severos ao grupo.</p>
             </div>
             <span class="text-xs text-stone-400 font-mono">Fidelidade Regras Caminhantes</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-            
+
             <!-- 1. Ataque em Sequência -->
             <div class="bg-stone-950 p-3.5 rounded border border-stone-800 space-y-1.5">
               <strong class="text-gold-300 block font-cinzel text-sm">1. Ataque em Sequência</strong>
               <p class="text-stone-400">2+ aliados com o mesmo alvo, agindo em ordem seguida na iniciativa.</p>
               <div class="text-gold-500 font-mono text-[11px]">
                 <strong>Efeito:</strong> Cada acerto dá +1 acumulativo no teste do próximo aliado.<br>
-                <strong>Risco:</strong> Se um errar, quebra a sequência e o alvo ganha +2 para reagir contra a investida.
+                <strong>Risco:</strong> Se um errar, quebra a sequência e o alvo ganha +2 para reagir contra a
+                investida.
               </div>
             </div>
 
@@ -1618,7 +1805,8 @@
               <strong class="text-gold-300 block font-cinzel text-sm">3. Ataque Concentrado</strong>
               <p class="text-stone-400">3+ aliados declaram ataque ao mesmo alvo antes de rolar dados.</p>
               <div class="text-gold-500 font-mono text-[11px]">
-                <strong>Efeito:</strong> +2 no acerto a partir do primeiro golpe conectado e +50% de dano total somado.<br>
+                <strong>Efeito:</strong> +2 no acerto a partir do primeiro golpe conectado e +50% de dano total
+                somado.<br>
                 <strong>Risco:</strong> Se a maioria errar, o último fica Exposto (-2 GD, -5 Reflexo).
               </div>
             </div>
@@ -1683,13 +1871,14 @@
               <h3 class="font-cinzel text-lg text-gold-400 font-bold flex items-center gap-2 glow-gold">
                 <i class="fa-solid fa-handshake-slash text-amber-500"></i> Mecânica de Ocupar um Inimigo
               </h3>
-              <p class="text-xs text-stone-400">Manter um alvo preso em combate para proteger aliados. Durante a ocupação, todos os ocupadores causam metade do dano (50%).</p>
+              <p class="text-xs text-stone-400">Manter um alvo preso em combate para proteger aliados. Durante a
+                ocupação, todos os ocupadores causam metade do dano (50%).</p>
             </div>
             <span class="text-xs text-stone-400 font-mono">Foco: Controle Tático</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            
+
             <!-- Ocupação Individual & Grupo -->
             <div class="bg-stone-950 p-4 rounded border border-stone-800 space-y-2">
               <h4 class="font-cinzel font-bold text-amber-400 text-sm">1. Ocupação Individual & em Grupo</h4>
@@ -1697,10 +1886,12 @@
                 <strong>Distância:</strong> Manter-se dentro de até metade do seu raio de ataque do alvo.
               </p>
               <p class="text-stone-300">
-                <strong>Teste Inicial:</strong> Fazer um teste de <strong>Tática</strong> contra a DT do alvo. No grupo, pelo menos metade dos participantes deve passar no teste (DT menor que individual).
+                <strong>Teste Inicial:</strong> Fazer um teste de <strong>Tática</strong> contra a DT do alvo. No grupo,
+                pelo menos metade dos participantes deve passar no teste (DT menor que individual).
               </p>
               <p class="text-stone-300">
-                <strong>Manutenção:</strong> Os ocupadores só podem realizar ataques e defesas. Tentar qualquer outra ação cria brechas, expondo o personagem a ataques de oportunidade.
+                <strong>Manutenção:</strong> Os ocupadores só podem realizar ataques e defesas. Tentar qualquer outra
+                ação cria brechas, expondo o personagem a ataques de oportunidade.
               </p>
             </div>
 
@@ -1708,13 +1899,17 @@
             <div class="bg-stone-950 p-4 rounded border border-stone-800 space-y-2">
               <h4 class="font-cinzel font-bold text-amber-400 text-sm">2. Brechas, Quebra & Oportunidade</h4>
               <p class="text-stone-300">
-                <strong>Brechas:</strong> Ocorrem quando um ocupador se afasta demais, realiza ações fora de ataque/defesa, é atacado exposto ou fica atordoado.
+                <strong>Brechas:</strong> Ocorrem quando um ocupador se afasta demais, realiza ações fora de
+                ataque/defesa, é atacado exposto ou fica atordoado.
               </p>
               <p class="text-stone-300">
-                <strong>Quebra de Ocupação:</strong> Se o alvo sair da metade da área de ataque, os ocupadores têm 1 turno para se reposicionar. Se o alvo sair da área total de ataque, a ocupação rompe imediatamente (exige novo teste de Tática para retomar).
+                <strong>Quebra de Ocupação:</strong> Se o alvo sair da metade da área de ataque, os ocupadores têm 1
+                turno para se reposicionar. Se o alvo sair da área total de ataque, a ocupação rompe imediatamente
+                (exige novo teste de Tática para retomar).
               </p>
               <p class="text-stone-300">
-                <strong>Ataque de Oportunidade:</strong> Disparado imediatamente fora do turno sempre que um alvo tenta fugir ou um ocupador se expõe abrindo uma brecha.
+                <strong>Ataque de Oportunidade:</strong> Disparado imediatamente fora do turno sempre que um alvo tenta
+                fugir ou um ocupador se expõe abrindo uma brecha.
               </p>
             </div>
 
@@ -1732,7 +1927,8 @@
                 <i class="fa-solid fa-shield-cat text-gold-500"></i> Proteção, Armaduras & Escudos
               </h3>
               <p class="text-xs text-stone-400">
-                Regras para Redução de Dano (RD), ocupação de slots de inventário e bônus de Bloqueio por Grau de Defesa (GD).
+                Regras para Redução de Dano (RD), ocupação de slots de inventário e bônus de Bloqueio por Grau de Defesa
+                (GD).
               </p>
             </div>
             <span class="text-xs text-stone-400 font-mono">Absorção de Impacto</span>
@@ -1744,7 +1940,9 @@
               <i class="fa-solid fa-shirt text-amber-500"></i> 1. Armaduras & Redução de Dano (RD)
             </h4>
             <p class="text-xs text-stone-300 leading-relaxed">
-              No <strong>Pantheon</strong>, armaduras não alteram sua Dificuldade de Defesa (GD), mas absorvem diretamente a quantidade de dano sofrido em cada golpe. Cada armadura ocupa <strong>1 Slot da sua respetiva categoria de peso</strong> no inventário.
+              No <strong>Pantheon</strong>, armaduras não alteram sua Dificuldade de Defesa (GD), mas absorvem
+              diretamente a quantidade de dano sofrido em cada golpe. Cada armadura ocupa <strong>1 Slot da sua
+                respetiva categoria de peso</strong> no inventário.
             </p>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
@@ -1753,9 +1951,12 @@
               <div class="bg-stone-950/90 border border-sky-900/60 p-4 rounded-lg space-y-2">
                 <div class="flex justify-between items-center border-b border-stone-800 pb-2">
                   <h5 class="font-cinzel font-bold text-sky-400 text-xs">Armadura Leve</h5>
-                  <span class="px-2 py-0.5 rounded bg-sky-950 border border-sky-700 text-sky-300 font-mono text-[10px] font-bold">1 Slot Leve</span>
+                  <span
+                    class="px-2 py-0.5 rounded bg-sky-950 border border-sky-700 text-sky-300 font-mono text-[10px] font-bold">1
+                    Slot Leve</span>
                 </div>
-                <div class="bg-stone-900 p-2 rounded border border-sky-900/30 text-center font-mono text-gold-400 text-xs font-bold">
+                <div
+                  class="bg-stone-900 p-2 rounded border border-sky-900/30 text-center font-mono text-gold-400 text-xs font-bold">
                   RD 2 (Absorve 2 de Dano)
                 </div>
                 <p class="text-stone-300 text-[11px] leading-relaxed">
@@ -1770,13 +1971,17 @@
               <div class="bg-stone-950/90 border border-amber-900/60 p-4 rounded-lg space-y-2">
                 <div class="flex justify-between items-center border-b border-stone-800 pb-2">
                   <h5 class="font-cinzel font-bold text-amber-400 text-xs">Armadura Média</h5>
-                  <span class="px-2 py-0.5 rounded bg-amber-950 border border-amber-700 text-amber-300 font-mono text-[10px] font-bold">1 Slot Médio</span>
+                  <span
+                    class="px-2 py-0.5 rounded bg-amber-950 border border-amber-700 text-amber-300 font-mono text-[10px] font-bold">1
+                    Slot Médio</span>
                 </div>
-                <div class="bg-stone-900 p-2 rounded border border-amber-900/30 text-center font-mono text-gold-400 text-xs font-bold">
+                <div
+                  class="bg-stone-900 p-2 rounded border border-amber-900/30 text-center font-mono text-gold-400 text-xs font-bold">
                   RD 4 (Absorve 4 de Dano)
                 </div>
                 <p class="text-stone-300 text-[11px] leading-relaxed">
-                  Couro batido reforçado, brigandina ou cota de malha leve. Equilíbrio perfeito entre defesa e agilidade.
+                  Couro batido reforçado, brigandina ou cota de malha leve. Equilíbrio perfeito entre defesa e
+                  agilidade.
                 </p>
                 <div class="text-amber-300 text-[10px] font-bold border-t border-stone-900 pt-1.5">
                   ⚠ Exige ao menos Vigor 1 para ser carregada sem converter slots.
@@ -1787,9 +1992,12 @@
               <div class="bg-stone-950/90 border border-red-900/60 p-4 rounded-lg space-y-2">
                 <div class="flex justify-between items-center border-b border-stone-800 pb-2">
                   <h5 class="font-cinzel font-bold text-red-400 text-xs">Armadura Pesada</h5>
-                  <span class="px-2 py-0.5 rounded bg-red-950 border border-red-700 text-red-300 font-mono text-[10px] font-bold">1 Slot Pesado</span>
+                  <span
+                    class="px-2 py-0.5 rounded bg-red-950 border border-red-700 text-red-300 font-mono text-[10px] font-bold">1
+                    Slot Pesado</span>
                 </div>
-                <div class="bg-stone-900 p-2 rounded border border-red-900/30 text-center font-mono text-gold-400 text-xs font-bold">
+                <div
+                  class="bg-stone-900 p-2 rounded border border-red-900/30 text-center font-mono text-gold-400 text-xs font-bold">
                   RD 6 (Absorve 6 de Dano)
                 </div>
                 <p class="text-stone-300 text-[11px] leading-relaxed">
@@ -1810,7 +2018,9 @@
               <i class="fa-solid fa-shield-halved text-emerald-500"></i> 2. Escudos & Bônus de Bloqueio (GD + 1)
             </h4>
             <p class="text-xs text-stone-300 leading-relaxed">
-              Escudos aumentam drasticamente a eficiência da Reação Complexa de <strong>Bloqueio</strong> (<span class="text-gold-300">Vigor + Percepção + [GD × 2]</span>). Por sua natureza defensiva, cada escudo possui <strong>+1 Grau de Defesa (GD) além do seu peso real</strong>:
+              Escudos aumentam drasticamente a eficiência da Reação Complexa de <strong>Bloqueio</strong> (<span
+                class="text-gold-300">Vigor + Percepção + [GD × 2]</span>). Por sua natureza defensiva, cada escudo
+              possui <strong>+1 Grau de Defesa (GD) além do seu peso real</strong>:
             </p>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
@@ -1833,7 +2043,8 @@
               <div class="bg-stone-950 p-3.5 rounded border border-stone-800 space-y-1.5">
                 <div class="flex justify-between items-center border-b border-stone-900 pb-1">
                   <strong class="text-amber-400 font-cinzel text-xs">Escudo Médio (Gota / Redondo)</strong>
-                  <span class="px-1.5 py-0.5 rounded bg-stone-900 text-amber-400 font-mono text-[10px]">1 Slot Médio</span>
+                  <span class="px-1.5 py-0.5 rounded bg-stone-900 text-amber-400 font-mono text-[10px]">1 Slot
+                    Médio</span>
                 </div>
                 <div class="text-gold-400 font-mono text-[11px] font-bold">
                   Peso Real: Médio | GD Efetivo: 3 (+6 Bloqueio)
@@ -1847,73 +2058,83 @@
               <div class="bg-stone-950 p-3.5 rounded border border-stone-800 space-y-1.5">
                 <div class="flex justify-between items-center border-b border-stone-900 pb-1">
                   <strong class="text-red-400 font-cinzel text-xs">Escudo Pesado (Pavês / Torre)</strong>
-                  <span class="px-1.5 py-0.5 rounded bg-stone-900 text-red-400 font-mono text-[10px]">1 Slot Pesado</span>
+                  <span class="px-1.5 py-0.5 rounded bg-stone-900 text-red-400 font-mono text-[10px]">1 Slot
+                    Pesado</span>
                 </div>
                 <div class="text-gold-400 font-mono text-[11px] font-bold">
                   Peso Real: Pesado | GD Efetivo: 4 (+8 Bloqueio)
                 </div>
                 <p class="text-stone-400 text-[11px]">
-                  Muralha de madeira e aço de corpo inteiro. Concede <strong>Cobertura Parcial (+2 Defesa)</strong> contra projéteis e reduz o Deslocamento em <strong>-1m</strong>.
+                  Muralha de madeira e aço de corpo inteiro. Concede <strong>Cobertura Parcial (+2 Defesa)</strong>
+                  contra projéteis e reduz o Deslocamento em <strong>-1m</strong>.
                 </p>
               </div>
 
             </div>
           </div>
-<!-- BLOCO 2: ZONAS DE ALCANCE E POSICIONAMENTO -->
+          <!-- BLOCO 2: ZONAS DE ALCANCE E POSICIONAMENTO -->
           <div class="space-y-3 pt-2 border-t border-stone-800">
             <h4 class="font-cinzel text-xs font-bold text-sky-400 uppercase tracking-wider flex items-center gap-2">
               <i class="fa-solid fa-ruler-combined text-sky-500"></i> 2. Zonas de Alcance & Cobertura
             </h4>
             <p class="text-xs text-stone-300 leading-relaxed">
-              O espaço em combate é gerenciado de forma abstrata por Zonas ou por metros para facilitar a movimentação tática no campo.
+              O espaço em combate é gerenciado de forma abstrata por Zonas ou por metros para facilitar a movimentação
+              tática no campo.
             </p>
 
             <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
-              
+
               <div class="bg-stone-950 p-3 rounded border border-red-900/40 space-y-1">
                 <strong class="text-red-400 font-cinzel block text-xs">Corpo a Corpo (Engajado)</strong>
                 <span class="text-stone-500 font-mono text-[10px] block">Distância: 0 a 1,5 metros</span>
-                <p class="text-stone-400 text-[11px]">Distância de contato direto. Tentar sair dessa zona sem usar a ação <em>Desengajar</em> provoca <strong>Ataque de Oportunidade</strong> dos inimigos próximos.</p>
+                <p class="text-stone-400 text-[11px]">Distância de contato direto. Tentar sair dessa zona sem usar a
+                  ação <em>Desengajar</em> provoca <strong>Ataque de Oportunidade</strong> dos inimigos próximos.</p>
               </div>
 
               <div class="bg-stone-950 p-3 rounded border border-amber-900/40 space-y-1">
                 <strong class="text-amber-400 font-cinzel block text-xs">Alcance Curto</strong>
                 <span class="text-stone-500 font-mono text-[10px] block">Distância: 3 a 9 metros</span>
-                <p class="text-stone-400 text-[11px]">Distância de 1 Ação de Movimento. Ideal para arremesso de facas, machadinhas e magias/poderes de impacto rápido.</p>
+                <p class="text-stone-400 text-[11px]">Distância de 1 Ação de Movimento. Ideal para arremesso de facas,
+                  machadinhas e magias/poderes de impacto rápido.</p>
               </div>
 
               <div class="bg-stone-950 p-3 rounded border border-sky-900/40 space-y-1">
                 <strong class="text-sky-400 font-cinzel block text-xs">Alcance Médio</strong>
                 <span class="text-stone-500 font-mono text-[10px] block">Distância: 12 a 24 metros</span>
-                <p class="text-stone-400 text-[11px]">Zona perfeita para disparos de arcos e pistolas. Exige 2 turnos de movimento direto para alcançar em corpo a corpo.</p>
+                <p class="text-stone-400 text-[11px]">Zona perfeita para disparos de arcos e pistolas. Exige 2 turnos de
+                  movimento direto para alcançar em corpo a corpo.</p>
               </div>
 
               <div class="bg-stone-950 p-3 rounded border border-purple-900/40 space-y-1">
                 <strong class="text-purple-400 font-cinzel block text-xs">Alcance Longo / Extremo</strong>
                 <span class="text-stone-500 font-mono text-[10px] block">Distância: 30+ metros</span>
-                <p class="text-stone-400 text-[11px]">Requer visão limpa ou armas pesadas (bestas pesadas, rifles). Ataques a essa distância sofrem <strong>-1 d20 sem mirante preparado</strong>.</p>
+                <p class="text-stone-400 text-[11px]">Requer visão limpa ou armas pesadas (bestas pesadas, rifles).
+                  Ataques a essa distância sofrem <strong>-1 d20 sem mirante preparado</strong>.</p>
               </div>
 
             </div>
 
             <!-- Regra Rápida de Cobertura -->
-            <div class="bg-stone-950 p-3 rounded border border-stone-800 text-xs flex flex-col sm:flex-row justify-between sm:items-center gap-2">
+            <div
+              class="bg-stone-950 p-3 rounded border border-stone-800 text-xs flex flex-col sm:flex-row justify-between sm:items-center gap-2">
               <div class="space-y-0.5">
                 <strong class="text-gold-300 font-cinzel text-xs flex items-center gap-1.5">
                   <i class="fa-solid fa-person-shelter text-gold-500"></i> Tipos de Cobertura de Campo
                 </strong>
                 <p class="text-stone-400 text-[11px]">
-                  <strong>Cobertura Parcial (Meio Corpo):</strong> Concede +2 na Defesa/Esquiva contra disparos à distância.
+                  <strong>Cobertura Parcial (Meio Corpo):</strong> Concede +2 na Defesa/Esquiva contra disparos à
+                  distância.
                   <br>
-                  <strong>Cobertura Total (Parede/Rochas):</strong> Impede ataques diretos à distância até que o atirador mude de ângulo.
+                  <strong>Cobertura Total (Parede/Rochas):</strong> Impede ataques diretos à distância até que o
+                  atirador mude de ângulo.
                 </p>
               </div>
             </div>
           </div>
 
         </div>
-          
-        
+
+
 
         <!-- 5. Compêndio Completo de Condições & Sequelas -->
         <div class="bg-parchment gold-border p-5 rounded-lg space-y-5">
@@ -2051,7 +2272,8 @@
 
               <div class="bg-stone-950 p-2.5 rounded border border-red-900/40 space-y-1">
                 <strong class="text-red-300 font-cinzel block">Deformado / Dismorfia</strong>
-                <p class="text-stone-400">Sofre <strong>-2 dados</strong> em testes sociais convencionais de Astúcia ou
+                <p class="text-stone-400">Sofre <strong>-2 dados</strong> em testes sociais convencionais de Autoridade
+                  e
                   Persuasão (exceto Intimidação).</p>
               </div>
 
@@ -2133,7 +2355,7 @@
     </main>
   </div>
 
-  
+
 
   <!-- FOOTER -->
   <footer class="border-t border-gold-900/40 bg-stone-950 py-4 mt-8 text-center text-xs text-stone-500 font-cinzel">
