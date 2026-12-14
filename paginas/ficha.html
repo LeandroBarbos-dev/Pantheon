@@ -575,6 +575,7 @@
   <header class="card head">
     <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap">
       <a id="btn-voltar" href="../index.html" class="btn" style="text-decoration:none">← Mesa</a>
+      <a id="btn-abrir-mapa" href="#" class="btn" style="text-decoration:none; border-color:rgba(45,212,191,0.55); color:#5eead4">🗺️ Mapa</a>
       <input class="nome-personagem" id="nome" placeholder="Nome do personagem" style="flex:1; min-width:180px">
       <span class="chip" id="badge-etapa">Carregando...</span>
       <button class="btn pri" id="btn-finalizar" hidden onclick="finalizarCriacaoFicha()">🔒 Finalizar Criação</button>
@@ -785,6 +786,7 @@
 
     const getEl = selector => document.querySelector(selector);
     getEl('#btn-voltar').href = `mesa.html?id=${mesaId}`;
+    getEl('#btn-abrir-mapa').href = `mapa.html?id=${mesaId}&fichaId=${fichaId}`;
 
     const ATRIBUTOS = [
       ['potencia', 'POT', 'r'],
@@ -2715,7 +2717,9 @@
 
     function renderizarMacros() {
       const lista = fichaDoc.macros || [];
-      getEl('#macros').innerHTML = lista.length ? '' : '<span class="mut">Nenhuma macro salva.</span>';
+      const personalizados = fichaDoc.testesPersonalizados || [];
+      const box = getEl('#macros');
+      box.innerHTML = (lista.length || personalizados.length) ? '' : '<span class="mut">Nenhuma macro salva.</span>';
 
       lista.forEach((macro, i) => {
         const div = document.createElement('div');
@@ -2724,7 +2728,7 @@
           <div style="min-width:0">
             <div class="cz" style="font-size:12px; font-weight:700">${macro.nome}</div>
             <div class="mut" style="font-style:normal; font-family:monospace; font-size:10px">
-              ${macro.attrs.map(obterSiglaAtributo).join('+')}${macro.per ? ' | ' + macro.per : ''}
+              ${(macro.attrs || []).map(obterSiglaAtributo).join('+')}${macro.per ? ' | ' + macro.per : ''}
             </div>
           </div>
           <span style="display:flex; gap:6px; align-items:center">
@@ -2734,10 +2738,16 @@
         `;
         div.querySelector('.pri').onclick = () => {
           selecaoTeste = {
-            attrs: [...macro.attrs],
+            attrs: [...(macro.attrs || [])],
             per: macro.per && macro.per in computado.pericias ? macro.per : null,
             hab: macro.hab && computado.habilidades.some(h => h.id === macro.hab) ? macro.hab : null
           };
+          if (macro.equipUid) {
+            const selEq = getEl('#sel-equip-teste');
+            if ([...selEq.options].some(o => o.value === macro.equipUid)) selEq.value = macro.equipUid;
+            if (macro.modoEq) getEl('#sel-modo-equip').value = macro.modoEq;
+            atualizarBotaoDanoArma();
+          }
           renderizarSelecaoTeste();
           executarRolarDado();
         };
@@ -2746,7 +2756,53 @@
           novas.splice(i, 1);
           await updateDoc(doc(db, "fichas", fichaId), { macros: novas });
         };
-        getEl('#macros').appendChild(div);
+        box.appendChild(div);
+      });
+
+      personalizados.forEach((t, i) => {
+        const div = document.createElement('div');
+        div.className = 'mrow';
+        const resumo = t.tipo === 'd20'
+          ? `${t.pool == 0 ? 'Deficiência 2d20' : `${t.pool}d20`} ${t.bonus >= 0 ? '+' : ''}${t.bonus} (Crít ${t.crit}+)`
+          : `${t.qtd}d${t.faces}${t.mod ? (t.mod > 0 ? `+${t.mod}` : t.mod) : ''} (${t.modo})`;
+        div.innerHTML = `
+          <div style="min-width:0">
+            <div class="cz" style="font-size:12px; font-weight:700">✨ ${t.nome}</div>
+            <div class="mut" style="font-style:normal; font-family:monospace; font-size:10px">${resumo}</div>
+          </div>
+          <span style="display:flex; gap:6px; align-items:center">
+            <button class="btn pri">Rolar</button>
+            <button class="x" title="Excluir">🗑</button>
+          </span>
+        `;
+        div.querySelector('.pri').onclick = async () => {
+          if (t.tipo === 'd20') {
+            const pool = Math.max(0, parseInt(t.pool) || 0);
+            const bonus = parseInt(t.bonus) || 0;
+            const crit = Math.max(2, parseInt(t.crit) || 20);
+            const r20 = () => 1 + Math.floor(Math.random() * 20);
+            const dados = pool === 0 ? [r20(), r20()] : Array.from({ length: pool }, r20);
+            const esc = pool === 0 ? Math.min(...dados) : Math.max(...dados);
+            const cVal = (dados.filter(d => d >= crit).length - dados.filter(d => d === 1).length) * 2;
+            const total = esc + bonus + cVal;
+            await registrarRolagemMesa(total, `${t.nome} · ${pool === 0 ? 'Deficiência' : `${pool}d20`}`, `Dados [${dados.join(',')}] · Bônus ${bonus >= 0 ? '+' : ''}${bonus} · Crít ${cVal}`);
+          } else {
+            const qtd = Math.max(1, parseInt(t.qtd) || 1);
+            const faces = Math.max(2, parseInt(t.faces) || 6);
+            const mod = parseInt(t.mod) || 0;
+            const modo = t.modo || 'soma';
+            const dados = Array.from({ length: qtd }, () => 1 + Math.floor(Math.random() * faces));
+            const base = modo === 'soma' ? dados.reduce((a, b) => a + b, 0) : (modo === 'maior' ? Math.max(...dados) : Math.min(...dados));
+            const total = base + mod;
+            await registrarRolagemMesa(total, `${t.nome} · ${qtd}d${faces} (${modo})`, `[${dados.join(',')}]${mod ? ` + (${mod})` : ''}`);
+          }
+        };
+        div.querySelector('.x').onclick = async () => {
+          const novos = [...personalizados];
+          novos.splice(i, 1);
+          await updateDoc(doc(db, "fichas", fichaId), { testesPersonalizados: novos });
+        };
+        box.appendChild(div);
       });
     }
 
