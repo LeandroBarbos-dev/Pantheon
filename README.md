@@ -15,6 +15,12 @@ Plataforma web completa para gestão de mesas, criação de personagens e evolu�
 * **Árvores de Evolução Visuais:**
   * Visualizador interativo com *pan* e *zoom*, conexões SVG coloridas por tipo de ramificação (`Livre`, `Exclusiva` e `Restritiva` com trava de limite), escolhas ambíguas (A/B) e bônus automático de recursos (`+2` em HP/SAN/PE) para personagens de raiz única.
   * Inclui a **Árvore Padrão (Caminho do Sobrevivente)** e árvores especializadas de classe/raiz (como *Caçador*, *Lenhador*, *Guarda / Vigia* e *Cozinheiro / Padeiro*).
+* **Mapa em Tempo Real (`mapa.html`):**
+  * Vários mapas por mesa (criar, duplicar, renomear, excluir) e botão *Mostrar aos jogadores* para trocar o cenário ao vivo.
+  * Grid de distância configurável (tamanho, metros por quadrado, regra de diagonal), régua e medição automática ao arrastar tokens.
+  * Ferramentas de cenário: lápis, linha, parede, retângulo, círculo/área, texto, carimbos (árvores, portas, baús...), pintura de terreno por quadrado e borracha, com desfazer (`Ctrl+Z`).
+  * Foto de fundo importada (ImgBB) com escala, posição, opacidade e ajuste ao grid; tokens de fichas e NPCs (ocultáveis) e *ping* (`Alt + clique`).
+  * Dados no Firestore: coleções `mapas` e `mapaElementos`, e campo `mapaAtivoId` na mesa.
 * **Histórico em Tempo Real & Customização:**
   * Feed lateral sincronizado com todas as rolagens, curas e descansos da mesa.
   * Alternância entre tema escuro/claro, 5 paletas de cores (*Ouro*, *Carmesim*, *Esmeralda*, *Safira*, *Violeta*) e reorganização dos blocos da ficha via *drag & drop*.

@@ -65,6 +65,9 @@
         <a id="btn-abrir-editor" href="#" class="hidden items-center gap-2 px-3 py-2 rounded bg-amber-950/80 border border-amber-600 hover:bg-amber-800/60 text-amber-300 font-cinzel text-xs font-bold">
           <i class="fa-solid fa-diagram-project"></i> Editor de Árvores
         </a>
+        <a id="btn-abrir-mapa" href="#" class="flex items-center gap-2 px-3 py-2 rounded bg-teal-950/80 border border-teal-500/70 hover:border-teal-300 text-teal-200 font-cinzel text-xs font-bold">
+          <i class="fa-solid fa-map-location-dot"></i> Mapa
+        </a>
         <button id="btn-nova-ficha" class="flex items-center gap-2 px-4 py-2 rounded bg-gold-600 hover:bg-gold-500 text-stone-950 font-cinzel text-xs font-bold">
           <i class="fa-solid fa-plus"></i> Nova Ficha
         </button>
@@ -780,6 +783,7 @@
     const params = new URLSearchParams(window.location.search);
     const mesaId = params.get('id');
     if (!mesaId) window.location.href = '../index.html';
+    document.getElementById('btn-abrir-mapa').href = `mapa.html?id=${mesaId}`;
 
     const IMGBB_API_KEY = '6da74d7373d43722422506cdfcf7e9c8';
     const IMGBB_ENDPOINT = 'https://api.imgbb.com/1/upload';

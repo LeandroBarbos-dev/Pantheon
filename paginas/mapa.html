@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PANTHEON · Mapa da Mesa</title>
+  <link rel="icon" type="image/svg+xml" href="../image/favicon.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Faustina:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: { 300: '#f6e05e', 400: '#ecc94b', 500: '#d69e2e', 600: '#b7791f', 700: '#975a16' },
+            parchment: { light: '#2a2620', DEFAULT: '#1c1917', dark: '#12100e', border: '#3d3326' }
+          },
+          fontFamily: { cinzel: ['Cinzel', 'serif'], body: ['Faustina', 'serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body { height: 100%; overflow: hidden; }
+    body { background-color: #090807; color: #e2d8c3; font-family: 'Faustina', serif; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090807; }
+    ::-webkit-scrollbar-thumb { background: #3d3326; border-radius: 3px; }
+
+    #palco { position: relative; flex: 1; overflow: hidden; background: #050404; }
+    #mapa { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+    .tool-btn {
+      width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      color: #a8a29e; border: 1px solid transparent; position: relative; transition: all .12s;
+    }
+    .tool-btn:hover { background: #1c1917; color: #f6e05e; border-color: #3d3326; }
+    .tool-btn.ativo { background: #b7791f; color: #0c0a09; border-color: #f6e05e; box-shadow: 0 0 10px rgba(236, 201, 75, .35); }
+    .tool-btn.desativado { opacity: .25; pointer-events: none; }
+    .tool-btn .tecla { position: absolute; right: 2px; bottom: 0; font-size: 8px; font-family: monospace; opacity: .6; }
+
+    .tab-btn { flex: 1; padding: 8px 4px; font-family: 'Cinzel', serif; font-size: 10px; font-weight: 700; color: #78716c; border-bottom: 2px solid transparent; text-transform: uppercase; letter-spacing: .05em; }
+    .tab-btn:hover { color: #e7e5e4; }
+    .tab-btn.ativo { color: #f6e05e; border-color: #d69e2e; }
+
+    .swatch { width: 22px; height: 22px; border-radius: 5px; border: 2px solid rgba(255, 255, 255, .15); cursor: pointer; flex-shrink: 0; }
+    .swatch.ativo { border-color: #f6e05e; box-shadow: 0 0 0 2px rgba(236, 201, 75, .4); }
+    .emoji-btn { width: 32px; height: 32px; border-radius: 6px; font-size: 19px; display: flex; align-items: center; justify-content: center; border: 1px solid transparent; }
+    .emoji-btn:hover { background: #292524; }
+    .emoji-btn.ativo { background: #422006; border-color: #d69e2e; }
+
+    .campo { width: 100%; background: #1c1917; border: 1px solid #44403c; border-radius: 4px; padding: 4px 8px; color: #e7e5e4; font-size: 12px; }
+    .campo:focus { outline: none; border-color: #d69e2e; }
+    .rotulo { font-family: 'Cinzel', serif; font-size: 10px; color: #a8a29e; display: block; margin-bottom: 2px; }
+    .bloco { background: #0c0a09; border: 1px solid #292524; border-radius: 8px; padding: 10px; }
+    .btn-mini { padding: 4px 8px; border-radius: 4px; font-size: 11px; background: #1c1917; border: 1px solid #44403c; color: #d6d3d1; }
+    .btn-mini:hover { border-color: #d69e2e; color: #f6e05e; }
+    input[type=range] { accent-color: #d69e2e; }
+    input[type=color] { height: 26px; width: 34px; padding: 0; border: 1px solid #44403c; border-radius: 4px; background: transparent; cursor: pointer; }
+
+    #toast { transition: opacity .25s, transform .25s; }
+  </style>
+</head>
+
+<body class="h-screen flex flex-col">
+
+  <!-- CABEÇALHO -->
+  <header class="border-b border-gold-600/50 bg-parchment-dark/95 z-30 shrink-0">
+    <div class="px-3 py-2 flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center gap-3 min-w-0">
+        <a id="link-voltar" href="#" class="px-3 py-1.5 rounded bg-stone-900 border border-stone-700 hover:border-gold-500 text-xs font-cinzel text-stone-300 shrink-0">
+          ← Mesa
+        </a>
+        <div class="min-w-0">
+          <h1 class="font-cinzel text-base md:text-lg font-bold text-gold-400 truncate">
+            <i class="fa-solid fa-map-location-dot"></i> <span id="titulo-mapa">Mapa</span>
+          </h1>
+          <div class="flex items-center gap-2 text-[11px] text-stone-400">
+            <span id="mesa-nome">Carregando...</span>
+            <span id="badge-papel" class="px-1.5 py-0.5 rounded font-cinzel text-[9px] uppercase border border-stone-700"></span>
+            <span class="flex items-center gap-1 text-emerald-400"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Ao vivo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="badge-exibindo" class="hidden items-center gap-1.5 px-2 py-1 rounded bg-emerald-950/70 border border-emerald-600/70 text-emerald-300 font-cinzel text-[10px] font-bold">
+          <i class="fa-solid fa-tower-broadcast"></i> Visível aos jogadores
+        </span>
+        <button id="btn-exibir" class="hidden items-center gap-2 px-3 py-1.5 rounded bg-gold-600 hover:bg-gold-500 text-stone-950 font-cinzel text-xs font-bold">
+          <i class="fa-solid fa-eye"></i> Mostrar aos jogadores
+        </button>
+        <button id="btn-ocultar" class="hidden items-center gap-2 px-3 py-1.5 rounded bg-stone-900 border border-stone-700 hover:border-red-500 text-stone-300 font-cinzel text-xs">
+          <i class="fa-solid fa-eye-slash"></i> Ocultar
+        </button>
+        <button id="btn-toggle-painel" class="px-3 py-1.5 rounded bg-stone-900 border border-stone-700 hover:border-gold-500 text-stone-300 text-xs" title="Mostrar/ocultar painel">
+          <i class="fa-solid fa-table-columns"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="flex-1 flex min-h-0">
+
+    <!-- BARRA DE FERRAMENTAS -->
+    <aside id="toolbar" class="w-[52px] shrink-0 bg-parchment-dark border-r border-stone-800 flex flex-col items-center gap-1 py-2 overflow-y-auto"></aside>
+
+    <!-- ÁREA CENTRAL -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <div id="barra-opcoes" class="shrink-0 min-h-[44px] bg-stone-950/95 border-b border-stone-800 px-3 py-1.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs"></div>
+
+      <div id="palco">
+        <canvas id="mapa"></canvas>
+
+        <!-- Estado vazio -->
+        <div id="overlay-vazio" class="hidden absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div class="pointer-events-auto bg-parchment border border-gold-600/60 rounded-xl p-6 max-w-sm text-center space-y-3 shadow-2xl">
+            <div class="text-4xl">🗺️</div>
+            <h2 id="vazio-titulo" class="font-cinzel font-bold text-gold-400">Nenhum mapa</h2>
+            <p id="vazio-texto" class="text-sm text-stone-400"></p>
+            <button id="btn-vazio-criar" class="hidden px-4 py-2 rounded bg-gold-600 hover:bg-gold-500 text-stone-950 font-cinzel text-xs font-bold">
+              <i class="fa-solid fa-plus"></i> Criar primeiro mapa
+            </button>
+          </div>
+        </div>
+
+        <!-- HUD -->
+        <div id="hud" class="absolute left-2 bottom-2 px-2.5 py-1.5 rounded bg-black/70 border border-stone-800 text-[11px] font-mono text-stone-300 pointer-events-none select-none"></div>
+        <div class="absolute right-2 bottom-2 flex flex-col gap-1">
+          <button id="btn-zoom-mais" class="w-8 h-8 rounded bg-black/70 border border-stone-700 hover:border-gold-500 text-stone-200" title="Aproximar (+)"><i class="fa-solid fa-plus"></i></button>
+          <button id="btn-zoom-menos" class="w-8 h-8 rounded bg-black/70 border border-stone-700 hover:border-gold-500 text-stone-200" title="Afastar (-)"><i class="fa-solid fa-minus"></i></button>
+          <button id="btn-enquadrar" class="w-8 h-8 rounded bg-black/70 border border-stone-700 hover:border-gold-500 text-stone-200" title="Enquadrar mapa (0)"><i class="fa-solid fa-expand"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAINEL LATERAL -->
+    <aside id="painel" class="w-80 shrink-0 bg-parchment border-l border-stone-800 flex flex-col min-h-0">
+      <nav id="abas" class="flex border-b border-stone-800 shrink-0">
+        <button class="tab-btn" data-aba="mapas" data-mestre="1"><i class="fa-solid fa-layer-group"></i> Mapas</button>
+        <button class="tab-btn" data-aba="cenario" data-mestre="1"><i class="fa-solid fa-mountain-sun"></i> Cenário</button>
+        <button class="tab-btn" data-aba="tokens"><i class="fa-solid fa-chess-pawn"></i> Tokens</button>
+        <button class="tab-btn" data-aba="atalhos"><i class="fa-solid fa-keyboard"></i></button>
+      </nav>
+
+      <div class="flex-1 overflow-y-auto p-3 space-y-3 text-xs">
+
+        <!-- ABA MAPAS -->
+        <section data-painel="mapas" class="space-y-3 hidden">
+          <div class="bloco space-y-2">
+            <h3 class="font-cinzel font-bold text-gold-300 text-[11px] uppercase">Novo mapa</h3>
+            <input id="novo-mapa-nome" class="campo" placeholder="Nome (ex: Taverna do Corvo, Floresta...)">
+            <div>
+              <span class="rotulo">Modelo de cenário</span>
+              <div id="novo-mapa-templates" class="grid grid-cols-4 gap-1.5"></div>
+            </div>
+            <button id="btn-criar-mapa" class="w-full px-3 py-1.5 rounded bg-gold-600 hover:bg-gold-500 text-stone-950 font-cinzel font-bold">
+              <i class="fa-solid fa-plus"></i> Criar mapa
+            </button>
+          </div>
+          <div class="space-y-1.5">
+            <h3 class="font-cinzel font-bold text-stone-400 text-[11px] uppercase">Mapas da mesa</h3>
+            <div id="lista-mapas" class="space-y-1.5"></div>
+          </div>
+        </section>
+
+        <!-- ABA CENÁRIO -->
+        <section data-painel="cenario" class="space-y-3 hidden">
+          <div class="bloco space-y-2">
+            <h3 class="font-cinzel font-bold text-gold-300 text-[11px] uppercase"><i class="fa-solid fa-palette"></i> Cor de fundo</h3>
+            <div class="flex items-center gap-2">
+              <input type="color" id="cfg-cor-fundo">
+              <div id="cfg-templates-fundo" class="flex flex-wrap gap-1"></div>
+            </div>
+          </div>
+
+          <div class="bloco space-y-2">
+            <h3 class="font-cinzel font-bold text-gold-300 text-[11px] uppercase"><i class="fa-solid fa-image"></i> Imagem de fundo</h3>
+            <div class="flex items-center gap-2">
+              <label class="px-3 py-1.5 rounded bg-amber-950 border border-amber-600/70 hover:bg-amber-900/60 text-amber-300 font-cinzel text-[11px] font-bold cursor-pointer">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Importar foto
+                <input type="file" id="cfg-fundo-arquivo" accept="image/*" hidden>
+              </label>
+              <button id="cfg-fundo-remover" class="btn-mini text-red-300">Remover</button>
+            </div>
+            <span id="cfg-fundo-status" class="block text-[10px] text-stone-500 font-mono">Nenhuma imagem</span>
+            <div class="flex gap-1">
+              <input id="cfg-fundo-url" class="campo font-mono text-[10px]" placeholder="...ou cole uma URL de imagem">
+              <button id="cfg-fundo-url-aplicar" class="btn-mini">OK</button>
+            </div>
+            <div>
+              <span class="rotulo">Opacidade <span id="cfg-fundo-opac-val"></span></span>
+              <input type="range" id="cfg-fundo-opac" min="0.05" max="1" step="0.05" class="w-full">
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <div><span class="rotulo">Escala</span><input type="number" id="cfg-fundo-escala" step="0.05" min="0.01" class="campo font-mono"></div>
+              <div><span class="rotulo">X</span><input type="number" id="cfg-fundo-x" step="1" class="campo font-mono"></div>
+              <div><span class="rotulo">Y</span><input type="number" id="cfg-fundo-y" step="1" class="campo font-mono"></div>
+            </div>
+            <div class="bg-stone-900/60 rounded p-2 space-y-1">
+              <span class="rotulo">Alinhar ao grid: quantos quadrados a imagem tem na largura?</span>
+              <div class="flex gap-1">
+                <input type="number" id="cfg-fundo-celulas" min="1" placeholder="ex: 30" class="campo font-mono">
+                <button id="cfg-fundo-ajustar" class="btn-mini whitespace-nowrap">Ajustar</button>
+              </div>
+            </div>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="cfg-fundo-mover" class="accent-amber-500">
+              <span class="text-stone-300">Arrastar a imagem com o mouse <span class="text-stone-500">(ferramenta Selecionar)</span></span>
+            </label>
+          </div>
+
+          <div class="bloco space-y-2">
+            <h3 class="font-cinzel font-bold text-gold-300 text-[11px] uppercase"><i class="fa-solid fa-border-all"></i> Grid de distância</h3>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="cfg-grid-visivel" class="accent-amber-500"> <span>Mostrar grid</span>
+            </label>
+            <div>
+              <span class="rotulo">Tamanho do quadrado <span id="cfg-grid-tam-val"></span></span>
+              <input type="range" id="cfg-grid-tam" min="20" max="200" step="1" class="w-full">
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <div><span class="rotulo">Metros por quadrado</span><input type="number" id="cfg-grid-metros" min="0.1" step="0.5" class="campo font-mono"></div>
+              <div>
+                <span class="rotulo">Diagonal</span>
+                <select id="cfg-grid-diagonal" class="campo">
+                  <option value="chebyshev">Diagonal = 1</option>
+                  <option value="alternada">Alternada 1-2-1</option>
+                  <option value="euclidiana">Real (régua)</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex items-end gap-2">
+              <div><span class="rotulo">Cor</span><input type="color" id="cfg-grid-cor"></div>
+              <div class="flex-1">
+                <span class="rotulo">Opacidade <span id="cfg-grid-opac-val"></span></span>
+                <input type="range" id="cfg-grid-opac" min="0.05" max="1" step="0.05" class="w-full">
+              </div>
+            </div>
+          </div>
+
+          <div class="bloco space-y-2">
+            <h3 class="font-cinzel font-bold text-gold-300 text-[11px] uppercase"><i class="fa-solid fa-users"></i> Jogadores</h3>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="cfg-perm-desenhar" class="accent-amber-500"> <span>Jogadores podem desenhar neste mapa</span>
+            </label>
+            <p class="text-[10px] text-stone-500">Jogadores sempre podem mover os próprios tokens, usar a régua e sinalizar (ping).</p>
+          </div>
+
+          <div class="bloco space-y-2">
+            <h3 class="font-cinzel font-bold text-red-400 text-[11px] uppercase"><i class="fa-solid fa-broom"></i> Limpeza</h3>
+            <div class="flex flex-wrap gap-1.5">
+              <button id="btn-limpar-desenhos" class="btn-mini">Limpar desenhos</button>
+              <button id="btn-limpar-terreno" class="btn-mini">Limpar terreno</button>
+              <button id="btn-limpar-tokens" class="btn-mini">Remover tokens</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ABA TOKENS -->
+        <section data-painel="tokens" class="space-y-3 hidden">
+          <div class="bloco space-y-2">
+            <h3 class="font-cinzel font-bold text-gold-300 text-[11px] uppercase"><i class="fa-solid fa-scroll"></i> Personagens (fichas)</h3>
+            <div id="lista-fichas-token" class="space-y-1"></div>
+          </div>
+
+          <div id="bloco-token-generico" class="bloco space-y-2 hidden">
+            <h3 class="font-cinzel font-bold text-gold-300 text-[11px] uppercase"><i class="fa-solid fa-dragon"></i> Novo token (NPC / criatura)</h3>
+            <input id="tk-nome" class="campo" placeholder="Nome (ex: Lobo, Guarda, Bandido 2)">
+            <div class="flex items-end gap-2">
+              <div><span class="rotulo">Cor</span><input type="color" id="tk-cor" value="#9b2c2c"></div>
+              <div class="flex-1">
+                <span class="rotulo">Tamanho</span>
+                <select id="tk-tamanho" class="campo">
+                  <option value="1">1×1 (Médio)</option>
+                  <option value="2">2×2 (Grande)</option>
+                  <option value="3">3×3 (Enorme)</option>
+                  <option value="4">4×4 (Colossal)</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <div id="tk-img-preview" class="w-9 h-9 rounded-full bg-stone-900 border border-stone-700 overflow-hidden flex items-center justify-center text-stone-600 shrink-0">?</div>
+              <label class="btn-mini cursor-pointer"><i class="fa-solid fa-cloud-arrow-up"></i> Imagem
+                <input type="file" id="tk-img-arquivo" accept="image/*" hidden>
+              </label>
+              <input id="tk-img-url" class="campo font-mono text-[10px]" placeholder="ou URL">
+            </div>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="tk-oculto" class="accent-amber-500"> <span>Oculto dos jogadores</span>
+            </label>
+            <button id="btn-criar-token" class="w-full px-3 py-1.5 rounded bg-red-800 hover:bg-red-700 text-white font-cinzel font-bold">
+              <i class="fa-solid fa-plus"></i> Colocar no centro da tela
+            </button>
+          </div>
+
+          <div class="space-y-1.5">
+            <h3 class="font-cinzel font-bold text-stone-400 text-[11px] uppercase">Tokens neste mapa</h3>
+            <div id="lista-tokens" class="space-y-1"></div>
+          </div>
+        </section>
+
+        <!-- ABA ATALHOS -->
+        <section data-painel="atalhos" class="space-y-2 hidden text-stone-300">
+          <h3 class="font-cinzel font-bold text-gold-300 text-[11px] uppercase">Controles</h3>
+          <ul class="space-y-1 text-[11px]">
+            <li><b class="text-gold-400">Roda do mouse</b> — zoom</li>
+            <li><b class="text-gold-400">Botão direito / meio</b> ou <b class="text-gold-400">Espaço + arrastar</b> — mover a visão</li>
+            <li><b class="text-gold-400">Alt + clique</b> — sinalizar (ping) para todos</li>
+            <li><b class="text-gold-400">Shift</b> — desliga o encaixe no grid temporariamente</li>
+            <li><b class="text-gold-400">Ctrl + Z</b> — desfazer</li>
+            <li><b class="text-gold-400">Delete</b> — apagar selecionado</li>
+            <li><b class="text-gold-400">[ ]</b> — diminuir / aumentar selecionado</li>
+            <li><b class="text-gold-400">Duplo clique</b> — editar texto / renomear token</li>
+            <li><b class="text-gold-400">Esc</b> — cancelar / limpar régua</li>
+            <li><b class="text-gold-400">+ / - / 0</b> — zoom / enquadrar</li>
+          </ul>
+          <h3 class="font-cinzel font-bold text-gold-300 text-[11px] uppercase pt-2">Ferramentas</h3>
+          <ul id="lista-atalhos-ferramentas" class="space-y-1 text-[11px]"></ul>
+          <p class="text-[10px] text-stone-500 pt-2">Ao arrastar um token, a distância percorrida aparece em metros e quadrados de acordo com o grid do mapa.</p>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toast" class="fixed left-1/2 bottom-6 -translate-x-1/2 z-50 px-4 py-2 rounded-lg bg-stone-900 border border-gold-600/60 text-sm text-stone-200 shadow-2xl opacity-0 pointer-events-none"></div>
+
+  <script type="module">
+    import {
+      auth, db, onAuthStateChanged,
+      doc, getDocs, setDoc, updateDoc, deleteDoc,
+      collection, query, where, onSnapshot
+    } from '../js/firebase-config.js';
+    import { deleteField, writeBatch } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+    /* ========================================================= */
+    /* CONFIGURAÇÃO                                              */
+    /* ========================================================= */
+    const params = new URLSearchParams(window.location.search);
+    const mesaId = params.get('id') || params.get('mesaId');
+    if (!mesaId) window.location.href = '../index.html';
+    document.getElementById('link-voltar').href = `mesa.html?id=${mesaId}`;
+
+    const IMGBB_API_KEY = '6da74d7373d43722422506cdfcf7e9c8';
+    const IMGBB_ENDPOINT = 'https://api.imgbb.com/1/upload';
+
+    const COL_MAPAS = 'mapas';
+    const COL_ELEM = 'mapaElementos';
+
+    const GRID_PADRAO = { visivel: true, tamanho: 50, metros: 1.5, cor: '#000000', opacidade: 0.3, diagonal: 'chebyshev' };
+    const FUNDO_PADRAO = { url: '', escala: 1, x: 0, y: 0, opacidade: 1 };
+
+    const TEMPLATES = [
+      { id: 'masmorra', nome: 'Masmorra', icone: '🏚️', cor: '#2a2a2e', gridCor: '#ffffff', gridOpac: 0.12 },
+      { id: 'campo', nome: 'Campo', icone: '🌲', cor: '#3d5a2c', gridCor: '#000000', gridOpac: 0.25 },
+      { id: 'deserto', nome: 'Deserto', icone: '🏜️', cor: '#c9a96e', gridCor: '#000000', gridOpac: 0.2 },
+      { id: 'neve', nome: 'Neve', icone: '❄️', cor: '#dfe7ec', gridCor: '#000000', gridOpac: 0.15 },
+      { id: 'taverna', nome: 'Taverna', icone: '🍺', cor: '#5c4027', gridCor: '#000000', gridOpac: 0.3 },
+      { id: 'oceano', nome: 'Oceano', icone: '🌊', cor: '#1d4b66', gridCor: '#ffffff', gridOpac: 0.15 },
+      { id: 'pergaminho', nome: 'Pergaminho', icone: '📜', cor: '#e6d8b8', gridCor: '#5a4630', gridOpac: 0.3 },
+      { id: 'vazio', nome: 'Noite', icone: '🌑', cor: '#0e1118', gridCor: '#ffffff', gridOpac: 0.1 }
+    ];
+
+    const CORES = ['#e53e3e', '#dd6b20', '#ecc94b', '#38a169', '#3182ce', '#805ad5', '#d53f8c', '#f7fafc', '#a0aec0', '#1a202c', '#8b5e34'];
+
+    const TERRENOS = [
+      { nome: 'Grama', cor: '#4a7c3a' }, { nome: 'Mata', cor: '#2f5a28' }, { nome: 'Terra', cor: '#7a5a3a' },
+      { nome: 'Areia', cor: '#d2b48c' }, { nome: 'Rocha', cor: '#6b6b6b' }, { nome: 'Piso de pedra', cor: '#8a8478' },
+      { nome: 'Madeira', cor: '#8b5e34' }, { nome: 'Água', cor: '#2f6f9f' }, { nome: 'Água funda', cor: '#1c4766' },
+      { nome: 'Lava', cor: '#c2410c' }, { nome: 'Neve', cor: '#e5eef3' }, { nome: 'Pântano', cor: '#4b5d3a' },
+      { nome: 'Abismo', cor: '#0b0b0d' }
+    ];
+
+    const CARIMBOS = {
+      'Natureza': ['🌲', '🌳', '🌴', '🌵', '🪨', '🌿', '🌾', '🍄', '🌸', '🪵'],
+      'Estruturas': ['🏠', '🏚️', '⛺', '🏰', '🗼', '⛪', '🧱', '🚪', '🪜', '⛲', '🗿', '🌉'],
+      'Objetos': ['📦', '💰', '🗝️', '⚰️', '🛏️', '🪑', '🕯️', '🔥', '💧', '🪤', '📜', '⚗️', '🍺', '⚔️', '🛡️'],
+      'Criaturas': ['💀', '🐺', '🐻', '🐍', '🕷️', '🦇', '🐀', '🐉', '👹', '👻', '🧟', '🧙']
+    };
+
+    const FERRAMENTAS = [
+      { id: 'selecionar', icone: 'fa-solid fa-arrow-pointer', nome: 'Selecionar / Mover', tecla: 'V' },
+      { id: 'mao', icone: 'fa-solid fa-hand', nome: 'Mover visão', tecla: 'H' },
+      { id: 'regua', icone: 'fa-solid fa-ruler', nome: 'Régua de distância', tecla: 'R' },
+      { id: 'ping', icone: 'fa-solid fa-location-crosshairs', nome: 'Sinalizar (ping)', tecla: 'A' },
+      { sep: true },
+      { id: 'lapis', icone: 'fa-solid fa-pencil', nome: 'Lápis (desenho livre)', tecla: 'P', desenho: true },
+      { id: 'linha', icone: 'fa-solid fa-slash', nome: 'Linha', tecla: 'L', desenho: true },
+      { id: 'parede', icone: 'fa-solid fa-dungeon', nome: 'Parede (encaixa no grid)', tecla: 'W', desenho: true },
+      { id: 'retangulo', icone: 'fa-regular fa-square', nome: 'Retângulo', tecla: 'Q', desenho: true },
+      { id: 'circulo', icone: 'fa-regular fa-circle', nome: 'Círculo / Área', tecla: 'C', desenho: true },
+      { id: 'texto', icone: 'fa-solid fa-font', nome: 'Texto', tecla: 'T', desenho: true },
+      { id: 'carimbo', icone: 'fa-solid fa-stamp', nome: 'Carimbos (árvores, portas, baús...)', tecla: 'S', desenho: true },
+      { id: 'terreno', icone: 'fa-solid fa-fill-drip', nome: 'Pintar terreno (quadrados)', tecla: 'G', desenho: true },
+      { id: 'borracha', icone: 'fa-solid fa-eraser', nome: 'Borracha', tecla: 'E', desenho: true }
+    ];
+
+    const CAMADA = { traco: 1, linha: 1, parede: 1, retangulo: 1, circulo: 1, carimbo: 2, texto: 3, token: 4 };
+
+    /* ========================================================= */
+    /* ESTADO                                                    */
+    /* ========================================================= */
+    let usuario = null;
+    let mesaDados = null;
+    let souMestre = false;
+    let papelConfigurado = false;
+
+    let mapas = [];
+    let mapaId = null;
+    let mapa = null;
+    let elementos = new Map();
+    let ordenados = [];
+    let terrenoCelulas = [];
+    let fichas = [];
+
+    let unsubMapa = null, unsubElem = null, unsubLista = null, unsubFichas = null;
+
+    const cam = { x: 0, y: 0, zoom: 1 };
+    let ferramenta = 'selecionar';
+    let selecionadoId = null;
+    let acao = null;
+    let regua = null;
+    let hover = null;
+    let shiftAtivo = false;
+    let espacoAtivo = false;
+    let enquadrarAoCarregarFundo = false;
+    let pilhaUndo = [];
+    const pingsVistos = new Map();
+    const cacheImg = {};
+    const pendenteMapa = {};
+    let timerPendente = null;
+
+    const opcoes = Object.assign({
+      cor: '#e53e3e', espessura: 4, preencher: false, tamanhoTexto: 28,
+      carimbo: '🌲', tamanhoCarimbo: 1, terrenoCor: '#4a7c3a', pincel: 1, apagarTerreno: false, snap: true,
+      templateNovo: 'masmorra', aba: null, moverFundo: false
+    }, JSON.parse(localStorage.getItem('pantheon-mapa-opcoes') || '{}'));
+    opcoes.moverFundo = false;
+    function salvarOpcoes() { localStorage.setItem('pantheon-mapa-opcoes', JSON.stringify(opcoes)); }
+
+    const canvas = document.getElementById('mapa');
+    const ctx = canvas.getContext('2d');
+    const palco = document.getElementById('palco');
+    let dpr = window.devicePixelRatio || 1;
+
+    /* ========================================================= */
+    /* UTILITÁRIOS                                               */
+    /* ========================================================= */
+    const $ = (id) => document.getElementById(id);
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function toast(msg, tipo = 'info') {
+      const t = $('toast');
+      t.textContent = msg;
+      t.style.borderColor = tipo === 'erro' ? '#ef4444' : tipo === 'ok' ? '#10b981' : '#b7791f';
+      t.style.opacity = '1';
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => { t.style.opacity = '0'; }, 3200);
+    }
+
+    function erroFirestore(err) {
+      console.error(err);
+      if (err?.code === 'permission-denied') {
+        toast("Sem permissão no Firestore. Libere as coleções 'mapas' e 'mapaElementos' nas regras.", 'erro');
+      } else {
+        toast('Erro: ' + (err?.message || err), 'erro');
+      }
+    }
+
+    function hexParaRgba(hex, a) {
+      const h = (hex || '#000000').replace('#', '');
+      const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16);
+      return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+    }
+
+    function variarCor(hex, fator) {
+      const h = (hex || '#000000').replace('#', '');
+      const n = parseInt(h, 16);
+      const f = (c) => clamp(Math.round(c * fator), 0, 255);
+      return `rgb(${f((n >> 16) & 255)},${f((n >> 8) & 255)},${f(n & 255)})`;
+    }
+
+    function hashNum(a, b) {
+      let h = (a * 374761393 + b * 668265263) | 0;
+      h = (h ^ (h >>> 13)) * 1274126177;
+      return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
+    }
+
+    function matizDoUid(uid) {
+      let h = 0;
+      for (const c of String(uid || 'x')) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+      return h % 360;
+    }
+    function corDoUid(uid) { return `hsl(${matizDoUid(uid)}, 75%, 55%)`; }
+
+    function iniciais(nome) {
+      const p = String(nome || '?').trim().split(/\s+/);
+      return ((p[0]?.[0] || '?') + (p.length > 1 ? p[p.length - 1][0] : (p[0]?.[1] || ''))).toUpperCase();
+    }
+
+    function setPath(obj, path, valor) {
+      const partes = path.split('.');
+      let o = obj;
+      for (let i = 0; i < partes.length - 1; i++) {
+        if (typeof o[partes[i]] !== 'object' || o[partes[i]] === null) o[partes[i]] = {};
+        o = o[partes[i]];
+      }
+      o[partes[partes.length - 1]] = valor;
+    }
+
+    function chaveCelula(cx, cy) { return `${cx}_${cy}`.replace(/-/g, 'n'); }
+    function lerChave(k) { return k.replace(/n/g, '-').split('_').map(Number); }
+
+    async function enviarImgBB(arquivo) {
+      const form = new FormData();
+      form.append('image', arquivo);
+      const res = await fetch(`${IMGBB_ENDPOINT}?key=${IMGBB_API_KEY}`, { method: 'POST', body: form });
+      const json = await res.json();
+      if (!json.success || !json.data?.url) throw new Error(json.error?.message || 'Falha no upload');
+      return json.data.url;
+    }
+
+    function getImg(url) {
+      if (!url) return null;
+      let im = cacheImg[url];
+      if (!im) {
+        im = new Image();
+        im.onload = () => {
+          if (enquadrarAoCarregarFundo && mapa?.fundo?.url === url) { enquadrarAoCarregarFundo = false; enquadrar(); }
+          pedirRender();
+        };
+        im.onerror = () => { im._erro = true; };
+        im.src = url;
+        cacheImg[url] = im;
+      }
+      return (im.complete && im.naturalWidth > 0) ? im : null;
+    }
+
+    function formatarMetros(m) {
+      const r = Math.round(m * 10) / 10;
+      return (Number.isInteger(r) ? r : r.toFixed(1)).toString().replace('.', ',');
+    }
+
+    /* ========================================================= */
+    /* PERMISSÕES                                                */
+    /* ========================================================= */
+    function podeDesenhar() { return !!mapa && (souMestre || !!mapa.permissoes?.jogadoresDesenham); }
+    function podeEditar(el) {
+      if (!el || !usuario) return false;
+      if (souMestre) return true;
+      if (el.tipo === 'token') return el.donoId === usuario.uid;
+      return el.criadorId === usuario.uid && podeDesenhar();
+    }
+    function podeApagar(el) {
+      if (!el || !usuario) return false;
+      if (souMestre) return true;
+      if (el.tipo === 'token') return el.donoId === usuario.uid;
+      return el.criadorId === usuario.uid;
+    }
+
+    /* ========================================================= */
+    /* CÂMERA                                                    */
+    /* ========================================================= */
+    function telaParaMundo(sx, sy) { return { x: sx / cam.zoom + cam.x, y: sy / cam.zoom + cam.y }; }
+    function areaVisivel() { return { x: cam.x, y: cam.y, w: canvas.clientWidth / cam.zoom, h: canvas.clientHeight / cam.zoom }; }
+    function g() { return mapa?.grid?.tamanho || 50; }
+
+    function zoomEm(sx, sy, novoZoom) {
+      const p = telaParaMundo(sx, sy);
+      cam.zoom = clamp(novoZoom, 0.08, 6);
+      cam.x = p.x - sx / cam.zoom;
+      cam.y = p.y - sy / cam.zoom;
+      pedirRender();
+    }
+
+    function centralizarEm(wx, wy) {
+      cam.x = wx - canvas.clientWidth / 2 / cam.zoom;
+      cam.y = wy - canvas.clientHeight / 2 / cam.zoom;
+      pedirRender();
+    }
+
+    function centroVisao() {
+      return telaParaMundo(canvas.clientWidth / 2, canvas.clientHeight / 2);
+    }
+
+    function limitesConteudo() {
+      let minx = Infinity, miny = Infinity, maxx = -Infinity, maxy = -Infinity;
+      const inc = (b) => { minx = Math.min(minx, b.x); miny = Math.min(miny, b.y); maxx = Math.max(maxx, b.x + b.w); maxy = Math.max(maxy, b.y + b.h); };
+      const f = mapa?.fundo;
+      if (f?.url) {
+        const im = getImg(f.url);
+        if (im) inc({ x: f.x, y: f.y, w: im.naturalWidth * f.escala, h: im.naturalHeight * f.escala });
+      }
+      const gg = g();
+      for (const c of terrenoCelulas) inc({ x: c.cx * gg, y: c.cy * gg, w: gg, h: gg });
+      for (const el of listaVisivel()) inc(bbox(el));
+      if (!isFinite(minx)) return { x: 0, y: 0, w: gg * 24, h: gg * 16 };
+      return { x: minx, y: miny, w: maxx - minx, h: maxy - miny };
+    }
+
+    function enquadrar() {
+      if (!mapa) return;
+      if (mapa.fundo?.url && !getImg(mapa.fundo.url)) enquadrarAoCarregarFundo = true;
+      const b = limitesConteudo();
+      const w = canvas.clientWidth || 800, h = canvas.clientHeight || 600;
+      cam.zoom = clamp(Math.min(w / (b.w + 80), h / (b.h + 80)), 0.08, 3);
+      centralizarEm(b.x + b.w / 2, b.y + b.h / 2);
+    }
+
+    /* ========================================================= */
+    /* SNAP                                                      */
+    /* ========================================================= */
+    function snapAtivo() { return opcoes.snap && !shiftAtivo; }
+    function snapCentro(p, celulas = 1, forcar = false) {
+      if (!forcar && !snapAtivo()) return { x: p.x, y: p.y };
+      const gg = g();
+      if (celulas % 2 === 1) return { x: (Math.floor(p.x / gg) + 0.5) * gg, y: (Math.floor(p.y / gg) + 0.5) * gg };
+      return { x: Math.round(p.x / gg) * gg, y: Math.round(p.y / gg) * gg };
+    }
+    function snapVertice(p, forcar = false) {
+      if (!forcar && !snapAtivo()) return { x: p.x, y: p.y };
+      const gg = g();
+      return { x: Math.round(p.x / gg) * gg, y: Math.round(p.y / gg) * gg };
+    }
+
+    function medir(a, b) {
+      const gg = g();
+      const grid = mapa?.grid || GRID_PADRAO;
+      let dx = Math.abs(b.x - a.x) / gg, dy = Math.abs(b.y - a.y) / gg;
+      let cel;
+      if (grid.diagonal === 'euclidiana') {
+        cel = Math.hypot(dx, dy);
+      } else {
+        dx = Math.round(dx); dy = Math.round(dy);
+        const mx = Math.max(dx, dy), mn = Math.min(dx, dy);
+        cel = grid.diagonal === 'alternada' ? mx + Math.floor(mn / 2) : mx;
+      }
+      return { celulas: cel, metros: cel * (grid.metros || 1) };
+    }
+
+    /* ========================================================= */
+    /* GEOMETRIA DOS ELEMENTOS                                   */
+    /* ========================================================= */
+    function listaVisivel() {
+      return ordenados.filter(el => souMestre || !el.oculto);
+    }
+
+    function recomputarOrdenados() {
+      ordenados = [...elementos.values()]
+        .filter(el => el.tipo !== 'ping')
+        .sort((a, b) => (CAMADA[a.tipo] || 0) - (CAMADA[b.tipo] || 0) || (a.ordem || 0) - (b.ordem || 0));
+    }
+
+    function fonteTexto(el) { return `700 ${el.tamanho || 28}px Cinzel, serif`; }
+    function medirTexto(el) {
+      ctx.save();
+      ctx.font = fonteTexto(el);
+      const w = ctx.measureText(el.texto || '').width;
+      ctx.restore();
+      return w;
+    }
+
+    function bbox(el) {
+      const gg = g();
+      const pad = (el.espessura || 2) / 2;
+      switch (el.tipo) {
+        case 'traco': {
+          let minx = Infinity, miny = Infinity, maxx = -Infinity, maxy = -Infinity;
+          const p = el.pontos || [];
+          for (let i = 0; i < p.length; i += 2) {
+            minx = Math.min(minx, p[i]); maxx = Math.max(maxx, p[i]);
+            miny = Math.min(miny, p[i + 1]); maxy = Math.max(maxy, p[i + 1]);
+          }
+          return { x: minx - pad, y: miny - pad, w: maxx - minx + pad * 2, h: maxy - miny + pad * 2 };
+        }
+        case 'linha': case 'parede': case 'retangulo': {
+          const extra = el.tipo === 'parede' ? larguraParede(el) / 2 : pad;
+          const x = Math.min(el.x1, el.x2), y = Math.min(el.y1, el.y2);
+          return { x: x - extra, y: y - extra, w: Math.abs(el.x2 - el.x1) + extra * 2, h: Math.abs(el.y2 - el.y1) + extra * 2 };
+        }
+        case 'circulo': {
+          const r = Math.hypot(el.x2 - el.x1, el.y2 - el.y1) + pad;
+          return { x: el.x1 - r, y: el.y1 - r, w: r * 2, h: r * 2 };
+        }
+        case 'texto': {
+          const w = medirTexto(el);
+          return { x: el.x, y: el.y, w, h: (el.tamanho || 28) * 1.15 };
+        }
+        case 'carimbo': case 'token': {
+          const s = (el.celulas || 1) * gg;
+          return { x: el.x - s / 2, y: el.y - s / 2, w: s, h: s };
+        }
+      }
+      return { x: 0, y: 0, w: 0, h: 0 };
+    }
+
+    function larguraParede(el) { return Math.max(6, (el.espessura || 4) * 1.6); }
+
+    function distSeg(px, py, x1, y1, x2, y2) {
+      const dx = x2 - x1, dy = y2 - y1;
+      const l2 = dx * dx + dy * dy;
+      let t = l2 ? ((px - x1) * dx + (py - y1) * dy) / l2 : 0;
+      t = clamp(t, 0, 1);
+      return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+    }
+
+    function dentro(b, p, m = 0) { return p.x >= b.x - m && p.x <= b.x + b.w + m && p.y >= b.y - m && p.y <= b.y + b.h + m; }
+
+    function acertou(el, p) {
+      const tol = 6 / cam.zoom;
+      const esp = (el.espessura || 2) / 2;
+      switch (el.tipo) {
+        case 'token': return Math.hypot(p.x - el.x, p.y - el.y) <= (el.celulas || 1) * g() / 2;
+        case 'carimbo': case 'texto': return dentro(bbox(el), p);
+        case 'linha': return distSeg(p.x, p.y, el.x1, el.y1, el.x2, el.y2) <= esp + tol;
+        case 'parede': return distSeg(p.x, p.y, el.x1, el.y1, el.x2, el.y2) <= larguraParede(el) / 2 + tol;
+        case 'traco': {
+          const pt = el.pontos || [];
+          if (!dentro(bbox(el), p, tol)) return false;
+          for (let i = 0; i < pt.length - 2; i += 2) {
+            if (distSeg(p.x, p.y, pt[i], pt[i + 1], pt[i + 2], pt[i + 3]) <= esp + tol) return true;
+          }
+          return pt.length === 2 && Math.hypot(p.x - pt[0], p.y - pt[1]) <= esp + tol;
+        }
+        case 'retangulo': {
+          const b = { x: Math.min(el.x1, el.x2), y: Math.min(el.y1, el.y2), w: Math.abs(el.x2 - el.x1), h: Math.abs(el.y2 - el.y1) };
+          if (el.preenchido) return dentro(b, p, tol);
+          const m = esp + tol;
+          return dentro(b, p, m) && !(p.x > b.x + m && p.x < b.x + b.w - m && p.y > b.y + m && p.y < b.y + b.h - m);
+        }
+        case 'circulo': {
+          const r = Math.hypot(el.x2 - el.x1, el.y2 - el.y1);
+          const d = Math.hypot(p.x - el.x1, p.y - el.y1);
+          return el.preenchido ? d <= r + tol : Math.abs(d - r) <= esp + tol;
+        }
+      }
+      return false;
+    }
+
+    function acharNoPonto(p, filtro = () => true) {
+      const lista = listaVisivel();
+      for (let i = lista.length - 1; i >= 0; i--) {
+        if (filtro(lista[i]) && acertou(lista[i], p)) return lista[i];
+      }
+      return null;
+    }
+
+    function geometria(el) {
+      switch (el.tipo) {
+        case 'traco': return { pontos: [...(el.pontos || [])] };
+        case 'linha': case 'parede': case 'retangulo': case 'circulo':
+          return { x1: el.x1, y1: el.y1, x2: el.x2, y2: el.y2 };
+        default: return { x: el.x, y: el.y };
+      }
+    }
+
+    function transladar(geo, dx, dy) {
+      if (geo.pontos) return { pontos: geo.pontos.map((v, i) => Math.round((v + (i % 2 ? dy : dx)) * 10) / 10) };
+      if ('x1' in geo) return { x1: geo.x1 + dx, y1: geo.y1 + dy, x2: geo.x2 + dx, y2: geo.y2 + dy };
+      return { x: geo.x + dx, y: geo.y + dy };
+    }
+
+    function simplificar(pts, eps) {
+      if (pts.length <= 2) return pts;
+      const dmaxInfo = (a, b) => {
+        let dmax = 0, idx = 0;
+        for (let i = a + 1; i < b; i++) {
+          const d = distSeg(pts[i][0], pts[i][1], pts[a][0], pts[a][1], pts[b][0], pts[b][1]);
+          if (d > dmax) { dmax = d; idx = i; }
+        }
+        return [dmax, idx];
+      };
+      const manter = new Array(pts.length).fill(false);
+      manter[0] = manter[pts.length - 1] = true;
+      const pilha = [[0, pts.length - 1]];
+      while (pilha.length) {
+        const [a, b] = pilha.pop();
+        const [d, i] = dmaxInfo(a, b);
+        if (d > eps) { manter[i] = true; pilha.push([a, i], [i, b]); }
+      }
+      return pts.filter((_, i) => manter[i]);
+    }
+
+    /* ========================================================= */
+    /* RENDERIZAÇÃO                                              */
+    /* ========================================================= */
+    let renderPedido = false;
+    function pedirRender() {
+      if (renderPedido) return;
+      renderPedido = true;
+      requestAnimationFrame(render);
+    }
+
+    function redimensionar() {
+      dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(canvas.clientWidth * dpr);
+      canvas.height = Math.round(canvas.clientHeight * dpr);
+      pedirRender();
+    }
+    new ResizeObserver(redimensionar).observe(palco);
+
+    function render() {
+      renderPedido = false;
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#050404';
+      ctx.fillRect(0, 0, w, h);
+      atualizarHud();
+      if (!mapa) return;
+
+      const z = cam.zoom;
+      ctx.setTransform(dpr * z, 0, 0, dpr * z, -cam.x * z * dpr, -cam.y * z * dpr);
+      const vis = areaVisivel();
+      const gg = g();
+
+      // Cor base
+      ctx.fillStyle = mapa.corFundo || '#2a2a2e';
+      ctx.fillRect(vis.x, vis.y, vis.w, vis.h);
+
+      // Imagem de fundo
+      const f = mapa.fundo;
+      if (f?.url) {
+        const im = getImg(f.url);
+        if (im) {
+          ctx.save();
+          ctx.globalAlpha = f.opacidade ?? 1;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(im, f.x || 0, f.y || 0, im.naturalWidth * (f.escala || 1), im.naturalHeight * (f.escala || 1));
+          ctx.restore();
+        }
+      }
+
+      // Terreno
+      for (const c of terrenoCelulas) {
+        const x = c.cx * gg, y = c.cy * gg;
+        if (x + gg < vis.x || y + gg < vis.y || x > vis.x + vis.w || y > vis.y + vis.h) continue;
+        ctx.fillStyle = c.tom;
+        ctx.fillRect(x - 0.3, y - 0.3, gg + 0.6, gg + 0.6);
+      }
+
+      // Grid
+      const grid = mapa.grid;
+      if (grid.visivel && gg * z >= 6) {
+        ctx.beginPath();
+        const x0 = Math.floor(vis.x / gg) * gg, y0 = Math.floor(vis.y / gg) * gg;
+        for (let x = x0; x <= vis.x + vis.w; x += gg) { ctx.moveTo(x, vis.y); ctx.lineTo(x, vis.y + vis.h); }
+        for (let y = y0; y <= vis.y + vis.h; y += gg) { ctx.moveTo(vis.x, y); ctx.lineTo(vis.x + vis.w, y); }
+        ctx.strokeStyle = hexParaRgba(grid.cor, grid.opacidade);
+        ctx.lineWidth = 1 / z;
+        ctx.stroke();
+      }
+
+      // Elementos
+      for (const el of listaVisivel()) {
+        const b = bbox(el);
+        if (b.x > vis.x + vis.w || b.y > vis.y + vis.h || b.x + b.w < vis.x || b.y + b.h < vis.y) continue;
+        desenharElemento(el);
+      }
+
+      // Seleção
+      const sel = selecionadoId && elementos.get(selecionadoId);
+      if (sel && (souMestre || !sel.oculto)) {
+        const b = bbox(sel);
+        const m = 4 / z;
+        ctx.save();
+        ctx.setLineDash([6 / z, 4 / z]);
+        ctx.strokeStyle = '#f6e05e';
+        ctx.lineWidth = 1.5 / z;
+        ctx.strokeRect(b.x - m, b.y - m, b.w + m * 2, b.h + m * 2);
+        ctx.restore();
+      }
+
+      // Pré-visualizações
+      desenharPreview();
+
+      // Régua
+      if (regua) desenharMedida(regua.a, regua.b, '#f6e05e');
+      if (acao?.tipo === 'arrastar' && acao.origemCentro) {
+        const el = elementos.get(acao.id);
+        if (el && el.tipo === 'token') desenharMedida(acao.origemCentro, { x: el.x, y: el.y }, '#38bdf8');
+      }
+
+      // Pings
+      const agora = performance.now();
+      let animando = false;
+      for (const [id, visto] of pingsVistos) {
+        const el = elementos.get(id);
+        const t = (agora - visto) / 2600;
+        if (!el || t >= 1) continue;
+        animando = true;
+        for (let k = 0; k < 2; k++) {
+          const tt = (t + k * 0.35) % 1;
+          ctx.beginPath();
+          ctx.arc(el.x, el.y, gg * (0.2 + tt * 1.6), 0, Math.PI * 2);
+          ctx.strokeStyle = el.cor || '#f6e05e';
+          ctx.globalAlpha = (1 - tt) * (1 - t * 0.5);
+          ctx.lineWidth = 3 / z;
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1 - t;
+        ctx.beginPath();
+        ctx.arc(el.x, el.y, 5 / z, 0, Math.PI * 2);
+        ctx.fillStyle = el.cor || '#f6e05e';
+        ctx.fill();
+        if (el.nome) {
+          ctx.font = `600 ${12 / z}px Faustina, serif`;
+          ctx.textAlign = 'center';
+          ctx.fillText(el.nome, el.x, el.y - gg * 0.5 - 6 / z);
+          ctx.textAlign = 'left';
+        }
+        ctx.globalAlpha = 1;
+      }
+      if (animando) pedirRender();
+    }
+
+    function tracarCaminho(el) {
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = el.cor;
+      ctx.lineWidth = el.espessura || 3;
+      const p = el.pontos || [];
+      ctx.beginPath();
+      ctx.moveTo(p[0], p[1]);
+      if (p.length === 2) ctx.lineTo(p[0] + 0.01, p[1]);
+      for (let i = 2; i < p.length; i += 2) ctx.lineTo(p[i], p[i + 1]);
+      ctx.stroke();
+    }
+
+    function desenharElemento(el) {
+      const gg = g();
+      ctx.save();
+      switch (el.tipo) {
+        case 'traco':
+          tracarCaminho(el);
+          break;
+        case 'linha':
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = el.cor;
+          ctx.lineWidth = el.espessura || 3;
+          ctx.beginPath(); ctx.moveTo(el.x1, el.y1); ctx.lineTo(el.x2, el.y2); ctx.stroke();
+          break;
+        case 'parede': {
+          const lw = larguraParede(el);
+          ctx.lineCap = 'square';
+          ctx.beginPath(); ctx.moveTo(el.x1, el.y1); ctx.lineTo(el.x2, el.y2);
+          ctx.strokeStyle = 'rgba(0,0,0,0.85)';
+          ctx.lineWidth = lw + 3;
+          ctx.stroke();
+          ctx.strokeStyle = el.cor;
+          ctx.lineWidth = lw;
+          ctx.stroke();
+          break;
+        }
+        case 'retangulo': {
+          const x = Math.min(el.x1, el.x2), y = Math.min(el.y1, el.y2), w = Math.abs(el.x2 - el.x1), h = Math.abs(el.y2 - el.y1);
+          if (el.preenchido) { ctx.fillStyle = hexParaRgba(el.cor, 0.35); ctx.fillRect(x, y, w, h); }
+          ctx.strokeStyle = el.cor;
+          ctx.lineWidth = el.espessura || 3;
+          ctx.lineJoin = 'round';
+          ctx.strokeRect(x, y, w, h);
+          break;
+        }
+        case 'circulo': {
+          const r = Math.hypot(el.x2 - el.x1, el.y2 - el.y1);
+          ctx.beginPath(); ctx.arc(el.x1, el.y1, r, 0, Math.PI * 2);
+          if (el.preenchido) { ctx.fillStyle = hexParaRgba(el.cor, 0.3); ctx.fill(); }
+          ctx.strokeStyle = el.cor;
+          ctx.lineWidth = el.espessura || 3;
+          ctx.stroke();
+          break;
+        }
+        case 'texto': {
+          ctx.font = fonteTexto(el);
+          ctx.textBaseline = 'top';
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = 'rgba(0,0,0,0.75)';
+          ctx.lineWidth = Math.max(2, (el.tamanho || 28) / 7);
+          ctx.strokeText(el.texto || '', el.x, el.y);
+          ctx.fillStyle = el.cor || '#fff';
+          ctx.fillText(el.texto || '', el.x, el.y);
+          break;
+        }
+        case 'carimbo': {
+          const s = (el.celulas || 1) * gg;
+          if (el.oculto) ctx.globalAlpha = 0.4;
+          ctx.font = `${s * 0.82}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.shadowColor = 'rgba(0,0,0,0.5)';
+          ctx.shadowBlur = s * 0.08;
+          ctx.shadowOffsetY = s * 0.04;
+          ctx.fillText(el.emoji || '❓', el.x, el.y + s * 0.04);
+          break;
+        }
+        case 'token':
+          desenharToken(el);
+          break;
+      }
+      ctx.restore();
+    }
+
+    function desenharToken(el) {
+      const gg = g();
+      const s = (el.celulas || 1) * gg;
+      const r = s / 2 * 0.88;
+      const z = cam.zoom;
+      if (el.oculto) ctx.globalAlpha = 0.45;
+
+      ctx.beginPath();
+      ctx.arc(el.x, el.y + r * 0.08, r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(el.x, el.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = el.cor || '#b7791f';
+      ctx.fill();
+
+      const im = getImg(el.imagem);
+      if (im) {
+        ctx.save();
+        ctx.clip();
+        const k = Math.max((r * 2) / im.naturalWidth, (r * 2) / im.naturalHeight);
+        const iw = im.naturalWidth * k, ih = im.naturalHeight * k;
+        ctx.drawImage(im, el.x - iw / 2, el.y - ih / 2, iw, ih);
+        ctx.restore();
+      } else {
+        ctx.font = `700 ${r * 0.8}px Cinzel, serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.lineWidth = r * 0.12;
+        ctx.strokeStyle = 'rgba(0,0,0,0.6)';
+        ctx.strokeText(iniciais(el.nome), el.x, el.y + r * 0.05);
+        ctx.fillStyle = '#fff';
+        ctx.fillText(iniciais(el.nome), el.x, el.y + r * 0.05);
+      }
+
+      const meu = usuario && el.donoId === usuario.uid;
+      ctx.beginPath();
+      ctx.arc(el.x, el.y, r, 0, Math.PI * 2);
+      ctx.lineWidth = Math.max(2, s * 0.06);
+      ctx.strokeStyle = meu ? '#f6e05e' : '#1c1917';
+      if (el.oculto) ctx.setLineDash([s * 0.08, s * 0.06]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      if (s * z > 22 && el.nome) {
+        const fs = 11 / z;
+        ctx.font = `600 ${fs}px Faustina, serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        const tw = ctx.measureText(el.nome).width;
+        const ly = el.y + r + 3 / z;
+        ctx.fillStyle = 'rgba(0,0,0,0.7)';
+        ctx.fillRect(el.x - tw / 2 - 4 / z, ly, tw + 8 / z, fs + 4 / z);
+        ctx.fillStyle = meu ? '#f6e05e' : '#e7e5e4';
+        ctx.fillText(el.nome, el.x, ly + 2 / z);
+      }
+    }
+
+    function desenharMedida(a, b, cor) {
+      const z = cam.zoom;
+      const m = medir(a, b);
+      ctx.save();
+      ctx.strokeStyle = 'rgba(0,0,0,0.6)';
+      ctx.lineWidth = 5 / z;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      ctx.setLineDash([8 / z, 5 / z]);
+      ctx.strokeStyle = cor;
+      ctx.lineWidth = 2.5 / z;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      for (const p of [a, b]) {
+        ctx.beginPath(); ctx.arc(p.x, p.y, 4 / z, 0, Math.PI * 2);
+        ctx.fillStyle = cor; ctx.fill();
+      }
+      const celTxt = Number.isInteger(m.celulas) ? m.celulas : m.celulas.toFixed(1).replace('.', ',');
+      const txt = `${formatarMetros(m.metros)} m · ${celTxt} ▢`;
+      const fs = 14 / z;
+      ctx.font = `700 ${fs}px Cinzel, serif`;
+      const tw = ctx.measureText(txt).width;
+      const lx = b.x + 12 / z, ly = b.y - 12 / z - fs;
+      ctx.fillStyle = 'rgba(12,10,9,0.9)';
+      ctx.strokeStyle = cor;
+      ctx.lineWidth = 1 / z;
+      ctx.fillRect(lx - 6 / z, ly - 4 / z, tw + 12 / z, fs + 8 / z);
+      ctx.strokeRect(lx - 6 / z, ly - 4 / z, tw + 12 / z, fs + 8 / z);
+      ctx.fillStyle = cor;
+      ctx.textBaseline = 'top';
+      ctx.fillText(txt, lx, ly);
+      ctx.restore();
+    }
+
+    function desenharPreview() {
+      const z = cam.zoom;
+      const gg = g();
+      if (acao) {
+        const base = { cor: opcoes.cor, espessura: opcoes.espessura, preenchido: opcoes.preencher };
+        if (acao.tipo === 'lapis') {
+          ctx.save(); tracarCaminho({ ...base, pontos: acao.pontos }); ctx.restore();
+        } else if (['linha', 'parede', 'retangulo', 'circulo'].includes(acao.tipo)) {
+          const el = { ...base, tipo: acao.tipo, x1: acao.a.x, y1: acao.a.y, x2: acao.b.x, y2: acao.b.y };
+          ctx.save(); ctx.globalAlpha = 0.85; desenharElemento(el); ctx.restore();
+          if (acao.tipo === 'circulo') {
+            desenharMedida(acao.a, acao.b, '#f6e05e');
+          } else if (acao.tipo !== 'retangulo') {
+            desenharMedida(acao.a, acao.b, '#f6e05e');
+          } else {
+            const wC = Math.abs(acao.b.x - acao.a.x) / gg, hC = Math.abs(acao.b.y - acao.a.y) / gg;
+            const met = mapa.grid.metros || 1;
+            const fs = 13 / z;
+            ctx.save();
+            ctx.font = `700 ${fs}px Cinzel, serif`;
+            ctx.fillStyle = '#f6e05e';
+            ctx.strokeStyle = 'rgba(0,0,0,.8)'; ctx.lineWidth = 3 / z;
+            const t = `${formatarMetros(wC * met)} × ${formatarMetros(hC * met)} m`;
+            ctx.strokeText(t, acao.b.x + 10 / z, acao.b.y + 10 / z + fs);
+            ctx.fillText(t, acao.b.x + 10 / z, acao.b.y + 10 / z + fs);
+            ctx.restore();
+          }
+        }
+      }
+
+      if (!hover || acao) return;
+      if (ferramenta === 'carimbo' && podeDesenhar()) {
+        const c = snapCentro(hover, opcoes.tamanhoCarimbo);
+        ctx.save(); ctx.globalAlpha = 0.5;
+        desenharElemento({ tipo: 'carimbo', x: c.x, y: c.y, emoji: opcoes.carimbo, celulas: opcoes.tamanhoCarimbo });
+        ctx.restore();
+      } else if (ferramenta === 'terreno' && podeDesenhar()) {
+        const { x0, y0, n } = areaPincel(hover);
+        ctx.save();
+        ctx.fillStyle = opcoes.apagarTerreno ? 'rgba(239,68,68,0.15)' : hexParaRgba(opcoes.terrenoCor, 0.45);
+        ctx.fillRect(x0 * gg, y0 * gg, n * gg, n * gg);
+        ctx.strokeStyle = opcoes.apagarTerreno ? '#ef4444' : '#f6e05e';
+        ctx.lineWidth = 2 / z;
+        ctx.strokeRect(x0 * gg, y0 * gg, n * gg, n * gg);
+        ctx.restore();
+      } else if (ferramenta === 'parede' && podeDesenhar()) {
+        const v = snapVertice(hover);
+        ctx.beginPath(); ctx.arc(v.x, v.y, 4 / z, 0, Math.PI * 2);
+        ctx.fillStyle = '#f6e05e'; ctx.fill();
+      }
+    }
+
+    function atualizarHud() {
+      const hud = $('hud');
+      if (!mapa) { hud.textContent = ''; return; }
+      const gg = g();
+      let txt = `Zoom ${Math.round(cam.zoom * 100)}%`;
+      if (hover) txt += ` · ▢ (${Math.floor(hover.x / gg)}, ${Math.floor(hover.y / gg)})`;
+      txt += ` · 1 ▢ = ${formatarMetros(mapa.grid.metros || 1)} m`;
+      if (!opcoes.snap) txt += ' · encaixe OFF';
+      hud.textContent = txt;
+    }
+
+    /* ========================================================= */
+    /* TERRENO                                                   */
+    /* ========================================================= */
+    function processarTerreno() {
+      terrenoCelulas = Object.entries(mapa?.terreno || {}).map(([k, cor]) => {
+        const [cx, cy] = lerChave(k);
+        return { cx, cy, cor, tom: variarCor(cor, 0.93 + hashNum(cx, cy) * 0.14) };
+      });
+    }
+
+    function areaPincel(p) {
+      const gg = g();
+      const n = opcoes.pincel;
+      const cx = Math.floor(p.x / gg), cy = Math.floor(p.y / gg);
+      const off = Math.floor((n - 1) / 2);
+      return { x0: cx - off, y0: cy - off, n };
+    }
+
+    function pintarEm(p) {
+      const { x0, y0, n } = areaPincel(p);
+      const novo = opcoes.apagarTerreno ? null : opcoes.terrenoCor;
+      let mudou = false;
+      for (let i = 0; i < n; i++) {
+        for (let j = 0; j < n; j++) {
+          const k = chaveCelula(x0 + i, y0 + j);
+          const atual = mapa.terreno[k] ?? null;
+          if (atual === novo) continue;
+          if (!(k in acao.antes)) acao.antes[k] = atual;
+          acao.mudancas[k] = novo;
+          acao.naoEnviadas[k] = novo;
+          if (novo) mapa.terreno[k] = novo; else delete mapa.terreno[k];
+          mudou = true;
+        }
+      }
+      if (mudou) {
+        processarTerreno();
+        pedirRender();
+        if (Date.now() - acao.ultimoEnvio > 400) enviarTerreno();
+      }
+    }
+
+    function enviarTerreno() {
+      if (!acao || acao.tipo !== 'terreno') return;
+      const lote = acao.naoEnviadas;
+      acao.naoEnviadas = {};
+      acao.ultimoEnvio = Date.now();
+      escreverTerreno(lote);
+    }
+
+    function escreverTerreno(lote) {
+      const upd = {};
+      for (const [k, v] of Object.entries(lote)) upd[`terreno.${k}`] = v ? v : deleteField();
+      if (!Object.keys(upd).length) return;
+      updateDoc(doc(db, COL_MAPAS, mapaId), upd).catch(erroFirestore);
+    }
+
+    /* ========================================================= */
+    /* ESCRITA DE ELEMENTOS                                      */
+    /* ========================================================= */
+    function criarElemento(dados, comUndo = true) {
+      if (!mapaId) return null;
+      const ref = doc(collection(db, COL_ELEM));
+      const el = { ...dados, mapaId, mesaId, criadorId: usuario.uid, ordem: Date.now() };
+      if (comUndo) empilharUndo({ tipo: 'criar', id: ref.id });
+      setDoc(ref, el).catch(erroFirestore);
+      return ref.id;
+    }
+
+    function atualizarElemento(id, campos) {
+      updateDoc(doc(db, COL_ELEM, id), campos).catch(erroFirestore);
+    }
+
+    function apagarElementos(lista, comUndo = true) {
+      if (!lista.length) return;
+      if (comUndo) empilharUndo({ tipo: 'apagar', itens: lista.map(el => ({ id: el.id, dados: limparDados(el) })) });
+      for (const el of lista) {
+        elementos.delete(el.id);
+        deleteDoc(doc(db, COL_ELEM, el.id)).catch(erroFirestore);
+      }
+      if (lista.some(el => el.id === selecionadoId)) selecionadoId = null;
+      recomputarOrdenados();
+      renderPainelTokens();
+      pedirRender();
+    }
+
+    function limparDados(el) {
+      const { id, ...resto } = el;
+      return resto;
+    }
+
+    function empilharUndo(a) {
+      a.mapaId = mapaId;
+      pilhaUndo.push(a);
+      if (pilhaUndo.length > 80) pilhaUndo.shift();
+    }
+
+    async function desfazer() {
+      const a = pilhaUndo.pop();
+      if (!a || a.mapaId !== mapaId) return;
+      try {
+        if (a.tipo === 'criar') {
+          await deleteDoc(doc(db, COL_ELEM, a.id));
+        } else if (a.tipo === 'editar') {
+          await updateDoc(doc(db, COL_ELEM, a.id), a.antes);
+        } else if (a.tipo === 'apagar') {
+          const batch = writeBatch(db);
+          a.itens.forEach(it => batch.set(doc(db, COL_ELEM, it.id), it.dados));
+          await batch.commit();
+        } else if (a.tipo === 'terreno') {
+          for (const [k, v] of Object.entries(a.antes)) {
+            if (v) mapa.terreno[k] = v; else delete mapa.terreno[k];
+          }
+          processarTerreno();
+          pedirRender();
+          escreverTerreno(a.antes);
+        }
+        toast('↶ Desfeito');
+      } catch (e) { erroFirestore(e); }
+    }
+
+    function criarPing(p) {
+      if (!mapaId) return;
+      const id = criarElemento({
+        tipo: 'ping', x: p.x, y: p.y,
+        cor: corDoUid(usuario.uid),
+        nome: (usuario.displayName || '').split(' ')[0] || ''
+      }, false);
+      if (id) setTimeout(() => deleteDoc(doc(db, COL_ELEM, id)).catch(() => { }), 3500);
+    }
+
+    /* ========================================================= */
+    /* ENTRADA (MOUSE / TOQUE)                                   */
+    /* ========================================================= */
+    const ponteiros = new Map();
+    let pinch = null;
+
+    function posEvento(e) {
+      const r = canvas.getBoundingClientRect();
+      return { sx: e.clientX - r.left, sy: e.clientY - r.top };
+    }
+
+    canvas.addEventListener('contextmenu', e => e.preventDefault());
+
+    canvas.addEventListener('pointerdown', (e) => {
+      const { sx, sy } = posEvento(e);
+      canvas.setPointerCapture(e.pointerId);
+      ponteiros.set(e.pointerId, { sx, sy });
+      shiftAtivo = e.shiftKey;
+
+      if (ponteiros.size === 2) {
+        finalizarAcao(true);
+        const [p1, p2] = [...ponteiros.values()];
+        const mid = { sx: (p1.sx + p2.sx) / 2, sy: (p1.sy + p2.sy) / 2 };
+        pinch = { dist: Math.hypot(p1.sx - p2.sx, p1.sy - p2.sy) || 1, zoom: cam.zoom, mundo: telaParaMundo(mid.sx, mid.sy) };
+        return;
+      }
+      if (ponteiros.size > 2) return;
+
+      const p = telaParaMundo(sx, sy);
+
+      if (e.button === 1 || e.button === 2 || espacoAtivo || ferramenta === 'mao') {
+        acao = { tipo: 'pan', sx, sy, cx: cam.x, cy: cam.y };
+        canvas.style.cursor = 'grabbing';
+        return;
+      }
+      if (e.button !== 0 || !mapa) return;
+
+      if (e.altKey || ferramenta === 'ping') { criarPing(p); return; }
+
+      if (ferramenta !== 'regua') regua = null;
+      const desenha = FERRAMENTAS.find(f => f.id === ferramenta)?.desenho;
+      if (desenha && !podeDesenhar()) { toast('O mestre não liberou desenho neste mapa.'); return; }
+
+      switch (ferramenta) {
+        case 'selecionar': {
+          const alvo = acharNoPonto(p);
+          if (alvo) {
+            selecionadoId = alvo.id;
+            if (podeEditar(alvo)) {
+              acao = {
+                tipo: 'arrastar', id: alvo.id, inicio: p, original: geometria(alvo), ultimoEnvio: 0, moveu: false,
+                origemCentro: alvo.tipo === 'token' ? { x: alvo.x, y: alvo.y } : null
+              };
+            }
+            renderPainelTokens();
+          } else {
+            selecionadoId = null;
+            renderPainelTokens();
+            if (souMestre && opcoes.moverFundo && mapa.fundo?.url) {
+              acao = { tipo: 'moverFundo', inicio: p, fx: mapa.fundo.x || 0, fy: mapa.fundo.y || 0 };
+            } else {
+              acao = { tipo: 'pan', sx, sy, cx: cam.x, cy: cam.y };
+              canvas.style.cursor = 'grabbing';
+            }
+          }
+          break;
+        }
+        case 'regua': {
+          const a = snapCentro(p);
+          regua = { a, b: { ...a } };
+          acao = { tipo: 'regua' };
+          break;
+        }
+        case 'lapis':
+          acao = { tipo: 'lapis', pontos: [p.x, p.y] };
+          break;
+        case 'linha': case 'retangulo': {
+          const a = snapVertice(p);
+          acao = { tipo: ferramenta, a, b: { ...a } };
+          break;
+        }
+        case 'parede': {
+          const a = snapVertice(p, !e.shiftKey);
+          acao = { tipo: 'parede', a, b: { ...a } };
+          break;
+        }
+        case 'circulo': {
+          const a = snapVertice(p);
+          acao = { tipo: 'circulo', a, b: { ...a } };
+          break;
+        }
+        case 'texto': {
+          const pos = { x: p.x, y: p.y };
+          setTimeout(() => {
+            const t = prompt('Texto no mapa:');
+            if (t && t.trim()) criarElemento({ tipo: 'texto', x: pos.x, y: pos.y, texto: t.trim(), tamanho: opcoes.tamanhoTexto, cor: opcoes.cor });
+          }, 10);
+          break;
+        }
+        case 'carimbo': {
+          const c = snapCentro(p, opcoes.tamanhoCarimbo);
+          criarElemento({ tipo: 'carimbo', x: c.x, y: c.y, emoji: opcoes.carimbo, celulas: opcoes.tamanhoCarimbo });
+          break;
+        }
+        case 'terreno':
+          acao = { tipo: 'terreno', antes: {}, mudancas: {}, naoEnviadas: {}, ultimoEnvio: Date.now() };
+          pintarEm(p);
+          break;
+        case 'borracha':
+          acao = { tipo: 'borracha', apagados: [] };
+          apagarNoPonto(p);
+          break;
+      }
+      pedirRender();
+    });
+
+    function apagarNoPonto(p) {
+      const alvo = acharNoPonto(p, el => el.tipo !== 'token' && podeApagar(el));
+      if (!alvo) return;
+      acao.apagados.push({ id: alvo.id, dados: limparDados(alvo) });
+      apagarElementos([alvo], false);
+    }
+
+    canvas.addEventListener('pointermove', (e) => {
+      const { sx, sy } = posEvento(e);
+      shiftAtivo = e.shiftKey;
+      if (ponteiros.has(e.pointerId)) ponteiros.set(e.pointerId, { sx, sy });
+
+      if (pinch && ponteiros.size === 2) {
+        const [p1, p2] = [...ponteiros.values()];
+        const d = Math.hypot(p1.sx - p2.sx, p1.sy - p2.sy);
+        const mid = { sx: (p1.sx + p2.sx) / 2, sy: (p1.sy + p2.sy) / 2 };
+        cam.zoom = clamp(pinch.zoom * d / pinch.dist, 0.08, 6);
+        cam.x = pinch.mundo.x - mid.sx / cam.zoom;
+        cam.y = pinch.mundo.y - mid.sy / cam.zoom;
+        pedirRender();
+        return;
+      }
+
+      const p = telaParaMundo(sx, sy);
+      hover = p;
+
+      if (!acao) { pedirRender(); return; }
+
+      switch (acao.tipo) {
+        case 'pan':
+          cam.x = acao.cx - (sx - acao.sx) / cam.zoom;
+          cam.y = acao.cy - (sy - acao.sy) / cam.zoom;
+          break;
+        case 'moverFundo': {
+          const nx = Math.round(acao.fx + p.x - acao.inicio.x), ny = Math.round(acao.fy + p.y - acao.inicio.y);
+          mapa.fundo.x = nx; mapa.fundo.y = ny;
+          acao.nx = nx; acao.ny = ny;
+          sincronizarPainelCenario();
+          break;
+        }
+        case 'arrastar': {
+          const el = elementos.get(acao.id);
+          if (!el) { acao = null; break; }
+          let dx = p.x - acao.inicio.x, dy = p.y - acao.inicio.y;
+          if ((el.tipo === 'token' || el.tipo === 'carimbo') && snapAtivo()) {
+            const c = snapCentro({ x: acao.original.x + dx, y: acao.original.y + dy }, el.celulas || 1);
+            dx = c.x - acao.original.x; dy = c.y - acao.original.y;
+          }
+          const geo = transladar(acao.original, dx, dy);
+          acao.geoAtual = geo;
+          if (dx || dy) acao.moveu = true;
+          Object.assign(el, geo);
+          if (Date.now() - acao.ultimoEnvio > 90 && acao.moveu) {
+            acao.ultimoEnvio = Date.now();
+            atualizarElemento(acao.id, geo);
+          }
+          break;
+        }
+        case 'regua':
+          regua.b = snapCentro(p);
+          break;
+        case 'lapis': {
+          const pt = acao.pontos;
+          const lx = pt[pt.length - 2], ly = pt[pt.length - 1];
+          if (Math.hypot(p.x - lx, p.y - ly) > 2 / cam.zoom) pt.push(p.x, p.y);
+          break;
+        }
+        case 'linha': case 'retangulo': case 'circulo':
+          acao.b = snapVertice(p);
+          break;
+        case 'parede': {
+          let b = snapVertice(p, !e.shiftKey);
+          acao.b = b;
+          break;
+        }
+        case 'terreno':
+          pintarEm(p);
+          break;
+        case 'borracha':
+          apagarNoPonto(p);
+          break;
+      }
+      pedirRender();
+    });
+
+    function fimPonteiro(e) {
+      ponteiros.delete(e.pointerId);
+      if (pinch) { if (ponteiros.size < 2) pinch = null; return; }
+      finalizarAcao(false);
+      atualizarCursor();
+    }
+    canvas.addEventListener('pointerup', fimPonteiro);
+    canvas.addEventListener('pointercancel', fimPonteiro);
+    canvas.addEventListener('pointerleave', () => { if (!acao) { hover = null; pedirRender(); } });
+
+    function finalizarAcao(cancelar) {
+      const a = acao;
+      acao = null;
+      if (!a) return;
+      switch (a.tipo) {
+        case 'arrastar':
+          if (a.moveu && a.geoAtual) {
+            atualizarElemento(a.id, a.geoAtual);
+            empilharUndo({ tipo: 'editar', id: a.id, antes: a.original });
+          }
+          break;
+        case 'moverFundo':
+          atualizarMapa({ 'fundo.x': mapa.fundo.x, 'fundo.y': mapa.fundo.y });
+          break;
+        case 'lapis': {
+          if (cancelar) break;
+          const pts = [];
+          for (let i = 0; i < a.pontos.length; i += 2) pts.push([a.pontos[i], a.pontos[i + 1]]);
+          const simp = simplificar(pts, 1.2 / cam.zoom);
+          const flat = simp.flatMap(([x, y]) => [Math.round(x * 10) / 10, Math.round(y * 10) / 10]);
+          criarElemento({ tipo: 'traco', pontos: flat, cor: opcoes.cor, espessura: opcoes.espessura });
+          break;
+        }
+        case 'linha': case 'parede': case 'retangulo': case 'circulo': {
+          if (cancelar) break;
+          if (Math.hypot(a.b.x - a.a.x, a.b.y - a.a.y) < 2) break;
+          criarElemento({
+            tipo: a.tipo, x1: a.a.x, y1: a.a.y, x2: a.b.x, y2: a.b.y,
+            cor: opcoes.cor, espessura: opcoes.espessura,
+            ...(a.tipo === 'retangulo' || a.tipo === 'circulo' ? { preenchido: !!opcoes.preencher } : {})
+          });
+          break;
+        }
+        case 'terreno':
+          acao = a; enviarTerreno(); acao = null;
+          if (Object.keys(a.antes).length) empilharUndo({ tipo: 'terreno', antes: a.antes });
+          break;
+        case 'borracha':
+          if (a.apagados.length) empilharUndo({ tipo: 'apagar', itens: a.apagados });
+          break;
+      }
+      pedirRender();
+    }
+
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const { sx, sy } = posEvento(e);
+      const fator = Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015));
+      zoomEm(sx, sy, cam.zoom * fator);
+    }, { passive: false });
+
+    canvas.addEventListener('dblclick', (e) => {
+      const { sx, sy } = posEvento(e);
+      const p = telaParaMundo(sx, sy);
+      const alvo = acharNoPonto(p);
+      if (!alvo || !podeEditar(alvo)) return;
+      if (alvo.tipo === 'texto') {
+        const t = prompt('Editar texto:', alvo.texto);
+        if (t !== null && t.trim()) {
+          empilharUndo({ tipo: 'editar', id: alvo.id, antes: { texto: alvo.texto } });
+          atualizarElemento(alvo.id, { texto: t.trim() });
+        }
+      } else if (alvo.tipo === 'token') {
+        renomearToken(alvo);
+      }
+    });
+
+    /* ========================================================= */
+    /* TECLADO                                                   */
+    /* ========================================================= */
+    function digitando() {
+      const a = document.activeElement;
+      return a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Shift') shiftAtivo = true;
+      if (digitando()) return;
+
+      if (e.code === 'Space') { espacoAtivo = true; canvas.style.cursor = 'grab'; e.preventDefault(); return; }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); desfazer(); return; }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      if (e.key === 'Delete' || e.key === 'Backspace') {
+        const el = selecionadoId && elementos.get(selecionadoId);
+        if (el && podeApagar(el)) apagarElementos([el]);
+        return;
+      }
+      if (e.key === 'Escape') { regua = null; selecionadoId = null; finalizarAcao(true); renderPainelTokens(); pedirRender(); return; }
+      if (e.key === '+' || e.key === '=') { zoomEm(canvas.clientWidth / 2, canvas.clientHeight / 2, cam.zoom * 1.2); return; }
+      if (e.key === '-') { zoomEm(canvas.clientWidth / 2, canvas.clientHeight / 2, cam.zoom / 1.2); return; }
+      if (e.key === '0') { enquadrar(); return; }
+      if (e.key === '[' || e.key === ']') { redimensionarSelecionado(e.key === ']' ? 1 : -1); return; }
+
+      const f = FERRAMENTAS.find(t => t.tecla && t.tecla.toLowerCase() === e.key.toLowerCase());
+      if (f) selecionarFerramenta(f.id);
+    });
+
+    window.addEventListener('keyup', (e) => {
+      if (e.key === 'Shift') shiftAtivo = false;
+      if (e.code === 'Space') { espacoAtivo = false; atualizarCursor(); }
+    });
+
+    function redimensionarSelecionado(d) {
+      const el = selecionadoId && elementos.get(selecionadoId);
+      if (!el || !podeEditar(el)) return;
+      if (el.tipo === 'token' || el.tipo === 'carimbo') {
+        const n = clamp((el.celulas || 1) + d, 1, 10);
+        empilharUndo({ tipo: 'editar', id: el.id, antes: { celulas: el.celulas || 1, x: el.x, y: el.y } });
+        const c = snapCentro({ x: el.x, y: el.y }, n);
+        atualizarElemento(el.id, { celulas: n, x: c.x, y: c.y });
+      } else if (el.tipo === 'texto') {
+        const n = clamp((el.tamanho || 28) + d * 6, 10, 200);
+        empilharUndo({ tipo: 'editar', id: el.id, antes: { tamanho: el.tamanho } });
+        atualizarElemento(el.id, { tamanho: n });
+      } else if (el.espessura) {
+        const n = clamp(el.espessura + d, 1, 40);
+        empilharUndo({ tipo: 'editar', id: el.id, antes: { espessura: el.espessura } });
+        atualizarElemento(el.id, { espessura: n });
+      }
+    }
+
+    /* ========================================================= */
+    /* FERRAMENTAS (UI)                                          */
+    /* ========================================================= */
+    function renderToolbar() {
+      const tb = $('toolbar');
+      tb.innerHTML = FERRAMENTAS.map(f => {
+        if (f.sep) return `<div class="w-8 h-px bg-stone-800 my-1"></div>`;
+        const desat = f.desenho && !podeDesenhar();
+        return `<button class="tool-btn ${ferramenta === f.id ? 'ativo' : ''} ${desat ? 'desativado' : ''}" data-ferramenta="${f.id}" title="${f.nome} (${f.tecla})">
+          <i class="${f.icone}"></i><span class="tecla">${f.tecla}</span></button>`;
+      }).join('');
+      tb.querySelectorAll('[data-ferramenta]').forEach(b => b.onclick = () => selecionarFerramenta(b.dataset.ferramenta));
+
+      $('lista-atalhos-ferramentas').innerHTML = FERRAMENTAS.filter(f => !f.sep)
+        .map(f => `<li><b class="text-gold-400 font-mono">${f.tecla}</b> — <i class="${f.icone} w-4 text-center"></i> ${f.nome}</li>`).join('');
+    }
+
+    function selecionarFerramenta(id) {
+      const f = FERRAMENTAS.find(t => t.id === id);
+      if (!f) return;
+      if (f.desenho && !podeDesenhar()) { toast('O mestre não liberou desenho neste mapa.'); return; }
+      ferramenta = id;
+      if (id !== 'regua') regua = null;
+      renderToolbar();
+      renderOpcoes();
+      atualizarCursor();
+      pedirRender();
+    }
+
+    function atualizarCursor() {
+      if (espacoAtivo) { canvas.style.cursor = 'grab'; return; }
+      const mapaCursor = { selecionar: 'default', mao: 'grab', regua: 'crosshair', ping: 'crosshair', texto: 'text', borracha: 'cell' };
+      canvas.style.cursor = mapaCursor[ferramenta] || 'crosshair';
+    }
+
+    function htmlCores() {
+      return `<div class="flex items-center gap-1">
+        ${CORES.map(c => `<button class="swatch ${opcoes.cor === c ? 'ativo' : ''}" style="background:${c}" data-cor="${c}"></button>`).join('')}
+        <input type="color" id="op-cor" value="${opcoes.cor}" title="Cor personalizada">
+      </div>`;
+    }
+
+    function htmlEspessura() {
+      return `<label class="flex items-center gap-2 text-stone-400"><span class="font-cinzel text-[10px]">Espessura</span>
+        <input type="range" id="op-espessura" min="1" max="30" value="${opcoes.espessura}" class="w-24">
+        <span class="font-mono text-stone-300 w-5">${opcoes.espessura}</span></label>`;
+    }
+
+    function htmlSnap() {
+      return `<label class="flex items-center gap-1.5 text-stone-400 cursor-pointer ml-auto" title="Segure Shift para desligar temporariamente">
+        <input type="checkbox" id="op-snap" ${opcoes.snap ? 'checked' : ''} class="accent-amber-500"> <span class="font-cinzel text-[10px]">Encaixar no grid</span></label>`;
+    }
+
+    function renderOpcoes() {
+      const bar = $('barra-opcoes');
+      const nome = FERRAMENTAS.find(f => f.id === ferramenta)?.nome || '';
+      let h = `<span class="font-cinzel font-bold text-gold-400 text-[11px] uppercase whitespace-nowrap">${nome}</span>`;
+
+      switch (ferramenta) {
+        case 'selecionar':
+          h += `<span class="text-stone-500">Clique para selecionar e arraste para mover. <b class="text-stone-300">Delete</b> apaga, <b class="text-stone-300">[ ]</b> redimensiona.</span>`;
+          break;
+        case 'mao':
+          h += `<span class="text-stone-500">Arraste para mover a visão. Roda do mouse para zoom.</span>`;
+          break;
+        case 'regua':
+          h += `<span class="text-stone-500">Arraste para medir. Diagonal: <b class="text-stone-300">${{ chebyshev: '= 1 quadrado', alternada: 'alternada 1-2-1', euclidiana: 'distância real' }[mapa?.grid?.diagonal || 'chebyshev']}</b>.</span>`;
+          break;
+        case 'ping':
+          h += `<span class="text-stone-500">Clique para sinalizar um ponto para todos na mesa (ou Alt + clique com qualquer ferramenta).</span>`;
+          break;
+        case 'lapis': case 'linha': case 'parede':
+          h += htmlCores() + htmlEspessura();
+          break;
+        case 'retangulo': case 'circulo':
+          h += htmlCores() + htmlEspessura() + `<label class="flex items-center gap-1.5 text-stone-400 cursor-pointer">
+            <input type="checkbox" id="op-preencher" ${opcoes.preencher ? 'checked' : ''} class="accent-amber-500"><span class="font-cinzel text-[10px]">Preencher (área)</span></label>`;
+          break;
+        case 'texto':
+          h += htmlCores() + `<label class="flex items-center gap-2 text-stone-400"><span class="font-cinzel text-[10px]">Tamanho</span>
+            <input type="range" id="op-tam-texto" min="12" max="120" value="${opcoes.tamanhoTexto}" class="w-24"><span class="font-mono text-stone-300">${opcoes.tamanhoTexto}</span></label>`;
+          break;
+        case 'carimbo':
+          h += `<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+            ${Object.entries(CARIMBOS).map(([grupo, lista]) => `<div class="flex items-center gap-0.5" title="${grupo}">
+              ${lista.map(em => `<button class="emoji-btn ${opcoes.carimbo === em ? 'ativo' : ''}" data-emoji="${em}">${em}</button>`).join('')}
+            </div>`).join('<div class="w-px h-6 bg-stone-800"></div>')}
+          </div>
+          <label class="flex items-center gap-2 text-stone-400"><span class="font-cinzel text-[10px]">Tamanho</span>
+            <select id="op-tam-carimbo" class="campo !w-auto">${[1, 2, 3, 4, 6].map(n => `<option value="${n}" ${opcoes.tamanhoCarimbo === n ? 'selected' : ''}>${n}×${n}</option>`).join('')}</select></label>`;
+          break;
+        case 'terreno':
+          h += `<div class="flex flex-wrap items-center gap-1">
+            ${TERRENOS.map(t => `<button class="swatch ${!opcoes.apagarTerreno && opcoes.terrenoCor === t.cor ? 'ativo' : ''}" style="background:${t.cor}" data-terreno="${t.cor}" title="${t.nome}"></button>`).join('')}
+            <input type="color" id="op-terreno-cor" value="${opcoes.terrenoCor}" title="Cor personalizada">
+            <button id="op-terreno-apagar" class="btn-mini ${opcoes.apagarTerreno ? '!border-red-500 !text-red-300' : ''}"><i class="fa-solid fa-eraser"></i> Apagar</button>
+          </div>
+          <label class="flex items-center gap-2 text-stone-400"><span class="font-cinzel text-[10px]">Pincel</span>
+            <select id="op-pincel" class="campo !w-auto">${[1, 2, 3, 5].map(n => `<option value="${n}" ${opcoes.pincel === n ? 'selected' : ''}>${n}×${n}</option>`).join('')}</select></label>`;
+          break;
+        case 'borracha':
+          h += `<span class="text-stone-500">Clique ou arraste sobre desenhos, textos e carimbos para apagar. Tokens só pelo Selecionar + Delete.</span>`;
+          break;
+      }
+      if (!['mao', 'ping'].includes(ferramenta)) h += htmlSnap();
+      bar.innerHTML = h;
+
+      bar.querySelectorAll('[data-cor]').forEach(b => b.onclick = () => { opcoes.cor = b.dataset.cor; salvarOpcoes(); renderOpcoes(); });
+      bar.querySelectorAll('[data-emoji]').forEach(b => b.onclick = () => { opcoes.carimbo = b.dataset.emoji; salvarOpcoes(); renderOpcoes(); });
+      bar.querySelectorAll('[data-terreno]').forEach(b => b.onclick = () => { opcoes.terrenoCor = b.dataset.terreno; opcoes.apagarTerreno = false; salvarOpcoes(); renderOpcoes(); });
+      const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
+      on('op-cor', 'input', (e) => { opcoes.cor = e.target.value; salvarOpcoes(); });
+      on('op-cor', 'change', () => renderOpcoes());
+      on('op-espessura', 'input', (e) => { opcoes.espessura = +e.target.value; e.target.nextElementSibling.textContent = opcoes.espessura; salvarOpcoes(); });
+      on('op-preencher', 'change', (e) => { opcoes.preencher = e.target.checked; salvarOpcoes(); });
+      on('op-tam-texto', 'input', (e) => { opcoes.tamanhoTexto = +e.target.value; e.target.nextElementSibling.textContent = opcoes.tamanhoTexto; salvarOpcoes(); });
+      on('op-tam-carimbo', 'change', (e) => { opcoes.tamanhoCarimbo = +e.target.value; salvarOpcoes(); });
+      on('op-terreno-cor', 'input', (e) => { opcoes.terrenoCor = e.target.value; opcoes.apagarTerreno = false; salvarOpcoes(); });
+      on('op-terreno-cor', 'change', () => renderOpcoes());
+      on('op-terreno-apagar', 'click', () => { opcoes.apagarTerreno = !opcoes.apagarTerreno; salvarOpcoes(); renderOpcoes(); });
+      on('op-pincel', 'change', (e) => { opcoes.pincel = +e.target.value; salvarOpcoes(); });
+      on('op-snap', 'change', (e) => { opcoes.snap = e.target.checked; salvarOpcoes(); pedirRender(); });
+    }
+
+    /* ========================================================= */
+    /* PAINEL LATERAL: ABAS                                      */
+    /* ========================================================= */
+    function abasDisponiveis() { return souMestre ? ['mapas', 'cenario', 'tokens', 'atalhos'] : ['tokens', 'atalhos']; }
+
+    function abrirAba(aba) {
+      if (!abasDisponiveis().includes(aba)) aba = abasDisponiveis()[0];
+      opcoes.aba = aba; salvarOpcoes();
+      document.querySelectorAll('[data-aba]').forEach(b => b.classList.toggle('ativo', b.dataset.aba === aba));
+      document.querySelectorAll('[data-painel]').forEach(s => s.classList.toggle('hidden', s.dataset.painel !== aba));
+    }
+    document.querySelectorAll('[data-aba]').forEach(b => b.onclick = () => abrirAba(b.dataset.aba));
+
+    $('btn-toggle-painel').onclick = () => $('painel').classList.toggle('hidden');
+    $('btn-zoom-mais').onclick = () => zoomEm(canvas.clientWidth / 2, canvas.clientHeight / 2, cam.zoom * 1.25);
+    $('btn-zoom-menos').onclick = () => zoomEm(canvas.clientWidth / 2, canvas.clientHeight / 2, cam.zoom / 1.25);
+    $('btn-enquadrar').onclick = () => enquadrar();
+
+    /* ========================================================= */
+    /* MAPAS (CRIAR / TROCAR / EXCLUIR)                          */
+    /* ========================================================= */
+    function renderTemplatesNovo() {
+      $('novo-mapa-templates').innerHTML = TEMPLATES.map(t => `
+        <button data-template="${t.id}" title="${t.nome}"
+          class="flex flex-col items-center gap-0.5 p-1 rounded border ${opcoes.templateNovo === t.id ? 'border-gold-400 bg-gold-700/20' : 'border-stone-800 hover:border-stone-600'}">
+          <span class="w-full h-6 rounded flex items-center justify-center text-sm" style="background:${t.cor}">${t.icone}</span>
+          <span class="text-[9px] text-stone-400">${t.nome}</span>
+        </button>`).join('');
+      document.querySelectorAll('[data-template]').forEach(b => b.onclick = () => { opcoes.templateNovo = b.dataset.template; salvarOpcoes(); renderTemplatesNovo(); });
+
+      $('cfg-templates-fundo').innerHTML = TEMPLATES.map(t =>
+        `<button class="swatch" style="background:${t.cor}" title="${t.nome}" data-fundo-template="${t.id}"></button>`).join('');
+      document.querySelectorAll('[data-fundo-template]').forEach(b => b.onclick = () => {
+        const t = TEMPLATES.find(x => x.id === b.dataset.fundoTemplate);
+        atualizarMapa({ corFundo: t.cor, 'grid.cor': t.gridCor, 'grid.opacidade': t.gridOpac });
+      });
+    }
+
+    async function criarMapa(nome) {
+      if (!souMestre) return;
+      const t = TEMPLATES.find(x => x.id === opcoes.templateNovo) || TEMPLATES[0];
+      const ref = doc(collection(db, COL_MAPAS));
+      const dados = {
+        mesaId, nome: nome || `Mapa ${mapas.length + 1}`,
+        corFundo: t.cor,
+        grid: { ...GRID_PADRAO, cor: t.gridCor, opacidade: t.gridOpac },
+        fundo: { ...FUNDO_PADRAO },
+        terreno: {},
+        permissoes: { jogadoresDesenham: false },
+        criadorId: usuario.uid,
+        criadoEmMs: Date.now()
+      };
+      try {
+        await setDoc(ref, dados);
+        abrirMapa(ref.id);
+        if (!mesaDados?.mapaAtivoId) updateDoc(doc(db, 'mesas', mesaId), { mapaAtivoId: ref.id }).catch(erroFirestore);
+        toast('Mapa criado!', 'ok');
+      } catch (e) { erroFirestore(e); }
+    }
+
+    $('btn-criar-mapa').onclick = () => {
+      const nome = $('novo-mapa-nome').value.trim();
+      $('novo-mapa-nome').value = '';
+      criarMapa(nome);
+    };
+    $('btn-vazio-criar').onclick = () => { abrirAba('mapas'); criarMapa(''); };
+
+    function renderListaMapas() {
+      const box = $('lista-mapas');
+      if (!mapas.length) { box.innerHTML = `<p class="text-stone-500 italic">Nenhum mapa criado ainda.</p>`; return; }
+      box.innerHTML = mapas.map(m => {
+        const atual = m.id === mapaId;
+        const ativo = m.id === mesaDados?.mapaAtivoId;
+        return `<div class="rounded-lg border ${atual ? 'border-gold-500 bg-gold-700/10' : 'border-stone-800 bg-stone-950 hover:border-stone-600'} p-2 flex items-center gap-2">
+          <button data-abrir-mapa="${m.id}" class="flex-1 flex items-center gap-2 text-left min-w-0">
+            <span class="w-8 h-8 rounded shrink-0 border border-stone-700 bg-cover bg-center" style="background-color:${esc(m.corFundo || '#2a2a2e')};${m.fundo?.url ? `background-image:url('${esc(m.fundo.url)}')` : ''}"></span>
+            <span class="min-w-0">
+              <span class="block font-cinzel font-bold text-[11px] truncate ${atual ? 'text-gold-300' : 'text-stone-200'}">${esc(m.nome)}</span>
+              <span class="block text-[10px] ${ativo ? 'text-emerald-400' : 'text-stone-500'}">${ativo ? '📡 Visível aos jogadores' : 'Oculto dos jogadores'}</span>
+            </span>
+          </button>
+          <div class="flex gap-0.5 shrink-0">
+            ${ativo ? '' : `<button data-exibir-mapa="${m.id}" class="btn-mini !px-1.5" title="Mostrar aos jogadores"><i class="fa-solid fa-eye"></i></button>`}
+            <button data-renomear-mapa="${m.id}" class="btn-mini !px-1.5" title="Renomear"><i class="fa-solid fa-pen"></i></button>
+            <button data-duplicar-mapa="${m.id}" class="btn-mini !px-1.5" title="Duplicar"><i class="fa-regular fa-copy"></i></button>
+            <button data-excluir-mapa="${m.id}" class="btn-mini !px-1.5 hover:!border-red-500 hover:!text-red-400" title="Excluir"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>`;
+      }).join('');
+
+      box.querySelectorAll('[data-abrir-mapa]').forEach(b => b.onclick = () => abrirMapa(b.dataset.abrirMapa));
+      box.querySelectorAll('[data-exibir-mapa]').forEach(b => b.onclick = () => exibirMapa(b.dataset.exibirMapa));
+      box.querySelectorAll('[data-renomear-mapa]').forEach(b => b.onclick = () => {
+        const m = mapas.find(x => x.id === b.dataset.renomearMapa);
+        const n = prompt('Novo nome do mapa:', m?.nome || '');
+        if (n && n.trim()) updateDoc(doc(db, COL_MAPAS, m.id), { nome: n.trim() }).catch(erroFirestore);
+      });
+      box.querySelectorAll('[data-duplicar-mapa]').forEach(b => b.onclick = () => duplicarMapa(b.dataset.duplicarMapa));
+      box.querySelectorAll('[data-excluir-mapa]').forEach(b => b.onclick = () => excluirMapa(b.dataset.excluirMapa));
+    }
+
+    function exibirMapa(id) {
+      if (!souMestre) return;
+      updateDoc(doc(db, 'mesas', mesaId), { mapaAtivoId: id || null })
+        .then(() => toast(id ? '📡 Mapa exibido para os jogadores' : 'Mapa ocultado dos jogadores', 'ok'))
+        .catch(erroFirestore);
+    }
+    $('btn-exibir').onclick = () => exibirMapa(mapaId);
+    $('btn-ocultar').onclick = () => exibirMapa(null);
+
+    async function duplicarMapa(id) {
+      const m = mapas.find(x => x.id === id);
+      if (!m) return;
+      try {
+        toast('Duplicando...');
+        const { id: _id, ...dados } = m;
+        const novoRef = doc(collection(db, COL_MAPAS));
+        await setDoc(novoRef, { ...dados, nome: `${m.nome} (cópia)`, criadoEmMs: Date.now() });
+        const snap = await getDocs(query(collection(db, COL_ELEM), where('mapaId', '==', id)));
+        const docs = snap.docs.filter(d => d.data().tipo !== 'ping');
+        for (let i = 0; i < docs.length; i += 400) {
+          const batch = writeBatch(db);
+          docs.slice(i, i + 400).forEach(d => batch.set(doc(collection(db, COL_ELEM)), { ...d.data(), mapaId: novoRef.id }));
+          await batch.commit();
+        }
+        abrirMapa(novoRef.id);
+        toast('Mapa duplicado!', 'ok');
+      } catch (e) { erroFirestore(e); }
+    }
+
+    async function excluirMapa(id) {
+      const m = mapas.find(x => x.id === id);
+      if (!m || !confirm(`Excluir o mapa "${m.nome}" e tudo que foi desenhado nele?`)) return;
+      try {
+        const snap = await getDocs(query(collection(db, COL_ELEM), where('mapaId', '==', id)));
+        for (let i = 0; i < snap.docs.length; i += 400) {
+          const batch = writeBatch(db);
+          snap.docs.slice(i, i + 400).forEach(d => batch.delete(d.ref));
+          await batch.commit();
+        }
+        await deleteDoc(doc(db, COL_MAPAS, id));
+        if (mesaDados?.mapaAtivoId === id) await updateDoc(doc(db, 'mesas', mesaId), { mapaAtivoId: null });
+        toast('Mapa excluído.', 'ok');
+      } catch (e) { erroFirestore(e); }
+    }
+
+    async function limparElementos(filtro, msg) {
+      if (!confirm(msg)) return;
+      const lista = [...elementos.values()].filter(filtro);
+      try {
+        for (let i = 0; i < lista.length; i += 400) {
+          const batch = writeBatch(db);
+          lista.slice(i, i + 400).forEach(el => batch.delete(doc(db, COL_ELEM, el.id)));
+          await batch.commit();
+        }
+        empilharUndo({ tipo: 'apagar', itens: lista.map(el => ({ id: el.id, dados: limparDados(el) })) });
+      } catch (e) { erroFirestore(e); }
+    }
+    $('btn-limpar-desenhos').onclick = () => limparElementos(el => el.tipo !== 'token' && el.tipo !== 'ping', 'Apagar todos os desenhos, textos e carimbos deste mapa?');
+    $('btn-limpar-tokens').onclick = () => limparElementos(el => el.tipo === 'token', 'Remover todos os tokens deste mapa?');
+    $('btn-limpar-terreno').onclick = () => {
+      if (!confirm('Apagar todo o terreno pintado deste mapa?')) return;
+      empilharUndo({ tipo: 'terreno', antes: { ...mapa.terreno } });
+      updateDoc(doc(db, COL_MAPAS, mapaId), { terreno: {} }).catch(erroFirestore);
+    };
+
+    /* ========================================================= */
+    /* ABRIR MAPA E LISTENERS                                    */
+    /* ========================================================= */
+    function normalizarMapa(d) {
+      return {
+        ...d,
+        corFundo: d.corFundo || '#2a2a2e',
+        grid: { ...GRID_PADRAO, ...(d.grid || {}) },
+        fundo: { ...FUNDO_PADRAO, ...(d.fundo || {}) },
+        terreno: { ...(d.terreno || {}) },
+        permissoes: { jogadoresDesenham: false, ...(d.permissoes || {}) }
+      };
+    }
+
+    function fecharMapa() {
+      unsubMapa?.(); unsubElem?.();
+      unsubMapa = unsubElem = null;
+      mapaId = null; mapa = null;
+      elementos = new Map(); ordenados = []; terrenoCelulas = [];
+      selecionadoId = null; regua = null; acao = null; pilhaUndo = [];
+      atualizarCabecalho();
+      renderToolbar(); renderOpcoes(); renderPainelTokens();
+      if (souMestre) renderListaMapas();
+      mostrarVazio();
+      pedirRender();
+    }
+
+    function mostrarVazio() {
+      const ov = $('overlay-vazio');
+      if (mapa) { ov.classList.add('hidden'); return; }
+      ov.classList.remove('hidden');
+      if (souMestre) {
+        $('vazio-titulo').textContent = 'Nenhum mapa ainda';
+        $('vazio-texto').textContent = 'Crie um mapa para começar a montar o cenário: grid de distância, terreno, carimbos, imagem de fundo e tokens.';
+        $('btn-vazio-criar').classList.remove('hidden');
+      } else {
+        $('vazio-titulo').textContent = 'Aguardando o mestre';
+        $('vazio-texto').textContent = 'O mestre ainda não exibiu nenhum mapa para os jogadores. Esta tela atualiza sozinha.';
+        $('btn-vazio-criar').classList.add('hidden');
+      }
+    }
+
+    function abrirMapa(id) {
+      if (!id) return fecharMapa();
+      if (id === mapaId) return;
+      unsubMapa?.(); unsubElem?.();
+      mapaId = id; mapa = null;
+      elementos = new Map(); ordenados = []; terrenoCelulas = [];
+      selecionadoId = null; regua = null; acao = null; pilhaUndo = [];
+      if (souMestre) localStorage.setItem(`pantheon-mapa-${mesaId}`, id);
+      let primeira = true;
+
+      unsubMapa = onSnapshot(doc(db, COL_MAPAS, id), (snap) => {
+        if (id !== mapaId) return;
+        if (!snap.exists()) {
+          if (souMestre) { const outro = mapas.find(m => m.id !== id); outro ? abrirMapa(outro.id) : fecharMapa(); }
+          else fecharMapa();
+          return;
+        }
+        mapa = normalizarMapa(snap.data());
+        for (const [path, v] of Object.entries(pendenteMapa)) setPath(mapa, path, v);
+        if (acao?.tipo === 'terreno') {
+          for (const [k, v] of Object.entries(acao.naoEnviadas)) { if (v) mapa.terreno[k] = v; else delete mapa.terreno[k]; }
+        }
+        if (acao?.tipo === 'moverFundo' && acao.nx !== undefined) { mapa.fundo.x = acao.nx; mapa.fundo.y = acao.ny; }
+        processarTerreno();
+        $('overlay-vazio').classList.add('hidden');
+        atualizarCabecalho();
+        sincronizarPainelCenario();
+        if (primeira) {
+          primeira = false;
+          enquadrar();
+          renderToolbar(); renderOpcoes();
+        } else {
+          renderToolbar();
+          if (!podeDesenhar() && FERRAMENTAS.find(f => f.id === ferramenta)?.desenho) selecionarFerramenta('selecionar');
+        }
+        pedirRender();
+      }, erroFirestore);
+
+      unsubElem = onSnapshot(query(collection(db, COL_ELEM), where('mapaId', '==', id)), (snap) => {
+        if (id !== mapaId) return;
+        const novo = new Map();
+        const agoraMs = Date.now();
+        snap.forEach(d => {
+          const el = { id: d.id, ...d.data() };
+          novo.set(d.id, el);
+          if (el.tipo === 'ping' && !pingsVistos.has(d.id)) {
+            if (agoraMs - (el.ordem || 0) < 8000) pingsVistos.set(d.id, performance.now());
+            else if (souMestre) deleteDoc(d.ref).catch(() => { });
+          }
+        });
+        if (acao?.tipo === 'arrastar' && acao.geoAtual && novo.has(acao.id)) Object.assign(novo.get(acao.id), acao.geoAtual);
+        elementos = novo;
+        for (const pid of [...pingsVistos.keys()]) if (!novo.has(pid) && performance.now() - pingsVistos.get(pid) > 3000) pingsVistos.delete(pid);
+        if (selecionadoId && !novo.has(selecionadoId)) selecionadoId = null;
+        recomputarOrdenados();
+        renderPainelTokens();
+        pedirRender();
+      }, erroFirestore);
+
+      if (souMestre) renderListaMapas();
+      atualizarCabecalho();
+    }
+
+    function atualizarCabecalho() {
+      $('titulo-mapa').textContent = mapa?.nome || (mapaId ? 'Carregando...' : 'Mapa');
+      $('mesa-nome').textContent = mesaDados?.nome || '';
+      const visivel = mapaId && mesaDados?.mapaAtivoId === mapaId;
+      const exibe = (el, v) => { el.classList.toggle('hidden', !v); el.classList.toggle('flex', !!v); };
+      exibe($('badge-exibindo'), souMestre && visivel);
+      exibe($('btn-exibir'), souMestre && mapaId && !visivel);
+      exibe($('btn-ocultar'), souMestre && visivel);
+      document.title = `PANTHEON · ${mapa?.nome || 'Mapa'}`;
+    }
+
+    /* ========================================================= */
+    /* PAINEL CENÁRIO (MESTRE)                                   */
+    /* ========================================================= */
+    function atualizarMapa(campos, atraso = 0) {
+      if (!mapaId || !mapa) return;
+      for (const [path, v] of Object.entries(campos)) { setPath(mapa, path, v); pendenteMapa[path] = v; }
+      processarTerreno();
+      pedirRender();
+      clearTimeout(timerPendente);
+      const enviar = () => {
+        const lote = { ...pendenteMapa };
+        for (const k of Object.keys(pendenteMapa)) delete pendenteMapa[k];
+        updateDoc(doc(db, COL_MAPAS, mapaId), lote).catch(erroFirestore);
+      };
+      if (atraso) timerPendente = setTimeout(enviar, atraso); else enviar();
+    }
+
+    function setValor(id, v) {
+      const el = $(id);
+      if (!el || document.activeElement === el) return;
+      if (el.type === 'checkbox') el.checked = !!v; else el.value = v;
+    }
+
+    function sincronizarPainelCenario() {
+      if (!mapa) return;
+      const f = mapa.fundo, gr = mapa.grid;
+      setValor('cfg-cor-fundo', mapa.corFundo);
+      setValor('cfg-fundo-opac', f.opacidade);
+      $('cfg-fundo-opac-val').textContent = Math.round(f.opacidade * 100) + '%';
+      setValor('cfg-fundo-escala', Math.round(f.escala * 1000) / 1000);
+      setValor('cfg-fundo-x', f.x);
+      setValor('cfg-fundo-y', f.y);
+      setValor('cfg-fundo-url', f.url);
+      if (!$('cfg-fundo-status').dataset.ocupado) $('cfg-fundo-status').textContent = f.url ? '✅ Imagem definida' : 'Nenhuma imagem';
+      setValor('cfg-grid-visivel', gr.visivel);
+      setValor('cfg-grid-tam', gr.tamanho);
+      $('cfg-grid-tam-val').textContent = gr.tamanho + 'px';
+      setValor('cfg-grid-metros', gr.metros);
+      setValor('cfg-grid-diagonal', gr.diagonal);
+      setValor('cfg-grid-cor', gr.cor);
+      setValor('cfg-grid-opac', gr.opacidade);
+      $('cfg-grid-opac-val').textContent = Math.round(gr.opacidade * 100) + '%';
+      setValor('cfg-perm-desenhar', mapa.permissoes.jogadoresDesenham);
+      setValor('cfg-fundo-mover', opcoes.moverFundo);
+    }
+
+    $('cfg-cor-fundo').oninput = (e) => atualizarMapa({ corFundo: e.target.value }, 300);
+    $('cfg-fundo-opac').oninput = (e) => { atualizarMapa({ 'fundo.opacidade': +e.target.value }, 300); sincronizarPainelCenario(); };
+    $('cfg-fundo-escala').onchange = (e) => { const v = +e.target.value; if (v > 0) atualizarMapa({ 'fundo.escala': v }); };
+    $('cfg-fundo-x').onchange = (e) => atualizarMapa({ 'fundo.x': +e.target.value || 0 });
+    $('cfg-fundo-y').onchange = (e) => atualizarMapa({ 'fundo.y': +e.target.value || 0 });
+    $('cfg-fundo-mover').onchange = (e) => {
+      opcoes.moverFundo = e.target.checked;
+      if (opcoes.moverFundo) { selecionarFerramenta('selecionar'); toast('Arraste uma área vazia do mapa para mover a imagem de fundo.'); }
+    };
+    $('cfg-fundo-url-aplicar').onclick = () => definirFundo($('cfg-fundo-url').value.trim());
+    $('cfg-fundo-remover').onclick = () => { if (confirm('Remover a imagem de fundo?')) definirFundo(''); };
+    $('cfg-fundo-ajustar').onclick = () => {
+      const n = +$('cfg-fundo-celulas').value;
+      const im = getImg(mapa?.fundo?.url);
+      if (!im) return toast('Carregue uma imagem de fundo primeiro.', 'erro');
+      if (!(n > 0)) return toast('Informe quantos quadrados a imagem tem na largura.', 'erro');
+      atualizarMapa({ 'fundo.escala': (n * g()) / im.naturalWidth, 'fundo.x': 0, 'fundo.y': 0 });
+      toast('Imagem ajustada ao grid!', 'ok');
+    };
+
+    function definirFundo(url) {
+      atualizarMapa({ 'fundo.url': url, 'fundo.x': 0, 'fundo.y': 0, 'fundo.escala': 1 });
+      if (url) { enquadrarAoCarregarFundo = true; getImg(url); }
+      sincronizarPainelCenario();
+    }
+
+    $('cfg-fundo-arquivo').onchange = async (e) => {
+      const arq = e.target.files?.[0];
+      if (!arq) return;
+      const st = $('cfg-fundo-status');
+      st.dataset.ocupado = '1';
+      st.textContent = '⏳ Enviando imagem...';
+      try {
+        const url = await enviarImgBB(arq);
+        definirFundo(url);
+        st.textContent = '✅ Imagem importada!';
+      } catch (err) {
+        st.textContent = '❌ ' + err.message;
+      } finally {
+        delete st.dataset.ocupado;
+        e.target.value = '';
+      }
+    };
+
+    $('cfg-grid-visivel').onchange = (e) => atualizarMapa({ 'grid.visivel': e.target.checked });
+    $('cfg-grid-tam').oninput = (e) => { atualizarMapa({ 'grid.tamanho': +e.target.value }, 350); $('cfg-grid-tam-val').textContent = e.target.value + 'px'; };
+    $('cfg-grid-metros').onchange = (e) => { const v = +e.target.value; if (v > 0) atualizarMapa({ 'grid.metros': v }); };
+    $('cfg-grid-diagonal').onchange = (e) => { atualizarMapa({ 'grid.diagonal': e.target.value }); renderOpcoes(); };
+    $('cfg-grid-cor').oninput = (e) => atualizarMapa({ 'grid.cor': e.target.value }, 300);
+    $('cfg-grid-opac').oninput = (e) => { atualizarMapa({ 'grid.opacidade': +e.target.value }, 300); $('cfg-grid-opac-val').textContent = Math.round(e.target.value * 100) + '%'; };
+    $('cfg-perm-desenhar').onchange = (e) => atualizarMapa({ 'permissoes.jogadoresDesenham': e.target.checked });
+
+    /* ========================================================= */
+    /* TOKENS                                                    */
+    /* ========================================================= */
+    function tokensNoMapa() { return ordenados.filter(el => el.tipo === 'token'); }
+
+    function posicaoLivre(celulas = 1) {
+      const c = snapCentro(centroVisao(), celulas, true);
+      const gg = g();
+      const ocupado = (x, y) => tokensNoMapa().some(t => Math.hypot(t.x - x, t.y - y) < gg * 0.5);
+      for (let r = 0; r < 6; r++) {
+        for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) {
+          if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+          const x = c.x + dx * gg, y = c.y + dy * gg;
+          if (!ocupado(x, y)) return { x, y };
+        }
+      }
+      return c;
+    }
+
+    function colocarTokenFicha(f) {
+      if (!mapa) return toast('Abra um mapa primeiro.', 'erro');
+      const pos = posicaoLivre(1);
+      criarElemento({
+        tipo: 'token', nome: f.nome || 'Personagem', cor: hslParaHex(matizDoUid(f.donoId), 65, 42),
+        celulas: 1, x: pos.x, y: pos.y, fichaId: f.id, donoId: f.donoId || '', imagem: '', oculto: false
+      });
+    }
+
+    function hslParaHex(h, s, l) {
+      s /= 100; l /= 100;
+      const k = n => (n + h / 30) % 12;
+      const a = s * Math.min(l, 1 - l);
+      const f = n => Math.round(255 * (l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))))).toString(16).padStart(2, '0');
+      return `#${f(0)}${f(8)}${f(4)}`;
+    }
+
+    function renderPainelTokens() {
+      // Fichas
+      const boxF = $('lista-fichas-token');
+      const minhas = souMestre ? fichas : fichas.filter(f => f.donoId === usuario?.uid);
+      const tokens = tokensNoMapa();
+      if (!minhas.length) {
+        boxF.innerHTML = `<p class="text-stone-500 italic">${souMestre ? 'Nenhuma ficha na mesa.' : 'Você não tem fichas nesta mesa.'}</p>`;
+      } else {
+        boxF.innerHTML = minhas.map(f => {
+          const tk = tokens.find(t => t.fichaId === f.id);
+          return `<div class="flex items-center gap-2 py-1 border-b border-stone-900 last:border-0">
+            <span class="w-6 h-6 rounded-full flex items-center justify-center text-[9px] font-bold text-white shrink-0" style="background:${corDoUid(f.donoId)}">${esc(iniciais(f.nome))}</span>
+            <span class="flex-1 min-w-0">
+              <span class="block text-stone-200 truncate">${esc(f.nome)}</span>
+              ${souMestre ? `<span class="block text-[10px] text-stone-500 truncate">${esc(f.donoNome || '')}</span>` : ''}
+            </span>
+            ${tk
+              ? `<button class="btn-mini !text-emerald-300" data-focar-token="${tk.id}" title="Centralizar"><i class="fa-solid fa-crosshairs"></i> No mapa</button>`
+              : `<button class="btn-mini" data-colocar-ficha="${f.id}" ${mapa ? '' : 'disabled'}><i class="fa-solid fa-plus"></i> Colocar</button>`}
+          </div>`;
+        }).join('');
+      }
+      boxF.querySelectorAll('[data-colocar-ficha]').forEach(b => b.onclick = () => colocarTokenFicha(fichas.find(f => f.id === b.dataset.colocarFicha)));
+
+      // Tokens no mapa
+      const boxT = $('lista-tokens');
+      const visiveis = tokens.filter(t => souMestre || !t.oculto);
+      if (!mapa) { boxT.innerHTML = `<p class="text-stone-500 italic">Nenhum mapa aberto.</p>`; }
+      else if (!visiveis.length) { boxT.innerHTML = `<p class="text-stone-500 italic">Nenhum token neste mapa.</p>`; }
+      else {
+        boxT.innerHTML = visiveis.map(t => {
+          const edita = podeEditar(t);
+          return `<div class="flex items-center gap-1.5 p-1.5 rounded border ${t.id === selecionadoId ? 'border-gold-500 bg-gold-700/10' : 'border-stone-800 bg-stone-950'}">
+            <button data-focar-token="${t.id}" class="flex-1 flex items-center gap-2 min-w-0 text-left" title="Centralizar e selecionar">
+              <span class="w-6 h-6 rounded-full shrink-0 border border-stone-700 bg-cover bg-center flex items-center justify-center text-[9px] font-bold text-white" style="background-color:${esc(t.cor)};${t.imagem ? `background-image:url('${esc(t.imagem)}')` : ''}">${t.imagem ? '' : esc(iniciais(t.nome))}</span>
+              <span class="truncate ${t.oculto ? 'text-stone-500 italic' : 'text-stone-200'}">${esc(t.nome)}</span>
+            </button>
+            ${edita ? `
+              <select data-tam-token="${t.id}" class="campo !w-auto !px-1 !py-0.5 text-[10px]" title="Tamanho">
+                ${[1, 2, 3, 4].map(n => `<option value="${n}" ${(t.celulas || 1) === n ? 'selected' : ''}>${n}×${n}</option>`).join('')}
+              </select>
+              <label class="btn-mini !px-1.5 cursor-pointer" title="Imagem do token"><i class="fa-solid fa-image"></i><input type="file" accept="image/*" hidden data-img-token="${t.id}"></label>
+              ${souMestre ? `<button data-ocultar-token="${t.id}" class="btn-mini !px-1.5" title="${t.oculto ? 'Revelar aos jogadores' : 'Ocultar dos jogadores'}"><i class="fa-solid ${t.oculto ? 'fa-eye-slash text-red-400' : 'fa-eye'}"></i></button>` : ''}
+              <button data-remover-token="${t.id}" class="btn-mini !px-1.5 hover:!border-red-500 hover:!text-red-400" title="Remover"><i class="fa-solid fa-xmark"></i></button>
+            ` : ''}
+          </div>`;
+        }).join('');
+      }
+
+      document.querySelectorAll('[data-focar-token]').forEach(b => b.onclick = () => {
+        const t = elementos.get(b.dataset.focarToken);
+        if (!t) return;
+        selecionadoId = t.id;
+        centralizarEm(t.x, t.y);
+        renderPainelTokens();
+      });
+      boxT.querySelectorAll('[data-tam-token]').forEach(s => s.onchange = () => {
+        const t = elementos.get(s.dataset.tamToken);
+        const n = +s.value;
+        const c = snapCentro({ x: t.x, y: t.y }, n, true);
+        empilharUndo({ tipo: 'editar', id: t.id, antes: { celulas: t.celulas || 1, x: t.x, y: t.y } });
+        atualizarElemento(t.id, { celulas: n, x: c.x, y: c.y });
+      });
+      boxT.querySelectorAll('[data-ocultar-token]').forEach(b => b.onclick = () => {
+        const t = elementos.get(b.dataset.ocultarToken);
+        atualizarElemento(t.id, { oculto: !t.oculto });
+      });
+      boxT.querySelectorAll('[data-remover-token]').forEach(b => b.onclick = () => {
+        const t = elementos.get(b.dataset.removerToken);
+        if (t) apagarElementos([t]);
+      });
+      boxT.querySelectorAll('[data-img-token]').forEach(inp => inp.onchange = async () => {
+        const arq = inp.files?.[0];
+        if (!arq) return;
+        toast('⏳ Enviando imagem do token...');
+        try {
+          const url = await enviarImgBB(arq);
+          atualizarElemento(inp.dataset.imgToken, { imagem: url });
+          toast('Imagem do token atualizada!', 'ok');
+        } catch (err) { toast('Erro no upload: ' + err.message, 'erro'); }
+      });
+    }
+
+    function renomearToken(t) {
+      const n = prompt('Nome do token:', t.nome || '');
+      if (n !== null && n.trim()) {
+        empilharUndo({ tipo: 'editar', id: t.id, antes: { nome: t.nome } });
+        atualizarElemento(t.id, { nome: n.trim() });
+      }
+    }
+
+    // Formulário de token genérico (mestre)
+    const tkUrl = $('tk-img-url');
+    function previewTk() {
+      const u = tkUrl.value.trim();
+      $('tk-img-preview').innerHTML = u ? `<img src="${esc(u)}" class="w-full h-full object-cover">` : '?';
+    }
+    tkUrl.oninput = previewTk;
+    $('tk-img-arquivo').onchange = async (e) => {
+      const arq = e.target.files?.[0];
+      if (!arq) return;
+      $('tk-img-preview').innerHTML = '⏳';
+      try { tkUrl.value = await enviarImgBB(arq); previewTk(); }
+      catch (err) { toast('Erro no upload: ' + err.message, 'erro'); previewTk(); }
+      e.target.value = '';
+    };
+    $('btn-criar-token').onclick = () => {
+      if (!mapa) return toast('Abra um mapa primeiro.', 'erro');
+      const nome = $('tk-nome').value.trim() || 'Criatura';
+      const celulas = +$('tk-tamanho').value || 1;
+      const pos = posicaoLivre(celulas);
+      const id = criarElemento({
+        tipo: 'token', nome, cor: $('tk-cor').value, celulas, x: pos.x, y: pos.y,
+        imagem: tkUrl.value.trim(), oculto: $('tk-oculto').checked, donoId: '', fichaId: ''
+      });
+      selecionadoId = id;
+      const m = nome.match(/^(.*?)(\d+)$/);
+      $('tk-nome').value = m ? `${m[1]}${+m[2] + 1}` : '';
+    };
+
+    /* ========================================================= */
+    /* INICIALIZAÇÃO                                             */
+    /* ========================================================= */
+    function configurarPapel() {
+      $('badge-papel').textContent = souMestre ? '👑 Mestre' : '⚔️ Jogador';
+      $('badge-papel').className = souMestre
+        ? 'px-1.5 py-0.5 rounded font-cinzel text-[9px] uppercase border border-gold-500 text-gold-300'
+        : 'px-1.5 py-0.5 rounded font-cinzel text-[9px] uppercase border border-sky-600 text-sky-300';
+      document.querySelectorAll('[data-aba][data-mestre]').forEach(b => b.classList.toggle('hidden', !souMestre));
+      $('bloco-token-generico').classList.toggle('hidden', !souMestre);
+      abrirAba(opcoes.aba || (souMestre ? 'mapas' : 'tokens'));
+      renderTemplatesNovo();
+    }
+
+    function escolherMapaInicial() {
+      if (mapaId && mapas.some(m => m.id === mapaId)) return;
+      const salvo = localStorage.getItem(`pantheon-mapa-${mesaId}`);
+      const escolha = mapas.find(m => m.id === salvo)?.id
+        || mapas.find(m => m.id === mesaDados?.mapaAtivoId)?.id
+        || mapas[0]?.id;
+      if (escolha) abrirMapa(escolha); else fecharMapa();
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) return window.location.href = '../index.html';
+      usuario = user;
+
+      onSnapshot(doc(db, 'mesas', mesaId), (snap) => {
+        if (!snap.exists()) { alert('Mesa não encontrada!'); return window.location.href = '../index.html'; }
+        mesaDados = snap.data();
+        const eraMestre = souMestre;
+        souMestre = mesaDados.mestreId === usuario.uid;
+
+        if (!papelConfigurado || eraMestre !== souMestre) {
+          papelConfigurado = true;
+          configurarPapel();
+          if (souMestre && !unsubLista) {
+            unsubLista = onSnapshot(query(collection(db, COL_MAPAS), where('mesaId', '==', mesaId)), (s) => {
+              mapas = [];
+              s.forEach(d => mapas.push({ id: d.id, ...d.data() }));
+              mapas.sort((a, b) => (a.criadoEmMs || 0) - (b.criadoEmMs || 0));
+              escolherMapaInicial();
+              renderListaMapas();
+            }, erroFirestore);
+          }
+          if (!unsubFichas) {
+            unsubFichas = onSnapshot(query(collection(db, 'fichas'), where('mesaId', '==', mesaId)), (s) => {
+              fichas = [];
+              s.forEach(d => fichas.push({ id: d.id, ...d.data() }));
+              fichas.sort((a, b) => (a.nome || '').localeCompare(b.nome || ''));
+              renderPainelTokens();
+            }, () => { });
+          }
+        }
+
+        if (!souMestre) {
+          const alvo = mesaDados.mapaAtivoId || null;
+          if (alvo !== mapaId) {
+            const tinhaMapa = !!mapaId;
+            if (alvo) { abrirMapa(alvo); if (tinhaMapa) toast('🗺️ O mestre trocou o mapa.'); }
+            else fecharMapa();
+          } else if (!alvo) {
+            mostrarVazio();
+          }
+        } else if (mapas.length) {
+          renderListaMapas();
+        }
+        atualizarCabecalho();
+        renderToolbar();
+      }, erroFirestore);
+    });
+
+    renderToolbar();
+    renderOpcoes();
+    atualizarCursor();
+    document.fonts?.ready.then(pedirRender);
+  </script>
+</body>
+
+</html>
