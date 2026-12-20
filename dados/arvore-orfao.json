@@ -5,14 +5,14 @@
   "raizAssociada": "Órfão",
   "isPadrao": false,
   "isEstigma": false,
-  "descricao": "Árvore maior exclusiva para quem cresceu sem ofício familiar. Como é a única árvore de infância do personagem, oferece bônus mais fortes de HP, SAN e PEs em 3 trilhas de build distintas.",
+  "descricao": "Árvore maior exclusiva para quem cresceu sem ofício familiar. Como é a única árvore de infância do personagem, oferece bônus mais altos de HP, SAN e PEs em 3 trilhas completas.",
   "nos": [
     {
       "id": "orf_no_0",
       "titulo": "Sobreviver na Marra",
       "tipoRecompensa": "habilidade",
-      "tipoRamificacao": "restritiva",
-      "limiteNosSecundarios": 3,
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
       "custoPontos": 1,
       "condicaoRequerida": "todas",
       "requisitos": [],
@@ -29,30 +29,15 @@
     },
 
     {
-      "id": "orf_a1",
-      "titulo": "Iniciativa",
-      "tipoRecompensa": "pericia",
-      "tipoRamificacao": "livre",
+      "id": "orf_c1_ini",
+      "titulo": "+3 PE-F",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "exclusiva",
       "limiteNosSecundarios": 1,
       "custoPontos": 1,
       "condicaoRequerida": "todas",
       "requisitos": ["orf_no_0"],
       "_depth": 1,
-      "conteudo": {
-        "descricao": "Atenção constante contra emboscadas para agir antes no combate.",
-        "bonusPericia": { "Iniciativa": 2 }
-      }
-    },
-    {
-      "id": "orf_a2",
-      "titulo": "+3 PE-F",
-      "tipoRecompensa": "habilidade",
-      "tipoRamificacao": "livre",
-      "limiteNosSecundarios": 1,
-      "custoPontos": 1,
-      "condicaoRequerida": "todas",
-      "requisitos": ["orf_a1"],
-      "_depth": 2,
       "conteudo": {
         "cat": "passivo",
         "f": 0,
@@ -64,50 +49,30 @@
       }
     },
     {
-      "id": "orf_a3",
-      "titulo": "Estilo de Rua",
-      "tipoRecompensa": "habilidade",
-      "tipoRamificacao": "exclusiva",
-      "limiteNosSecundarios": 1,
-      "custoPontos": 2,
-      "condicaoRequerida": "todas",
-      "requisitos": ["orf_a2"],
-      "_depth": 3,
-      "conteudo": {
-        "cat": "passivo",
-        "f": 0,
-        "m": 0,
-        "efTipo": "nenhum",
-        "efVal": 0,
-        "critMod": 0,
-        "descricao": "Escolha sua especialidade na rua: Sombra e Emboscada ou Evasão e Fuga."
-      }
-    },
-    {
-      "id": "orf_a4a",
+      "id": "orf_1a_1",
       "titulo": "Furtividade",
       "tipoRecompensa": "pericia",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 1,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_a3"],
-      "_depth": 4,
+      "requisitos": ["orf_c1_ini"],
+      "_depth": 2,
       "conteudo": {
         "descricao": "Mover-se sem ser notado em becos, multidões e mata.",
         "bonusPericia": { "Furtividade": 2 }
       }
     },
     {
-      "id": "orf_a5a",
+      "id": "orf_1a_2",
       "titulo": "Golpe Sujo",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 2,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_a4a"],
-      "_depth": 5,
+      "requisitos": ["orf_1a_1"],
+      "_depth": 3,
       "conteudo": {
         "cat": "ativo",
         "f": 1,
@@ -119,15 +84,35 @@
       }
     },
     {
-      "id": "orf_a6a",
+      "id": "orf_1a_3",
+      "titulo": "+4 HP",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_1a_2"],
+      "_depth": 4,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "hp",
+        "efVal": 4,
+        "critMod": 0,
+        "descricao": ""
+      }
+    },
+    {
+      "id": "orf_1a_4",
       "titulo": "Saque Oculto",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 2,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_a5a"],
-      "_depth": 6,
+      "requisitos": ["orf_1a_3"],
+      "_depth": 5,
       "conteudo": {
         "cat": "passivo",
         "f": 0,
@@ -139,15 +124,15 @@
       }
     },
     {
-      "id": "orf_a7a",
+      "id": "orf_1a_5",
       "titulo": "Têmpera da Sombra",
       "tipoRecompensa": "atributo",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 4,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_a6a"],
-      "_depth": 7,
+      "requisitos": ["orf_1a_4"],
+      "_depth": 6,
       "opcoesAmbiguas": [
         { "idOpcao": "a", "tipo": "atributo", "attr": "destreza", "val": 1, "efeito": "+1 DES" },
         { "idOpcao": "b", "tipo": "pericia", "periciaNome": "Furtividade", "periciaVal": 2, "efeito": "+2 Furtividade" }
@@ -156,31 +141,32 @@
         "descricao": "Ápice do caminho furtivo (+1 DES, ou +2 Furtividade se já estiver no teto)."
       }
     },
+
     {
-      "id": "orf_a4b",
+      "id": "orf_1b_1",
       "titulo": "Reflexo",
       "tipoRecompensa": "pericia",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 1,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_a3"],
-      "_depth": 4,
+      "requisitos": ["orf_c1_ini"],
+      "_depth": 2,
       "conteudo": {
         "descricao": "Esquiva rápida treinada para sair da trajetória de golpes.",
         "bonusPericia": { "Reflexo": 2 }
       }
     },
     {
-      "id": "orf_a5b",
+      "id": "orf_1b_2",
       "titulo": "Escorregadio",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 2,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_a4b"],
-      "_depth": 5,
+      "requisitos": ["orf_1b_1"],
+      "_depth": 3,
       "conteudo": {
         "cat": "ativo",
         "f": 1,
@@ -192,15 +178,30 @@
       }
     },
     {
-      "id": "orf_a6b",
+      "id": "orf_1b_3",
+      "titulo": "Iniciativa",
+      "tipoRecompensa": "pericia",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_1b_2"],
+      "_depth": 4,
+      "conteudo": {
+        "descricao": "Atenção constante contra emboscadas para agir antes no combate.",
+        "bonusPericia": { "Iniciativa": 2 }
+      }
+    },
+    {
+      "id": "orf_1b_4",
       "titulo": "Recuo Instintivo",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 2,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_a5b"],
-      "_depth": 6,
+      "requisitos": ["orf_1b_3"],
+      "_depth": 5,
       "conteudo": {
         "cat": "reativo",
         "f": 1,
@@ -212,15 +213,15 @@
       }
     },
     {
-      "id": "orf_a7b",
+      "id": "orf_1b_5",
       "titulo": "Olho Vivo",
       "tipoRecompensa": "atributo",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 4,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_a6b"],
-      "_depth": 7,
+      "requisitos": ["orf_1b_4"],
+      "_depth": 6,
       "opcoesAmbiguas": [
         { "idOpcao": "a", "tipo": "atributo", "attr": "percepcao", "val": 1, "efeito": "+1 PER" },
         { "idOpcao": "b", "tipo": "pericia", "periciaNome": "Reflexo", "periciaVal": 2, "efeito": "+2 Reflexo" }
@@ -231,11 +232,11 @@
     },
 
     {
-      "id": "orf_b1",
+      "id": "orf_c2_ini",
       "titulo": "+5 HP",
       "tipoRecompensa": "habilidade",
-      "tipoRamificacao": "livre",
-      "limiteNosSecundarios": 1,
+      "tipoRamificacao": "restritiva",
+      "limiteNosSecundarios": 3,
       "custoPontos": 1,
       "condicaoRequerida": "todas",
       "requisitos": ["orf_no_0"],
@@ -251,14 +252,14 @@
       }
     },
     {
-      "id": "orf_b2",
+      "id": "orf_2a_1",
       "titulo": "Tenacidade",
       "tipoRecompensa": "pericia",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 1,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_b1"],
+      "requisitos": ["orf_c2_ini"],
       "_depth": 2,
       "conteudo": {
         "descricao": "Resistência física aprendida na escassez e no relento.",
@@ -266,35 +267,15 @@
       }
     },
     {
-      "id": "orf_b3",
-      "titulo": "+3 PE-F",
-      "tipoRecompensa": "habilidade",
-      "tipoRamificacao": "exclusiva",
-      "limiteNosSecundarios": 1,
-      "custoPontos": 2,
-      "condicaoRequerida": "todas",
-      "requisitos": ["orf_b2"],
-      "_depth": 3,
-      "conteudo": {
-        "cat": "passivo",
-        "f": 0,
-        "m": 0,
-        "efTipo": "pef",
-        "efVal": 3,
-        "critMod": 0,
-        "descricao": "Escolha entre suportar castigo físico (Casca Grossa) ou dominar os ermos (Andarilho)."
-      }
-    },
-    {
-      "id": "orf_b4a",
+      "id": "orf_2a_2",
       "titulo": "+6 HP",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 2,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_b3"],
-      "_depth": 4,
+      "requisitos": ["orf_2a_1"],
+      "_depth": 3,
       "conteudo": {
         "cat": "passivo",
         "f": 0,
@@ -306,30 +287,99 @@
       }
     },
     {
-      "id": "orf_b5a",
+      "id": "orf_2a_3",
       "titulo": "Defesa",
       "tipoRecompensa": "pericia",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 2,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_b4a"],
-      "_depth": 5,
+      "requisitos": ["orf_2a_2"],
+      "_depth": 4,
       "conteudo": {
         "descricao": "Postura firme para aparar ou segurar impactos pesados.",
         "bonusPericia": { "Defesa": 2 }
       }
     },
     {
-      "id": "orf_b6a",
+      "id": "orf_2a_4",
+      "titulo": "+4 PE-F",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_2a_3"],
+      "_depth": 5,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "pef",
+        "efVal": 4,
+        "critMod": 0,
+        "descricao": ""
+      }
+    },
+    {
+      "id": "orf_2a_5",
+      "titulo": "Corpo Inquebrável",
+      "tipoRecompensa": "atributo",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 4,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_2a_4"],
+      "_depth": 6,
+      "opcoesAmbiguas": [
+        { "idOpcao": "a", "tipo": "atributo", "attr": "vigor", "val": 1, "efeito": "+1 VIG" },
+        { "idOpcao": "b", "tipo": "habilidade", "efeito": "+6 HP", "habilidade": { "nome": "+6 HP", "cat": "passivo", "f": 0, "m": 0, "efTipo": "hp", "efVal": 6, "critMod": 0, "descricao": "" } }
+      ],
+      "conteudo": {
+        "descricao": "Ápice da resistência física (+1 VIG, ou +6 HP se já estiver no teto)."
+      }
+    },
+
+    {
+      "id": "orf_2b_1",
+      "titulo": "Sobrevivência",
+      "tipoRecompensa": "pericia",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_c2_ini"],
+      "_depth": 2,
+      "conteudo": {
+        "descricao": "Encontrar água, abrigo e orientação longe da cidade.",
+        "bonusPericia": { "Sobrevivência": 2 }
+      }
+    },
+    {
+      "id": "orf_2b_2",
+      "titulo": "Atletismo",
+      "tipoRecompensa": "pericia",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_2b_1"],
+      "_depth": 3,
+      "conteudo": {
+        "descricao": "Esforço corporal em escaladas, corridas e travessias.",
+        "bonusPericia": { "Atletismo": 2 }
+      }
+    },
+    {
+      "id": "orf_2b_3",
       "titulo": "+4 HP",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 2,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_b5a"],
-      "_depth": 6,
+      "requisitos": ["orf_2b_2"],
+      "_depth": 4,
       "conteudo": {
         "cat": "passivo",
         "f": 0,
@@ -341,63 +391,15 @@
       }
     },
     {
-      "id": "orf_b7a",
-      "titulo": "Corpo Inquebrável",
-      "tipoRecompensa": "atributo",
-      "tipoRamificacao": "livre",
-      "limiteNosSecundarios": 1,
-      "custoPontos": 4,
-      "condicaoRequerida": "todas",
-      "requisitos": ["orf_b6a"],
-      "_depth": 7,
-      "opcoesAmbiguas": [
-        { "idOpcao": "a", "tipo": "atributo", "attr": "vigor", "val": 1, "efeito": "+1 VIG" },
-        { "idOpcao": "b", "tipo": "habilidade", "efeito": "+6 HP", "habilidade": { "nome": "+6 HP", "cat": "passivo", "f": 0, "m": 0, "efTipo": "hp", "efVal": 6, "critMod": 0, "descricao": "" } }
-      ],
-      "conteudo": {
-        "descricao": "Ápice da resistência do órfão (+1 VIG, ou +6 HP se já estiver no teto)."
-      }
-    },
-    {
-      "id": "orf_b4b",
-      "titulo": "Sobrevivência",
-      "tipoRecompensa": "pericia",
-      "tipoRamificacao": "livre",
-      "limiteNosSecundarios": 1,
-      "custoPontos": 1,
-      "condicaoRequerida": "todas",
-      "requisitos": ["orf_b3"],
-      "_depth": 4,
-      "conteudo": {
-        "descricao": "Encontrar água, abrigo e orientação longe da cidade.",
-        "bonusPericia": { "Sobrevivência": 2 }
-      }
-    },
-    {
-      "id": "orf_b5b",
-      "titulo": "Atletismo",
-      "tipoRecompensa": "pericia",
-      "tipoRamificacao": "livre",
-      "limiteNosSecundarios": 1,
-      "custoPontos": 2,
-      "condicaoRequerida": "todas",
-      "requisitos": ["orf_b4b"],
-      "_depth": 5,
-      "conteudo": {
-        "descricao": "Esforço corporal em escaladas, corridas e travessias.",
-        "bonusPericia": { "Atletismo": 2 }
-      }
-    },
-    {
-      "id": "orf_b6b",
+      "id": "orf_2b_4",
       "titulo": "Descanso em Qualquer Canto",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 2,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_b5b"],
-      "_depth": 6,
+      "requisitos": ["orf_2b_3"],
+      "_depth": 5,
       "conteudo": {
         "cat": "passivo",
         "f": 0,
@@ -409,15 +411,15 @@
       }
     },
     {
-      "id": "orf_b7b",
+      "id": "orf_2b_5",
       "titulo": "Força dos Ermos",
       "tipoRecompensa": "atributo",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 4,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_b6b"],
-      "_depth": 7,
+      "requisitos": ["orf_2b_4"],
+      "_depth": 6,
       "opcoesAmbiguas": [
         { "idOpcao": "a", "tipo": "atributo", "attr": "potencia", "val": 1, "efeito": "+1 POT" },
         { "idOpcao": "b", "tipo": "pericia", "periciaNome": "Sobrevivência", "periciaVal": 2, "efeito": "+2 Sobrevivência" }
@@ -428,10 +430,10 @@
     },
 
     {
-      "id": "orf_c1",
+      "id": "orf_c3_ini",
       "titulo": "+4 SAN",
       "tipoRecompensa": "habilidade",
-      "tipoRamificacao": "livre",
+      "tipoRamificacao": "exclusiva",
       "limiteNosSecundarios": 1,
       "custoPontos": 1,
       "condicaoRequerida": "todas",
@@ -448,14 +450,14 @@
       }
     },
     {
-      "id": "orf_c2",
+      "id": "orf_3a_1",
       "titulo": "Enganação",
       "tipoRecompensa": "pericia",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 1,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_c1"],
+      "requisitos": ["orf_c3_ini"],
       "_depth": 2,
       "conteudo": {
         "descricao": "Disfarçar intenções e inventar histórias convincentes sob pressão.",
@@ -463,15 +465,30 @@
       }
     },
     {
-      "id": "orf_c3",
-      "titulo": "+3 PE-M",
-      "tipoRecompensa": "habilidade",
-      "tipoRamificacao": "exclusiva",
+      "id": "orf_3a_2",
+      "titulo": "Improviso",
+      "tipoRecompensa": "pericia",
+      "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 2,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_c2"],
+      "requisitos": ["orf_3a_1"],
       "_depth": 3,
+      "conteudo": {
+        "descricao": "Soluções rápidas e gambiarras úteis sem ferramenta adequada.",
+        "bonusPericia": { "Improviso": 2 }
+      }
+    },
+    {
+      "id": "orf_3a_3",
+      "titulo": "+3 PE-M",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_3a_2"],
+      "_depth": 4,
       "conteudo": {
         "cat": "passivo",
         "f": 0,
@@ -479,49 +496,19 @@
         "efTipo": "pem",
         "efVal": 3,
         "critMod": 0,
-        "descricao": "Escolha seu foco mental: Astúcia & Improviso ou Lucidez & Firmeza."
+        "descricao": ""
       }
     },
     {
-      "id": "orf_c4a",
-      "titulo": "Improviso",
-      "tipoRecompensa": "pericia",
-      "tipoRamificacao": "livre",
-      "limiteNosSecundarios": 1,
-      "custoPontos": 1,
-      "condicaoRequerida": "todas",
-      "requisitos": ["orf_c3"],
-      "_depth": 4,
-      "conteudo": {
-        "descricao": "Soluções rápidas e gambiarras úteis sem ferramenta adequada.",
-        "bonusPericia": { "Improviso": 2 }
-      }
-    },
-    {
-      "id": "orf_c5a",
-      "titulo": "Intuição",
-      "tipoRecompensa": "pericia",
-      "tipoRamificacao": "livre",
-      "limiteNosSecundarios": 1,
-      "custoPontos": 2,
-      "condicaoRequerida": "todas",
-      "requisitos": ["orf_c4a"],
-      "_depth": 5,
-      "conteudo": {
-        "descricao": "Ler intenções ocultas, mentiras e ameaças.",
-        "bonusPericia": { "Intuição": 2 }
-      }
-    },
-    {
-      "id": "orf_c6a",
+      "id": "orf_3a_4",
       "titulo": "Olho Clínico",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 2,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_c5a"],
-      "_depth": 6,
+      "requisitos": ["orf_3a_3"],
+      "_depth": 5,
       "conteudo": {
         "cat": "ativo",
         "f": 0,
@@ -533,15 +520,15 @@
       }
     },
     {
-      "id": "orf_c7a",
+      "id": "orf_3a_5",
       "titulo": "Presença de Sobrevivente",
       "tipoRecompensa": "atributo",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 4,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_c6a"],
-      "_depth": 7,
+      "requisitos": ["orf_3a_4"],
+      "_depth": 6,
       "opcoesAmbiguas": [
         { "idOpcao": "a", "tipo": "atributo", "attr": "autoridade", "val": 1, "efeito": "+1 AUT" },
         { "idOpcao": "b", "tipo": "pericia", "periciaNome": "Enganação", "periciaVal": 2, "efeito": "+2 Enganação" }
@@ -550,31 +537,32 @@
         "descricao": "Ápice da malandragem (+1 AUT, ou +2 Enganação se já estiver no teto)."
       }
     },
+
     {
-      "id": "orf_c4b",
+      "id": "orf_3b_1",
       "titulo": "Vontade",
       "tipoRecompensa": "pericia",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 1,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_c3"],
-      "_depth": 4,
+      "requisitos": ["orf_c3_ini"],
+      "_depth": 2,
       "conteudo": {
         "descricao": "Firmeza para resistir a pânico e pressão psicológica.",
         "bonusPericia": { "Vontade": 2 }
       }
     },
     {
-      "id": "orf_c5b",
+      "id": "orf_3b_2",
       "titulo": "+5 SAN",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 2,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_c4b"],
-      "_depth": 5,
+      "requisitos": ["orf_3b_1"],
+      "_depth": 3,
       "conteudo": {
         "cat": "passivo",
         "f": 0,
@@ -586,15 +574,30 @@
       }
     },
     {
-      "id": "orf_c6b",
+      "id": "orf_3b_3",
+      "titulo": "Intuição",
+      "tipoRecompensa": "pericia",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_3b_2"],
+      "_depth": 4,
+      "conteudo": {
+        "descricao": "Ler intenções ocultas, mentiras e ameaças imediatas.",
+        "bonusPericia": { "Intuição": 2 }
+      }
+    },
+    {
+      "id": "orf_3b_4",
       "titulo": "+3 PE-M",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 2,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_c5b"],
-      "_depth": 6,
+      "requisitos": ["orf_3b_3"],
+      "_depth": 5,
       "conteudo": {
         "cat": "passivo",
         "f": 0,
@@ -606,15 +609,15 @@
       }
     },
     {
-      "id": "orf_c7b",
+      "id": "orf_3b_5",
       "titulo": "Mente Endurecida",
       "tipoRecompensa": "atributo",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 4,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_c6b"],
-      "_depth": 7,
+      "requisitos": ["orf_3b_4"],
+      "_depth": 6,
       "opcoesAmbiguas": [
         { "idOpcao": "a", "tipo": "atributo", "attr": "impeto", "val": 1, "efeito": "+1 ÍMP" },
         { "idOpcao": "b", "tipo": "habilidade", "efeito": "+5 SAN", "habilidade": { "nome": "+5 SAN", "cat": "passivo", "f": 0, "m": 0, "efTipo": "san", "efVal": 5, "critMod": 0, "descricao": "" } }
