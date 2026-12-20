@@ -5,7 +5,7 @@
   "raizAssociada": "Lenhador",
   "isPadrao": false,
   "isEstigma": false,
-  "descricao": "Árvore de infância e formação para lenhadores iniciantes (48 nós): mantém a estrutura de 5 trilhas comuns (36 nós, do cabo de machado ao trabalho na floresta) com habilidades leves e iniciantes, somada às 2 trilhas exclusivas de ★ Legado Familiar e ✦ Ensinamento Único.",
+  "descricao": "Árvore de infância e formação para lenhadores iniciantes (48 nós): mantém a estrutura de 5 trilhas comuns (36 nós) + ★ Legado Familiar (6 nós) + ✦ Ensinamento Único (6 nós), com mecânicas exatas e habilidades iniciais baseadas nas regras oficiais.",
   "nos": [
     {
       "id": "len_no_0",
@@ -21,10 +21,10 @@
         "cat": "passivo",
         "f": 0,
         "m": 0,
-        "efTipo": "nenhum",
-        "efVal": 0,
+        "efTipo": "teste",
+        "efVal": 2,
         "critMod": 0,
-        "descricao": "Ao usar machados ou ferramentas contra objetos, caixotes e portas de madeira, causa +2 de dano e não sofre desgaste comum na lâmina."
+        "descricao": "Ao usar machados ou ferramentas contra portas, caixotes ou obstáculos de madeira, recebe +2 em testes de arrombamento (Potência + Atletismo) e causa +2 de dano ao objeto."
       }
     },
 
@@ -45,7 +45,7 @@
         "efTipo": "teste",
         "efVal": 1,
         "critMod": 0,
-        "descricao": "Ao segurar machados ou armas Médias/Pesadas com as duas mãos, recebe +1 no teste de Luta."
+        "descricao": "Ao empunhar machado ou arma Média/Pesada com as duas mãos, você recebe +1 no teste de Luta."
       }
     },
 
@@ -81,7 +81,7 @@
         "efTipo": "nenhum",
         "efVal": 0,
         "critMod": 0,
-        "descricao": "Gasta 1 PE-F em golpe corpo a corpo com arma de corte Média/Pesada para causar +2 de dano contra alvos sem Armadura Pesada."
+        "descricao": "Gasta 1 PE-F em golpe corpo a corpo com arma de corte Média/Pesada para ignorar 2 pontos da Redução de Dano (RD) de armadura do alvo neste ataque."
       }
     },
     {
@@ -101,7 +101,7 @@
         "efTipo": "nenhum",
         "efVal": 0,
         "critMod": 0,
-        "descricao": "Quando um inimigo bloquear seu golpe com Bloqueio Parcial, gasta 2 PE-F para impor -1 na próxima defesa dele até seu próximo turno."
+        "descricao": "Quando um inimigo obtiver apenas Defesa Parcial contra seu golpe corpo a corpo, gasta 2 PE-F para impor -2 na próxima reação de Bloqueio ou Esquiva dele até o próximo turno."
       }
     },
     {
@@ -139,7 +139,7 @@
         "efTipo": "teste",
         "efVal": 2,
         "critMod": 0,
-        "descricao": "Gasta 2 PE-F para usar uma ação de empurrão corpo a corpo com +2 em Potência + Atletismo e afastar o alvo 1,5m (1 quadrado)."
+        "descricao": "Gasta 2 PE-F ao tentar manobra de empurrão corpo a corpo: recebe +2 em Potência + Atletismo e, se vencer, empurra o alvo 1,5m (1 quadrado) para trás."
       }
     },
     {
@@ -159,7 +159,7 @@
         "efTipo": "nenhum",
         "efVal": 0,
         "critMod": 0,
-        "descricao": "Contra alvos que já estejam sob Ocupação ou [Distraídos], seus ataques corpo a corpo com machado ou ferramenta Pesada causam +1 de dano."
+        "descricao": "Contra alvos que estejam sob Flanqueamento (2+ aliados em lados opostos) ou em Ocupação, seus golpes corpo a corpo causam +2 de dano adicional."
       }
     },
 
@@ -174,7 +174,7 @@
       "requisitos": ["len_p1"],
       "_depth": 2,
       "conteudo": {
-        "descricao": "Aprender a segurar impacto de galhos e golpes usando o cabo da ferramenta.",
+        "descricao": "Aprender a segurar impactos usando o cabo da ferramenta.",
         "bonusPericia": { "Defesa": 2 }
       }
     },
@@ -215,7 +215,7 @@
         "efTipo": "teste",
         "efVal": 2,
         "critMod": 0,
-        "descricao": "Recebe +2 em testes de Atletismo ou Tenacidade para resistir a empurrões e tentativas de deixá-lo [Derrubado]."
+        "descricao": "Recebe +2 em testes de Atletismo ou Tenacidade para resistir a manobras de empurrão e à condição [Caído]."
       }
     },
     {
@@ -233,9 +233,9 @@
         "f": 1,
         "m": 0,
         "efTipo": "teste",
-        "efVal": 1,
+        "efVal": 2,
         "critMod": 0,
-        "descricao": "Reação Básica ao Bloquear usando arma Média/Pesada de duas mãos (sem escudo): gasta 1 PE-F para ganhar +1 na Defesa contra aquele ataque."
+        "descricao": "Reação Complexa ao Bloquear usando arma Média/Pesada de duas mãos (sem escudo): gasta 1 PE-F para ganhar +2 no teste de Defesa."
       }
     },
     {
@@ -275,7 +275,7 @@
         "efTipo": "nenhum",
         "efVal": 0,
         "critMod": 0,
-        "descricao": "1 vez por cena, Reação Básica ao sofrer dano físico contundente: gasta 2 PE-F para reduzir o dano recebido em 2 pontos."
+        "descricao": "1 vez por cena, Reação Básica ao sofrer dano físico: gasta 2 PE-F para somar +3 de Redução de Dano (RD) contra aquele golpe."
       }
     },
 
@@ -296,7 +296,7 @@
         "efTipo": "teste",
         "efVal": 2,
         "critMod": 0,
-        "descricao": "Recebe +2 em testes de Atletismo para erguer, arrastar ou carregar lenha e cargas pesadas fora de combate."
+        "descricao": "Recebe +2 em testes de Potência + Atletismo para erguer, arrastar ou carregar pesos fora de combate (baús, toras e suprimentos)."
       }
     },
 
@@ -332,7 +332,7 @@
         "efTipo": "teste",
         "efVal": 2,
         "critMod": 0,
-        "descricao": "Recebe +2 em testes de Tenacidade contra frio intenso, chuva e exaustão de marcha."
+        "descricao": "Recebe +2 em testes de Tenacidade contra frio intenso, hipotermia ou no teste de Ímpeto + Vigor (DT 13) para evitar [Cansado] em Sono Parcial."
       }
     },
     {
@@ -410,7 +410,7 @@
         "efTipo": "nenhum",
         "efVal": 0,
         "critMod": 0,
-        "descricao": "1 vez por cena, gasta 2 PE-M para ignorar por 1 turno a penalidade de -1 causada pela condição [Cansado]."
+        "descricao": "1 vez por cena, gasta 2 PE-M para ignorar por 1 rodada inteira as penalidades de -1 em testes físicos e metade do deslocamento causadas pela condição [Cansado]."
       }
     },
     {
@@ -427,10 +427,10 @@
         "cat": "reativo",
         "f": 1,
         "m": 0,
-        "efTipo": "nenhum",
-        "efVal": 0,
+        "efTipo": "teste",
+        "efVal": 2,
         "critMod": 0,
-        "descricao": "Reação Básica em combate Engajado: gasta 1 PE-F para ganhar +2 contra empurrões ou manobras que tentem movê-lo."
+        "descricao": "Reação Básica em combate Engajado: gasta 1 PE-F para ganhar +2 em testes contra empurrões ou manobras que tentem movê-lo."
       }
     },
 
@@ -466,7 +466,7 @@
         "efTipo": "teste",
         "efVal": 2,
         "critMod": 0,
-        "descricao": "Identifica madeiras úteis para fogueira/obra e pontos fracos em portas ou pontes (+2 em Ferramentas ou Encontrar com estruturas de madeira)."
+        "descricao": "Recebe +2 em testes de Ferramentas ou Investigação para examinar portas, pontes, vigas ou armadilhas de madeira e localizar pontos frágeis."
       }
     },
     {
@@ -529,7 +529,7 @@
     },
     {
       "id": "len_2b_7",
-      "titulo": "Conserto de Cabo",
+      "titulo": "Barricada de Toras",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
@@ -544,7 +544,7 @@
         "efTipo": "nenhum",
         "efVal": 0,
         "critMod": 0,
-        "descricao": "Durante Pausa Curta, conserta cabos quebrados de armas, escudos simples de madeira ou ferramentas comuns usando madeira local."
+        "descricao": "Com 10 minutos fora de combate usando madeira local e Ferramentas (DT 12), ergue uma barricada ou escora porta criando Cobertura Parcial (+2 em Defesa/Esquiva contra disparos) para até 2 aliados."
       }
     },
     {
@@ -564,7 +564,7 @@
         "efTipo": "nenhum",
         "efVal": 0,
         "critMod": 0,
-        "descricao": "Gasta 1 PE-F ao golpear portas, caixotes ou barreiras comuns de madeira para causar +3 de dano estrutural."
+        "descricao": "Gasta 1 PE-F ao golpear portas, coberturas de madeira ou caixotes com machado para causar +3 de dano estrutural adicional."
       }
     },
 
@@ -585,7 +585,7 @@
         "efTipo": "nenhum",
         "efVal": 0,
         "critMod": 0,
-        "descricao": "Ao avançar pelo menos 3m (2 quadrados) em linha reta antes de atacar com arma de corte Média ou Pesada, recebe +1 de dano no golpe."
+        "descricao": "Se usar Ação de Movimento percorrendo pelo menos 3m (2 quadrados) em linha reta antes de golpear com arma Média ou Pesada de corte, soma +1 de dano no golpe."
       }
     },
     {
@@ -643,7 +643,7 @@
     },
     {
       "id": "len_3_5",
-      "titulo": "Fogueira Rápida",
+      "titulo": "Fogueira de Acampamento",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
@@ -658,7 +658,7 @@
         "efTipo": "nenhum",
         "efVal": 0,
         "critMod": 0,
-        "descricao": "Consegue acender fogo mesmo com madeira úmida usando lascas secas e machadinha, reduzindo pela metade o tempo para montar acampamento."
+        "descricao": "Com machadinha e teste de Sobrevivência (DT 10), prepara fogueira seca mesmo nos ermos: garante conforto térmico no Descanso Longo, permitindo que o grupo recupere 1 + (Ímpeto × 2) de SAN."
       }
     },
     {
@@ -678,7 +678,7 @@
         "efTipo": "nenhum",
         "efVal": 0,
         "critMod": 0,
-        "descricao": "Ao carregar ou apoiar um aliado ferido/desacordado para fora de perigo, reduz pela metade a penalidade no seu deslocamento."
+        "descricao": "Ao carregar ou arrastar um aliado [Morrendo] (0 HP) ou [Vulnerável / Preso], sofre apenas -1m de penalidade no deslocamento (em vez de metade)."
       }
     },
     {
@@ -698,7 +698,7 @@
         "efTipo": "nenhum",
         "efVal": 0,
         "critMod": 0,
-        "descricao": "1 vez por cena, se seu PE-F chegar a 0, pode gastar 2 HP para ativar uma habilidade ou manobra que custe 1 PE-F."
+        "descricao": "1 vez por cena, quando seu PE-F estiver em 0, pode gastar 2 HP para pagar o custo de 1 PE-F de uma habilidade ou Reação Extra."
       }
     },
 
@@ -739,7 +739,7 @@
         "efTipo": "teste",
         "efVal": 1,
         "critMod": 0,
-        "descricao": "Ao atuar em distância corpo a corpo de 1 aliado, gasta 2 PE-F para que você e esse aliado somem +1 em Atletismo ou Luta neste turno."
+        "descricao": "Ao agir em Corpo a Corpo (0–1,5m) ao lado de 1 aliado, gasta 2 PE-F para que você e esse aliado somem +1 em Atletismo ou Luta neste turno."
       }
     },
     {
@@ -774,7 +774,7 @@
         "efTipo": "nenhum",
         "efVal": 0,
         "critMod": 0,
-        "descricao": "Ao gastar 10 minutos na Pausa Curta amolando sua arma de corte, o primeiro acerto dela na cena seguinte causa +2 de dano."
+        "descricao": "Durante uma Pausa Curta (15–30 min), pode afiar 1 arma branca de corte: o primeiro acerto dela na cena seguinte causa +2 de dano adicional."
       }
     },
     {
@@ -794,7 +794,7 @@
         "efTipo": "teste",
         "efVal": 2,
         "critMod": 0,
-        "descricao": "Gasta 2 PE-F ao tentar derrubar um inimigo, coluna ou árvore: recebe +2 no teste de Potência + Atletismo e escolhe para qual lado cai [Derrubado]."
+        "descricao": "Gasta 2 PE-F ao tentar derrubar um oponente corpo a corpo: recebe +2 no teste de Potência + Atletismo e o alvo sofre [Caído] no quadrado adjacente à sua escolha."
       }
     },
     {
@@ -853,7 +853,7 @@
         "efTipo": "teste",
         "efVal": 2,
         "critMod": 0,
-        "descricao": "Ao usar cunhas ou barras de ferro/madeira para forçar portas, mover pedras ou travar engrenagens, recebe +2 no teste."
+        "descricao": "Ao usar cunhas, pés de cabra ou barras de ferro para forçar portas, baús ou travar engrenagens, recebe +2 no teste de Potência + Ferramentas/Atletismo."
       }
     },
     {
@@ -893,7 +893,7 @@
         "efTipo": "nenhum",
         "efVal": 0,
         "critMod": 0,
-        "descricao": "Gasta 2 PE-F para arremessar machadinha ou arma Leve de corte até Alcance Curto somando Potência no dano."
+        "descricao": "Gasta 2 PE-F ao arremessar machadinha ou arma Leve (Alcance Curto) para alcançar até Alcance Médio (9–24m) sem sofrer a penalidade de -1 d20 por atirar 1 faixa acima."
       }
     },
     {
@@ -913,7 +913,7 @@
         "efTipo": "nenhum",
         "efVal": 0,
         "critMod": 0,
-        "descricao": "Sabe derrubar galhos, portas ou barricadas amortecendo o estrondo (-2 em Encontrar inimigo para ouvir a queda à distância)."
+        "descricao": "Quando derrubar obstáculos de madeira ou abrir portas à força, impõe -2 no teste de Encontrar de inimigos a mais de 9m (Alcance Médio+) para perceber o ruído."
       }
     },
     {

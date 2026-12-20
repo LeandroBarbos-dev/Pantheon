@@ -2879,7 +2879,7 @@ export const ARVORES_PADRAO = [
     "raizAssociada": "Caçador",
     "isPadrao": false,
     "isEstigma": false,
-    "descricao": "Árvore de infância e formação para caçadores iniciantes (48 nós): mantém a estrutura de 5 trilhas comuns (36 nós, do básico de arco à leitura da mata) com habilidades leves e práticas, somada às 2 trilhas exclusivas de ★ Legado Familiar e ✦ Ensinamento Único.",
+    "descricao": "Árvore de infância e formação para caçadores iniciantes (48 nós): mantém a estrutura de 5 trilhas comuns (36 nós) + ★ Legado Familiar (6 nós) + ✦ Ensinamento Único (6 nós), com regras estritas e mecânicas exatas do livro.",
     "nos": [
       {
         "id": "cac_no_0",
@@ -2898,7 +2898,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 1,
           "critMod": 0,
-          "descricao": "Ao usar arcos leves, fundas ou facas de arremesso em Alcance Curto, recebe +1 no teste de Pontaria no primeiro turno de combate ou contra alvos distraídos."
+          "descricao": "Ao usar arcos ou bestas em Alcance Curto (1,5–9m) no 1º turno contra alvos abaixo de você na Iniciativa (Abertura), soma +1 adicional no ataque (total +4 com a regra de Abertura)."
         }
       },
       {
@@ -2920,7 +2920,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 1,
           "critMod": 0,
-          "descricao": "Se permanecer parado sem gastar deslocamento no turno, recebe +1 em testes de Pontaria até o fim do turno."
+          "descricao": "Se não usar sua Ação de Movimento neste turno, você recebe +1 no teste de Pontaria ao realizar um ataque à distância."
         }
       },
       {
@@ -2936,7 +2936,7 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 2,
         "conteudo": {
-          "descricao": "Treino básico de tensão de corda e compensação de vento com arco curto.",
+          "descricao": "Treino básico de tensão de corda e mira com arco curto ou funda.",
           "bonusPericia": {
             "Pontaria": 2
           }
@@ -2961,12 +2961,12 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 1,
           "critMod": 0,
-          "descricao": "Ao disparar sob Cobertura Parcial ou agachado, recebe +1 no teste de Pontaria."
+          "descricao": "Ao disparar estando protegido por Cobertura Parcial, você recebe +1 no teste de Pontaria."
         }
       },
       {
         "id": "cac_1a_4",
-        "titulo": "Mira de Passarinho",
+        "titulo": "Compensação de Queda",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -2983,7 +2983,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Se andar no máximo metade do seu deslocamento no turno, ignora penalidade de movimento ao disparar armas Leves."
+          "descricao": "Você ignora a penalidade de -2 imposta pelas regras ao atacar à distância alvos sob a condição [Caído]."
         }
       },
       {
@@ -3020,7 +3020,7 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "cac_1a_6",
-        "titulo": "Virote Econômico",
+        "titulo": "Virote Esticado",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -3037,12 +3037,12 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Gasta 1 PE-F ao disparar em Alcance Médio para reduzir a penalidade de distância daquele tiro em 1 ponto."
+          "descricao": "Gasta 1 PE-F ao usar uma arma de Alcance Curto para disparar 1 faixa acima (Alcance Médio), ignorando a penalidade de -1 d20 dessa regra nesse ataque."
         }
       },
       {
         "id": "cac_1a_7",
-        "titulo": "Flecha de Aviso",
+        "titulo": "Disparo de Pressão",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -3059,7 +3059,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Gasta 1 PE-F para atirar perto dos pés do alvo (sem causar dano): se vencer Pontaria vs Vontade, o alvo sofre -1 em sua próxima ação ou reação."
+          "descricao": "Ao usar Ação Principal para disparar com arco ou besta gastando 1 PE-F, se o alvo optar por Bloquear (sem preparo prévio), a penalidade normal de -5 no Bloqueio passa para -6 neste ataque."
         }
       },
       {
@@ -3105,7 +3105,7 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "cac_1b_4",
-        "titulo": "Caminhada Silvestre",
+        "titulo": "Dormir no Relento",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -3122,7 +3122,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 2,
           "critMod": 0,
-          "descricao": "Em viagens ou marchas fora de estrada, recebe +2 em Tenacidade ou Atletismo contra cansaço de caminhada e chuva."
+          "descricao": "Ao fazer Sono Parcial (4–6h) na mata, recebe +2 no teste de Ímpeto + Vigor (DT 13) para não acionar a condição [Cansado]."
         }
       },
       {
@@ -3144,7 +3144,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "1 vez por cena, gasta 1 PE-F ao acertar um ataque com faca ou flecha: o alvo perde 1,5m (1 quadrado) de deslocamento no próximo turno."
+          "descricao": "1 vez por cena, gasta 1 PE-F ao acertar um ataque com faca ou flecha: o alvo perde 1,5m (1 quadrado) do deslocamento máximo no próximo turno dele."
         }
       },
       {
@@ -3163,10 +3163,10 @@ export const ARVORES_PADRAO = [
           "cat": "passivo",
           "f": 0,
           "m": 0,
-          "efTipo": "teste",
-          "efVal": 2,
+          "efTipo": "nenhum",
+          "efVal": 0,
           "critMod": 0,
-          "descricao": "Fora de combate, sabe limpar animais pequenos, extrair peles e preparar carne sem desperdiçar (+2 em Sobrevivência ou Culinária)."
+          "descricao": "Em ambiente natural fora de combate, com um teste de Sobrevivência (DT 12) durante 15 minutos, prepara 1 porção de carne equivalente a 1 Ração de Viagem para Pausa Curta (recupera 1d6+VIG PE-F e 1d6+ÍMP PE-M)."
         }
       },
       {
@@ -3188,7 +3188,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 2,
           "critMod": 0,
-          "descricao": "Reação Básica ao ser atacado enquanto estiver [Desprevenido]: gasta 2 PE-F para ganhar +2 no teste de reação defensiva naquele golpe."
+          "descricao": "Reação Básica ao ser atacado sob a condição [Desprevenido]: gasta 2 PE-F para ganhar +2 na rolagem daquela reação defensiva (mesmo tendo apenas 1 d20)."
         }
       },
       {
@@ -3210,7 +3210,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 1,
           "critMod": 0,
-          "descricao": "Recebe +1 em testes de Sobrevivência e Encontrar para identificar trilhas e pegadas recentes na natureza."
+          "descricao": "Recebe +1 em testes de Sobrevivência e Encontrar para localizar e seguir rastros ou pegadas recentes fora de combate."
         }
       },
       {
@@ -3251,7 +3251,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 2,
           "critMod": 0,
-          "descricao": "Com 1 minuto usando folhagem ou lama em ambiente natural, recebe +2 em Furtividade enquanto ficar parado em vegetação."
+          "descricao": "Com 1 minuto aplicando folhagem ou barro em ambiente natural, recebe +2 em testes de Furtividade enquanto não sair do lugar em vegetação."
         }
       },
       {
@@ -3349,12 +3349,12 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Ao atirar de cobertura vegetal, gasta 1 PE-F para impor -2 em Encontrar de quem tentar localizar sua posição à distância."
+          "descricao": "Ao atirar estando sob Cobertura Parcial em vegetação, gasta 1 PE-F para impor -2 no teste de Encontrar de quem tentar localizar sua posição à distância."
         }
       },
       {
         "id": "cac_2a_8",
-        "titulo": "Deslizar para o Tronco",
+        "titulo": "Recuo de Cobertura",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -3371,7 +3371,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "1 vez por cena, ao terminar o turno sem estar Engajado, gasta 2 PE-F para dar um passo extra de 1,5m (1 quadrado) até a cobertura mais próxima."
+          "descricao": "1 vez por cena, Reação Básica ao fim do seu turno sem estar Engajado: gasta 2 PE-F para deslocar-se 1,5m (1 quadrado) até uma Cobertura Parcial ou Total próxima."
         }
       },
       {
@@ -3395,7 +3395,7 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "cac_2b_3",
-        "titulo": "Laço de Caça Miúda",
+        "titulo": "Laço de Rasteira",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -3412,7 +3412,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Prepara armadilha simples de corda/cipó fora de combate (Destreza + Sobrevivência) para capturar caça pequena ou atrasar criatura que pisar (-1,5m de deslocamento)."
+          "descricao": "Fora de combate, gasta 1 PE-F e 1 corda/cipó para armar um laço no chão (Destreza + Sobrevivência DT 12). A primeira criatura pequena ou média que pisar sofre a condição [Caído]."
         }
       },
       {
@@ -3510,12 +3510,12 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 2,
           "critMod": 0,
-          "descricao": "Gasta 1 PE-M ao ar livre para ler direção do vento e odores (fumaça/sangue), ganhando +2 em Encontrar para localizar acampamentos ou animais em Alcance Longo."
+          "descricao": "Gasta 1 PE-M ao ar livre para ler direção do vento e fumaça/odores, recebendo +2 em Encontrar para localizar acampamentos ou criaturas a favor do vento em Alcance Longo."
         }
       },
       {
         "id": "cac_2b_8",
-        "titulo": "Gravetos e Espinhos",
+        "titulo": "Gravetos Ruidosos",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -3532,12 +3532,12 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Gasta 1 PE-F e usa espinhos/galhos do local para cobrir 1 quadrado (1,5m): o primeiro inimigo que entrar sofre 1d4 de dano perfurante e reduz 1,5m de deslocamento no turno."
+          "descricao": "Gasta 1 Ação Principal e 1 PE-F para espalhar galhos secos em 1 quadrado (1,5m): quem pisar sofre -3 em Furtividade naquele turno pelo estalo audível até Alcance Médio e perde 1,5m do deslocamento restante."
         }
       },
       {
         "id": "cac_p3",
-        "titulo": "Chamado de Pássaro",
+        "titulo": "Chamariz de Pássaro",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -3554,7 +3554,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Gasta 1 PE-M para imitar piados de pássaros e enviar sinais curtos combinados aos aliados em Alcance Médio sem parecer alerta humano."
+          "descricao": "Fora de combate, gasta 1 PE-M e testa Autoridade + Enganação/Sobrevivência vs Percepção + Intuição de 1 alvo em Alcance Médio: se vencer, o som atrai o olhar dele para outra direção, concedendo +2 em Furtividade a você e aliados até o fim da rodada."
         }
       },
       {
@@ -3649,12 +3649,12 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 2,
           "critMod": 0,
-          "descricao": "Recebe +2 em Encontrar para notar fios esticados, fossos cobertos e armadilhas naturais antes de acioná-los."
+          "descricao": "Recebe +2 em testes de Encontrar para detectar fios esticados, fossos cobertos e armadilhas mecânicas ou naturais antes de acioná-los."
         }
       },
       {
         "id": "cac_3_6",
-        "titulo": "Erva de Acampamento",
+        "titulo": "Erva de Emplastro",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -3671,12 +3671,12 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Em ambiente natural, gasta 1 PE-M e 10 minutos (Sobrevivência DT 12) para fazer um chá simples que cura +2 HP em 1 pessoa na Pausa Curta ou Descanso."
+          "descricao": "Em ambiente natural, gasta 1 PE-M e 10 minutos (Erudição + Sobrevivência DT 12) para montar 1 Item Improvisado de cura (estanca [Sangrando] com +1 no teste, ou cura 1d4 HP caso tenha habilidade de Medicina)."
         }
       },
       {
         "id": "cac_3_7",
-        "titulo": "Vigília Silenciosa",
+        "titulo": "Olho de Vigília",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -3693,7 +3693,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 2,
           "critMod": 0,
-          "descricao": "Recebe +2 no teste de Ímpeto + Vigor (DT 13) para evitar a condição Cansado quando dormir pouco em turnos de guarda na mata."
+          "descricao": "Ao ser emboscado durante um descanso na natureza, recebe +2 no teste de Encontrar para acordar e +2 na Iniciativa se não iniciar o combate [Desprevenido]."
         }
       },
       {
@@ -3737,7 +3737,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Empunhando um arco ou besta mantido sob a tradição familiar, seus disparos causam +1 de dano adicional em Alcance Curto."
+          "descricao": "Empunhando arco ou besta sob a tradição familiar, seus acertos à distância em Alcance Curto causam +1 de dano adicional."
         }
       },
       {
@@ -3778,7 +3778,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Após o combate, consegue recuperar e endireitar até metade das flechas ou virotes disparados sem quebrar."
+          "descricao": "Após o fim de um combate, consegue recuperar metade das flechas ou virotes disparados (arredondado para cima) que não acertaram superfícies sólidas."
         }
       },
       {
@@ -3800,7 +3800,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 2,
           "critMod": 0,
-          "descricao": "Quando um aliado em Alcance Curto acertar um alvo no turno, gasta 2 PE-F para ganhar +2 no seu próximo disparo contra esse mesmo alvo."
+          "descricao": "Quando um aliado em Alcance Curto acertar um alvo neste turno, gasta 2 PE-F para ganhar +2 no seu próximo disparo contra esse mesmo alvo."
         }
       },
       {
@@ -3859,7 +3859,7 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "cac_uni_2",
-        "titulo": "Isca Sonora",
+        "titulo": "Rastros Falsos",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -3870,13 +3870,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 2,
         "conteudo": {
-          "cat": "ativo",
-          "f": 1,
+          "cat": "passivo",
+          "f": 0,
           "m": 0,
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Gasta 1 PE-F para arremessar pedra ou criar som em Alcance Médio, desviando a atenção de 1 criatura fora de combate por 1 rodada (Percepção DT 15)."
+          "descricao": "Com 5 minutos em solo natural (Sobrevivência/Enganação), oculta pegadas recentes ou cria trilha falsa (+3 na DT de Encontrar/Sobrevivência para quem tentar rastrear você)."
         }
       },
       {
@@ -3920,7 +3920,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Aplica resina silvestre em 1 flecha ou lâmina (2 PE-M): o próximo acerto reduz em 1,5m (1 quadrado) o deslocamento do alvo no próximo turno."
+          "descricao": "Gasta 2 PE-M para aplicar resina vegetal em 1 flecha ou lâmina (requer coleta prévia): se acertar, o alvo sofre -1 em testes de ataque e reação até o fim do próximo turno dele."
         }
       },
       {
@@ -3939,10 +3939,10 @@ export const ARVORES_PADRAO = [
           "cat": "passivo",
           "f": 0,
           "m": 0,
-          "efTipo": "nenhum",
-          "efVal": 0,
+          "efTipo": "teste",
+          "efVal": 2,
           "critMod": 0,
-          "descricao": "Acostumado a esperar horas imóvel na mata, mantém tocaia fora de combate sem sofrer penalidade de desconforto ou distração comum."
+          "descricao": "Ao iniciar um combate estando escondido (Furtividade bem-sucedida) aguardando emboscada, ganha +2 no teste de Iniciativa."
         }
       },
       {
@@ -3986,7 +3986,7 @@ export const ARVORES_PADRAO = [
     "raizAssociada": "Lenhador",
     "isPadrao": false,
     "isEstigma": false,
-    "descricao": "Árvore de infância e formação para lenhadores iniciantes (48 nós): mantém a estrutura de 5 trilhas comuns (36 nós, do cabo de machado ao trabalho na floresta) com habilidades leves e iniciantes, somada às 2 trilhas exclusivas de ★ Legado Familiar e ✦ Ensinamento Único.",
+    "descricao": "Árvore de infância e formação para lenhadores iniciantes (48 nós): mantém a estrutura de 5 trilhas comuns (36 nós) + ★ Legado Familiar (6 nós) + ✦ Ensinamento Único (6 nós), com mecânicas exatas e habilidades iniciais baseadas nas regras oficiais.",
     "nos": [
       {
         "id": "len_no_0",
@@ -4002,10 +4002,10 @@ export const ARVORES_PADRAO = [
           "cat": "passivo",
           "f": 0,
           "m": 0,
-          "efTipo": "nenhum",
-          "efVal": 0,
+          "efTipo": "teste",
+          "efVal": 2,
           "critMod": 0,
-          "descricao": "Ao usar machados ou ferramentas contra objetos, caixotes e portas de madeira, causa +2 de dano e não sofre desgaste comum na lâmina."
+          "descricao": "Ao usar machados ou ferramentas contra portas, caixotes ou obstáculos de madeira, recebe +2 em testes de arrombamento (Potência + Atletismo) e causa +2 de dano ao objeto."
         }
       },
       {
@@ -4027,7 +4027,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 1,
           "critMod": 0,
-          "descricao": "Ao segurar machados ou armas Médias/Pesadas com as duas mãos, recebe +1 no teste de Luta."
+          "descricao": "Ao empunhar machado ou arma Média/Pesada com as duas mãos, você recebe +1 no teste de Luta."
         }
       },
       {
@@ -4068,7 +4068,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Gasta 1 PE-F em golpe corpo a corpo com arma de corte Média/Pesada para causar +2 de dano contra alvos sem Armadura Pesada."
+          "descricao": "Gasta 1 PE-F em golpe corpo a corpo com arma de corte Média/Pesada para ignorar 2 pontos da Redução de Dano (RD) de armadura do alvo neste ataque."
         }
       },
       {
@@ -4090,7 +4090,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Quando um inimigo bloquear seu golpe com Bloqueio Parcial, gasta 2 PE-F para impor -1 na próxima defesa dele até seu próximo turno."
+          "descricao": "Quando um inimigo obtiver apenas Defesa Parcial contra seu golpe corpo a corpo, gasta 2 PE-F para impor -2 na próxima reação de Bloqueio ou Esquiva dele até o próximo turno."
         }
       },
       {
@@ -4144,7 +4144,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 2,
           "critMod": 0,
-          "descricao": "Gasta 2 PE-F para usar uma ação de empurrão corpo a corpo com +2 em Potência + Atletismo e afastar o alvo 1,5m (1 quadrado)."
+          "descricao": "Gasta 2 PE-F ao tentar manobra de empurrão corpo a corpo: recebe +2 em Potência + Atletismo e, se vencer, empurra o alvo 1,5m (1 quadrado) para trás."
         }
       },
       {
@@ -4166,7 +4166,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Contra alvos que já estejam sob Ocupação ou [Distraídos], seus ataques corpo a corpo com machado ou ferramenta Pesada causam +1 de dano."
+          "descricao": "Contra alvos que estejam sob Flanqueamento (2+ aliados em lados opostos) ou em Ocupação, seus golpes corpo a corpo causam +2 de dano adicional."
         }
       },
       {
@@ -4182,7 +4182,7 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 2,
         "conteudo": {
-          "descricao": "Aprender a segurar impacto de galhos e golpes usando o cabo da ferramenta.",
+          "descricao": "Aprender a segurar impactos usando o cabo da ferramenta.",
           "bonusPericia": {
             "Defesa": 2
           }
@@ -4229,7 +4229,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 2,
           "critMod": 0,
-          "descricao": "Recebe +2 em testes de Atletismo ou Tenacidade para resistir a empurrões e tentativas de deixá-lo [Derrubado]."
+          "descricao": "Recebe +2 em testes de Atletismo ou Tenacidade para resistir a manobras de empurrão e à condição [Caído]."
         }
       },
       {
@@ -4249,9 +4249,9 @@ export const ARVORES_PADRAO = [
           "f": 1,
           "m": 0,
           "efTipo": "teste",
-          "efVal": 1,
+          "efVal": 2,
           "critMod": 0,
-          "descricao": "Reação Básica ao Bloquear usando arma Média/Pesada de duas mãos (sem escudo): gasta 1 PE-F para ganhar +1 na Defesa contra aquele ataque."
+          "descricao": "Reação Complexa ao Bloquear usando arma Média/Pesada de duas mãos (sem escudo): gasta 1 PE-F para ganhar +2 no teste de Defesa."
         }
       },
       {
@@ -4295,7 +4295,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "1 vez por cena, Reação Básica ao sofrer dano físico contundente: gasta 2 PE-F para reduzir o dano recebido em 2 pontos."
+          "descricao": "1 vez por cena, Reação Básica ao sofrer dano físico: gasta 2 PE-F para somar +3 de Redução de Dano (RD) contra aquele golpe."
         }
       },
       {
@@ -4317,7 +4317,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 2,
           "critMod": 0,
-          "descricao": "Recebe +2 em testes de Atletismo para erguer, arrastar ou carregar lenha e cargas pesadas fora de combate."
+          "descricao": "Recebe +2 em testes de Potência + Atletismo para erguer, arrastar ou carregar pesos fora de combate (baús, toras e suprimentos)."
         }
       },
       {
@@ -4358,7 +4358,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 2,
           "critMod": 0,
-          "descricao": "Recebe +2 em testes de Tenacidade contra frio intenso, chuva e exaustão de marcha."
+          "descricao": "Recebe +2 em testes de Tenacidade contra frio intenso, hipotermia ou no teste de Ímpeto + Vigor (DT 13) para evitar [Cansado] em Sono Parcial."
         }
       },
       {
@@ -4456,7 +4456,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "1 vez por cena, gasta 2 PE-M para ignorar por 1 turno a penalidade de -1 causada pela condição [Cansado]."
+          "descricao": "1 vez por cena, gasta 2 PE-M para ignorar por 1 rodada inteira as penalidades de -1 em testes físicos e metade do deslocamento causadas pela condição [Cansado]."
         }
       },
       {
@@ -4475,10 +4475,10 @@ export const ARVORES_PADRAO = [
           "cat": "reativo",
           "f": 1,
           "m": 0,
-          "efTipo": "nenhum",
-          "efVal": 0,
+          "efTipo": "teste",
+          "efVal": 2,
           "critMod": 0,
-          "descricao": "Reação Básica em combate Engajado: gasta 1 PE-F para ganhar +2 contra empurrões ou manobras que tentem movê-lo."
+          "descricao": "Reação Básica em combate Engajado: gasta 1 PE-F para ganhar +2 em testes contra empurrões ou manobras que tentem movê-lo."
         }
       },
       {
@@ -4519,7 +4519,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 2,
           "critMod": 0,
-          "descricao": "Identifica madeiras úteis para fogueira/obra e pontos fracos em portas ou pontes (+2 em Ferramentas ou Encontrar com estruturas de madeira)."
+          "descricao": "Recebe +2 em testes de Ferramentas ou Investigação para examinar portas, pontes, vigas ou armadilhas de madeira e localizar pontos frágeis."
         }
       },
       {
@@ -4600,7 +4600,7 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "len_2b_7",
-        "titulo": "Conserto de Cabo",
+        "titulo": "Barricada de Toras",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -4617,7 +4617,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Durante Pausa Curta, conserta cabos quebrados de armas, escudos simples de madeira ou ferramentas comuns usando madeira local."
+          "descricao": "Com 10 minutos fora de combate usando madeira local e Ferramentas (DT 12), ergue uma barricada ou escora porta criando Cobertura Parcial (+2 em Defesa/Esquiva contra disparos) para até 2 aliados."
         }
       },
       {
@@ -4639,7 +4639,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Gasta 1 PE-F ao golpear portas, caixotes ou barreiras comuns de madeira para causar +3 de dano estrutural."
+          "descricao": "Gasta 1 PE-F ao golpear portas, coberturas de madeira ou caixotes com machado para causar +3 de dano estrutural adicional."
         }
       },
       {
@@ -4661,7 +4661,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Ao avançar pelo menos 3m (2 quadrados) em linha reta antes de atacar com arma de corte Média ou Pesada, recebe +1 de dano no golpe."
+          "descricao": "Se usar Ação de Movimento percorrendo pelo menos 3m (2 quadrados) em linha reta antes de golpear com arma Média ou Pesada de corte, soma +1 de dano no golpe."
         }
       },
       {
@@ -4747,7 +4747,7 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "len_3_5",
-        "titulo": "Fogueira Rápida",
+        "titulo": "Fogueira de Acampamento",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -4764,7 +4764,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Consegue acender fogo mesmo com madeira úmida usando lascas secas e machadinha, reduzindo pela metade o tempo para montar acampamento."
+          "descricao": "Com machadinha e teste de Sobrevivência (DT 10), prepara fogueira seca mesmo nos ermos: garante conforto térmico no Descanso Longo, permitindo que o grupo recupere 1 + (Ímpeto × 2) de SAN."
         }
       },
       {
@@ -4786,7 +4786,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Ao carregar ou apoiar um aliado ferido/desacordado para fora de perigo, reduz pela metade a penalidade no seu deslocamento."
+          "descricao": "Ao carregar ou arrastar um aliado [Morrendo] (0 HP) ou [Vulnerável / Preso], sofre apenas -1m de penalidade no deslocamento (em vez de metade)."
         }
       },
       {
@@ -4808,7 +4808,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "1 vez por cena, se seu PE-F chegar a 0, pode gastar 2 HP para ativar uma habilidade ou manobra que custe 1 PE-F."
+          "descricao": "1 vez por cena, quando seu PE-F estiver em 0, pode gastar 2 HP para pagar o custo de 1 PE-F de uma habilidade ou Reação Extra."
         }
       },
       {
@@ -4852,7 +4852,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 1,
           "critMod": 0,
-          "descricao": "Ao atuar em distância corpo a corpo de 1 aliado, gasta 2 PE-F para que você e esse aliado somem +1 em Atletismo ou Luta neste turno."
+          "descricao": "Ao agir em Corpo a Corpo (0–1,5m) ao lado de 1 aliado, gasta 2 PE-F para que você e esse aliado somem +1 em Atletismo ou Luta neste turno."
         }
       },
       {
@@ -4893,7 +4893,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Ao gastar 10 minutos na Pausa Curta amolando sua arma de corte, o primeiro acerto dela na cena seguinte causa +2 de dano."
+          "descricao": "Durante uma Pausa Curta (15–30 min), pode afiar 1 arma branca de corte: o primeiro acerto dela na cena seguinte causa +2 de dano adicional."
         }
       },
       {
@@ -4915,7 +4915,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 2,
           "critMod": 0,
-          "descricao": "Gasta 2 PE-F ao tentar derrubar um inimigo, coluna ou árvore: recebe +2 no teste de Potência + Atletismo e escolhe para qual lado cai [Derrubado]."
+          "descricao": "Gasta 2 PE-F ao tentar derrubar um oponente corpo a corpo: recebe +2 no teste de Potência + Atletismo e o alvo sofre [Caído] no quadrado adjacente à sua escolha."
         }
       },
       {
@@ -4999,7 +4999,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 2,
           "critMod": 0,
-          "descricao": "Ao usar cunhas ou barras de ferro/madeira para forçar portas, mover pedras ou travar engrenagens, recebe +2 no teste."
+          "descricao": "Ao usar cunhas, pés de cabra ou barras de ferro para forçar portas, baús ou travar engrenagens, recebe +2 no teste de Potência + Ferramentas/Atletismo."
         }
       },
       {
@@ -5043,7 +5043,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Gasta 2 PE-F para arremessar machadinha ou arma Leve de corte até Alcance Curto somando Potência no dano."
+          "descricao": "Gasta 2 PE-F ao arremessar machadinha ou arma Leve (Alcance Curto) para alcançar até Alcance Médio (9–24m) sem sofrer a penalidade de -1 d20 por atirar 1 faixa acima."
         }
       },
       {
@@ -5065,7 +5065,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Sabe derrubar galhos, portas ou barricadas amortecendo o estrondo (-2 em Encontrar inimigo para ouvir a queda à distância)."
+          "descricao": "Quando derrubar obstáculos de madeira ou abrir portas à força, impõe -2 no teste de Encontrar de inimigos a mais de 9m (Alcance Médio+) para perceber o ruído."
         }
       },
       {
@@ -5109,7 +5109,7 @@ export const ARVORES_PADRAO = [
     "raizAssociada": "Guarda / Vigia",
     "isPadrao": false,
     "isEstigma": false,
-    "descricao": "Árvore de infância e formação para guardas e vigias iniciantes (48 nós): mantém a estrutura de 5 trilhas comuns (36 nós, do portão e escudo à ronda urbana) com habilidades leves e iniciantes, somada às 2 trilhas exclusivas de ★ Legado Familiar e ✦ Ensinamento Único.",
+    "descricao": "Árvore de infância e formação para guardas e vigias iniciantes (48 nós): mantém a estrutura de 5 trilhas comuns (36 nós) + ★ Legado Familiar (6 nós) + ✦ Ensinamento Único (6 nós), com mecânicas exatas e habilidades iniciais baseadas nas regras oficiais.",
     "nos": [
       {
         "id": "gua_no_0",
@@ -5128,7 +5128,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 1,
           "critMod": 0,
-          "descricao": "Durante vigílias, revistas ou rondas, recebe +1 em Encontrar para notar aproximações suspeitas ou objetos escondidos."
+          "descricao": "Durante vigílias, revistas ou rondas, recebe +1 em testes de Encontrar para detectar aproximações furtivas ou itens escondidos."
         }
       },
       {
@@ -5150,7 +5150,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 1,
           "critMod": 0,
-          "descricao": "Se não usar todo seu deslocamento no turno, recebe +1 em Defesa contra o primeiro ataque físico até o próximo turno."
+          "descricao": "Se usar no máximo metade da sua Ação de Movimento no turno, recebe +1 em testes de Bloqueio (Defesa) até o início do próximo turno."
         }
       },
       {
@@ -5191,12 +5191,12 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 1,
           "critMod": 0,
-          "descricao": "Ao declarar golpe não-letal com bastão, lança ou cabo de arma, ignora penalidade por não querer matar e ganha +1 no acerto."
+          "descricao": "Ao usar bastão, lança ou cabo de arma para atacar com intenção não-letal (deixar o alvo desacordado ao zerar HP), recebe +1 no teste de Luta."
         }
       },
       {
         "id": "gua_1a_4",
-        "titulo": "Pontada de Haste",
+        "titulo": "Trava de Haste",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -5210,10 +5210,10 @@ export const ARVORES_PADRAO = [
           "cat": "passivo",
           "f": 0,
           "m": 0,
-          "efTipo": "nenhum",
-          "efVal": 0,
+          "efTipo": "teste",
+          "efVal": 1,
           "critMod": 0,
-          "descricao": "Ao atacar com lança ou arma de haste em distância Curta, recebe +1 para impedir que o alvo encurte a distância até o próximo turno."
+          "descricao": "Quando realizar Ataque de Oportunidade com arma de Haste (3m / 2 quadrados) contra inimigo tentando avançar para 1,5m, recebe +1 no acerto e, se acertar, zera o deslocamento restante dele no turno."
         }
       },
       {
@@ -5267,7 +5267,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "1 vez por cena ao acertar ataque no 1º turno, gasta 1 PE-F para bradar alerta: aliados em Alcance Médio ganham +1 na Iniciativa ou próxima reação."
+          "descricao": "1 vez por cena, ao acertar um ataque no 1º turno, gasta 1 PE-F para bradar alerta: aliados em Alcance Médio ganham +1 em suas reações defensivas até o fim da rodada."
         }
       },
       {
@@ -5289,7 +5289,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 1,
           "critMod": 0,
-          "descricao": "Quando um inimigo tentar sair de sua distância corpo a corpo sem Desengajar, seu Ataque de Oportunidade recebe +1 no teste."
+          "descricao": "Ao realizar Ataque de Oportunidade contra um inimigo que saiu de Engajado (0–1,5m) sem Desengajar, recebe +1 no teste de ataque."
         }
       },
       {
@@ -5352,7 +5352,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 1,
           "critMod": 0,
-          "descricao": "Reação Básica ao bloquear com escudo: gasta 1 PE-F para ganhar +1 no teste de Defesa contra o golpe."
+          "descricao": "Reação Complexa ao Bloquear com escudo: gasta 1 PE-F para ganhar +1 no teste de Defesa contra aquele golpe."
         }
       },
       {
@@ -5374,7 +5374,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Após conseguir um Bloqueio Completo com escudo, gasta 1 PE-F para empurrar o atacante 1,5m (1 quadrado) para trás."
+          "descricao": "Ao obter Defesa Completa (anular 100% do dano) bloqueando com escudo, gasta 1 PE-F para empurrar o atacante 1,5m (1 quadrado) para trás."
         }
       },
       {
@@ -5418,7 +5418,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Ao usar escudo e obter Bloqueio Parcial em Cobertura Parcial, reduz o dano sofrido em +1 ponto adicional."
+          "descricao": "Ao empunhar Escudo Médio ou Pesado e obter apenas Defesa Parcial, o dano restante (após reduzir pela metade) diminui em +2 pontos adicionais."
         }
       },
       {
@@ -5440,7 +5440,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 1,
           "critMod": 0,
-          "descricao": "Quando estiver adjacente a 1 aliado ao iniciar uma cena ou vigília, ambos somam +1 em Encontrar."
+          "descricao": "Quando estiver adjacente (0–1,5m) a um aliado durante vigília ou patrulha, ambos somam +1 em testes de Encontrar."
         }
       },
       {
@@ -5481,7 +5481,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 2,
           "critMod": 0,
-          "descricao": "Recebe +2 em Encontrar ou Investigação ao revistar mochilas, carroças, bolsos ou caixotes em busca de itens escondidos."
+          "descricao": "Recebe +2 em Encontrar ou Investigação ao revistar bolsas, carroças, compartimentos ou roupas à procura de objetos ocultos."
         }
       },
       {
@@ -5579,7 +5579,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 2,
           "critMod": 0,
-          "descricao": "1 vez por cena social ou pré-combate, gasta 2 PE-M para ordenar parada: recebe +2 em Intimidação ou Persuasão para conter civis ou suspeitos."
+          "descricao": "1 vez por cena social, gasta 2 PE-M para ordenar parada: recebe +2 em testes de Intimidação ou Persuasão para conter ou interrogar suspeitos."
         }
       },
       {
@@ -5601,7 +5601,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Após vencer teste de agarrão corpo a corpo, gasta 1 PE-F para amarrar corda ou travar algemas nos pulsos do alvo como Ação Livre (requer corda ou algema)."
+          "descricao": "Após vencer um teste de agarrão corpo a corpo, gasta 1 PE-F para sacar e aplicar corda ou algema como Ação Livre (requer o item): aplica a condição [Vulnerável / Preso] (sem reações, deslocamento 0, Vigor/Destreza DT 14 para soltar)."
         }
       },
       {
@@ -5625,7 +5625,7 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "gua_2b_3",
-        "titulo": "Passo de Escolta",
+        "titulo": "Firme na Escolta",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -5639,10 +5639,10 @@ export const ARVORES_PADRAO = [
           "cat": "passivo",
           "f": 0,
           "m": 0,
-          "efTipo": "nenhum",
-          "efVal": 0,
+          "efTipo": "teste",
+          "efVal": 2,
           "critMod": 0,
-          "descricao": "Ao caminhar escoltando um aliado ferido ou civil lento, mantém sua velocidade sem sofrer penalidade leve de terreno urbano."
+          "descricao": "Quando estiver usando Proteção Cruzada ou protegendo um aliado [Morrendo]/[Caído] adjacente, recebe +2 em Defesa e Atletismo contra manobras que tentem afastá-lo."
         }
       },
       {
@@ -5740,7 +5740,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Reação Básica quando um aliado adjacente sofrer um ataque físico: gasta 2 PE-F para conceder +2 na Defesa daquele aliado."
+          "descricao": "Reação Complexa quando um aliado adjacente (0–1,5m) sofrer um ataque físico: gasta 2 PE-F para conceder +2 no teste de Bloqueio ou Esquiva dele naquele golpe."
         }
       },
       {
@@ -5762,7 +5762,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Gasta 1 Ação Simples e 1 PE-F para puxar 1 aliado adjacente ferido em até 1,5m (1 quadrado) para trás de cobertura."
+          "descricao": "Gasta 1 Ação Principal e 1 PE-F para puxar 1 aliado adjacente [Morrendo] ou [Caído] em 1,5m (1 quadrado) junto de você sem provocar Ataque de Oportunidade no aliado."
         }
       },
       {
@@ -5784,7 +5784,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Gasta 1 PE-M ao soar apito ou grito combinado antes do combate: até 2 aliados em Alcance Médio recebem +1 na Iniciativa do 1º turno."
+          "descricao": "Ao soar apito ou ordem antes da rolagem de Iniciativa gastando 1 PE-M, até 2 aliados em Alcance Médio recebem +1 no teste de Iniciativa neste combate."
         }
       },
       {
@@ -5879,7 +5879,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 2,
           "critMod": 0,
-          "descricao": "Em cenas urbanas, recebe +2 em Encontrar ou Intuição para reconhecer rostos vistos em portões ou identificar disfarces simples."
+          "descricao": "Em cenas urbanas, recebe +2 em testes de Encontrar ou Intuição para notar disfarces simples ou reconhecer suspeitos já vistos antes."
         }
       },
       {
@@ -5899,9 +5899,9 @@ export const ARVORES_PADRAO = [
           "f": 0,
           "m": 0,
           "efTipo": "teste",
-          "efVal": 1,
+          "efVal": 2,
           "critMod": 0,
-          "descricao": "Ao organizar revezamento de vigília durante descansos do grupo, concede +1 no teste de todos contra Cansado em Sono Parcial."
+          "descricao": "Durante descansos com revezamento de vigília (Sono Parcial 4–6h), você e até 2 aliados somam +2 no teste de Ímpeto + Vigor (DT 13) para evitar a condição [Cansado]."
         }
       },
       {
@@ -5923,7 +5923,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "1 vez por cena, gasta 2 PE-M para ditar posicionamento rápido: aliados em Alcance Curto ganham +1 em Tática ou Defesa até seu próximo turno."
+          "descricao": "1 vez por cena, gasta 2 PE-M para ordenar posição: aliados em Alcance Curto recebem +1 em testes de Tática (incluindo combos/Ocupação) e Defesa até o seu próximo turno."
         }
       },
       {
@@ -5967,7 +5967,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Quando você e pelo menos 1 aliado mantiverem Ocupação sobre o mesmo inimigo, a DT de Brecha para o alvo escapar aumenta em +2."
+          "descricao": "Quando você e pelo menos 1 aliado mantiverem Ocupação sobre o mesmo inimigo, a DT de Brecha para ele escapar da Ocupação aumenta em +2."
         }
       },
       {
@@ -6008,7 +6008,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 1,
           "critMod": 0,
-          "descricao": "Quando estiver adjacente a um aliado com escudo empunhado, ambos recebem +1 em testes de Defesa corpo a corpo."
+          "descricao": "Quando estiver adjacente (0–1,5m) a um aliado empunhando escudo, ambos somam +1 em testes de Defesa (Bloqueio) corpo a corpo."
         }
       },
       {
@@ -6030,7 +6030,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Reação Básica ao realizar uma Defesa Completa: gasta 2 PE-F para impor -1 no próximo ataque ou reação do agressor neste turno."
+          "descricao": "Reação Complexa ao obter uma Defesa Completa (anular 100% do dano): gasta 2 PE-F para impor -2 na próxima reação de Defesa ou Esquiva do atacante até o próximo turno."
         }
       },
       {
@@ -6106,7 +6106,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 3,
           "critMod": 0,
-          "descricao": "Acostumado a vigílias solitárias à noite, recebe +3 no teste de Ímpeto + Vigor (DT 13) para evitar Cansado após Sono Parcial (4–6h)."
+          "descricao": "Acostumado a vigílias solitárias à noite, recebe +3 no teste de Ímpeto + Vigor (DT 13) para evitar [Cansado] após Sono Parcial (4–6h)."
         }
       },
       {
@@ -6150,7 +6150,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 2,
           "critMod": 0,
-          "descricao": "Em locais escuros ou névoa leve, recebe +2 em Encontrar e Pontaria em Alcance Curto para identificar movimentos."
+          "descricao": "Em ambientes com escuridão parcial ou névoa (sob penalidade de visibilidade ou usando tocha/lanterna), recebe +2 em testes de Encontrar em Alcance Curto."
         }
       },
       {
