@@ -114,7 +114,7 @@
     },
     {
       "id": "orf_A1a_3",
-      "titulo": "Sumir na Cobertura",
+      "titulo": "Mãos Leves",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
@@ -126,12 +126,12 @@
       "_depth": 5,
       "conteudo": {
         "cat": "ativo",
-        "f": 1,
+        "f": 2,
         "m": 0,
-        "efTipo": "teste",
-        "efVal": 2,
+        "efTipo": "nenhum",
+        "efVal": 0,
         "critMod": 0,
-        "descricao": "Gasta 1 PE-F para ganhar +2 em Furtividade ao tentar se esconder usando cobertura parcial ou total."
+        "descricao": "Em distância corpo a corpo de um alvo, você pode gastar 2 PE-F para furtar um item Leve/Miudeza (não empunhado) ou plantar um pequeno objeto nele sem ser notado (Percepção DT 20 para alguém perceber)."
       }
     },
     {

@@ -1,0 +1,428 @@
+{
+  "id": "arvore_raiz_cacador",
+  "nome": "Raiz do Caçador",
+  "categoriaArvore": "raiz",
+  "raizAssociada": "Caçador",
+  "isPadrao": false,
+  "isEstigma": false,
+  "descricao": "Árvore de infância e formação para quem cresceu aprendendo a tensionar arcos, seguir rastros e sobreviver na mata. Inclui caminho comum (combate à distância ou rastreio/campo) e ramos exclusivos de Legado Familiar e Ensinamento Único.",
+  "nos": [
+    {
+      "id": "cac_no_0",
+      "titulo": "Olho de Aprendiz",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": [],
+      "_depth": 0,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "teste",
+        "efVal": 2,
+        "critMod": 0,
+        "descricao": "Em cenas de exploração ou rastreamento, você recebe +2 em Encontrar para identificar rastros frescos, pegadas ou sinais recentes de passagem na mata."
+      }
+    },
+    {
+      "id": "cac_comum",
+      "titulo": "+3 PE-F",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "exclusiva",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": ["cac_no_0"],
+      "_depth": 1,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "pef",
+        "efVal": 3,
+        "critMod": 0,
+        "descricao": ""
+      }
+    },
+    {
+      "id": "cac_A1",
+      "titulo": "Pontaria",
+      "tipoRecompensa": "pericia",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": ["cac_comum"],
+      "_depth": 2,
+      "conteudo": {
+        "descricao": "Treino de tensão de corda e compensação de distância com arco curto ou funda.",
+        "bonusPericia": { "Pontaria": 2 }
+      }
+    },
+    {
+      "id": "cac_A2",
+      "titulo": "Tiro em Postura Baixa",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["cac_A1"],
+      "_depth": 3,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "teste",
+        "efVal": 1,
+        "critMod": 0,
+        "descricao": "Ao atacar à distância enquanto estiver sob Cobertura Parcial ou agachado/furtivo, recebe +1 no teste de Pontaria."
+      }
+    },
+    {
+      "id": "cac_A3",
+      "titulo": "+3 HP",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["cac_A2"],
+      "_depth": 4,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "hp",
+        "efVal": 3,
+        "critMod": 0,
+        "descricao": ""
+      }
+    },
+    {
+      "id": "cac_A4",
+      "titulo": "Virote Econômico",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 3,
+      "condicaoRequerida": "todas",
+      "requisitos": ["cac_A3"],
+      "_depth": 5,
+      "conteudo": {
+        "cat": "ativo",
+        "f": 1,
+        "m": 0,
+        "efTipo": "nenhum",
+        "efVal": 0,
+        "critMod": 0,
+        "descricao": "Gasta 1 PE-F ao disparar contra alvo em Alcance Médio (sem Cobertura Total) para ignorar a penalidade de distância daquele tiro."
+      }
+    },
+    {
+      "id": "cac_A5",
+      "titulo": "Pulso Firme de Jovem",
+      "tipoRecompensa": "atributo",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 4,
+      "condicaoRequerida": "todas",
+      "requisitos": ["cac_A4"],
+      "_depth": 6,
+      "opcoesAmbiguas": [
+        { "idOpcao": "a", "tipo": "atributo", "attr": "destreza", "val": 1, "efeito": "+1 DES" },
+        { "idOpcao": "b", "tipo": "pericia", "periciaNome": "Pontaria", "periciaVal": 2, "efeito": "+2 Pontaria" }
+      ],
+      "conteudo": {
+        "descricao": "Ápice do treino com arcos (+1 DES, ou +2 Pontaria se já estiver no teto)."
+      }
+    },
+    {
+      "id": "cac_B1",
+      "titulo": "Sobrevivência",
+      "tipoRecompensa": "pericia",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": ["cac_comum"],
+      "_depth": 2,
+      "conteudo": {
+        "descricao": "Achar água limpa, abrigo seco e seguir trilhas sem se perder na mata.",
+        "bonusPericia": { "Sobrevivência": 2 }
+      }
+    },
+    {
+      "id": "cac_B2",
+      "titulo": "Corte e Aproveitamento",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["cac_B1"],
+      "_depth": 3,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "teste",
+        "efVal": 2,
+        "critMod": 0,
+        "descricao": "Fora de combate, sabe limpar caça pequena, extrair peles e preparar carne sem desperdício (+2 em testes de Sobrevivência ou Culinária para aproveitamento)."
+      }
+    },
+    {
+      "id": "cac_B3",
+      "titulo": "+3 PE-M",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["cac_B2"],
+      "_depth": 4,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "pem",
+        "efVal": 3,
+        "critMod": 0,
+        "descricao": ""
+      }
+    },
+    {
+      "id": "cac_B4",
+      "titulo": "Leitura de Vento e Cheiro",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 3,
+      "condicaoRequerida": "todas",
+      "requisitos": ["cac_B3"],
+      "_depth": 5,
+      "conteudo": {
+        "cat": "ativo",
+        "f": 0,
+        "m": 2,
+        "efTipo": "nenhum",
+        "efVal": 0,
+        "critMod": 0,
+        "descricao": "Gasta 2 PE-M durante exploração ao ar livre para sentir fumaça, sangue ou presença em Alcance Longo a favor do vento e evitar iniciar o confronto [Desprevenido]."
+      }
+    },
+    {
+      "id": "cac_B5",
+      "titulo": "Instinto de Batedor",
+      "tipoRecompensa": "atributo",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 4,
+      "condicaoRequerida": "todas",
+      "requisitos": ["cac_B4"],
+      "_depth": 6,
+      "opcoesAmbiguas": [
+        { "idOpcao": "a", "tipo": "atributo", "attr": "percepcao", "val": 1, "efeito": "+1 PER" },
+        { "idOpcao": "b", "tipo": "pericia", "periciaNome": "Sobrevivência", "periciaVal": 2, "efeito": "+2 Sobrevivência" }
+      ],
+      "conteudo": {
+        "descricao": "Ápice da leitura dos ermos (+1 PER, ou +2 Sobrevivência se já estiver no teto)."
+      }
+    },
+    {
+      "id": "cac_leg_1",
+      "titulo": "+4 PE-F",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "legado",
+      "requisitos": ["cac_no_0"],
+      "_depth": 1,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "pef",
+        "efVal": 4,
+        "critMod": 0,
+        "descricao": ""
+      }
+    },
+    {
+      "id": "cac_leg_2",
+      "titulo": "Arco da Família",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "legado",
+      "requisitos": ["cac_leg_1"],
+      "_depth": 2,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "nenhum",
+        "efVal": 0,
+        "critMod": 0,
+        "descricao": "Empunhando um arco ou besta mantido sob a técnica da sua família, você causa +1 de dano adicional à distância."
+      }
+    },
+    {
+      "id": "cac_leg_3",
+      "titulo": "Furtividade",
+      "tipoRecompensa": "pericia",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "legado",
+      "requisitos": ["cac_leg_2"],
+      "_depth": 3,
+      "conteudo": {
+        "descricao": "Disciplina silenciosa ensinada por ambos os pais em caçadas conjuntas.",
+        "bonusPericia": { "Furtividade": 2 }
+      }
+    },
+    {
+      "id": "cac_leg_4",
+      "titulo": "Caçada Coordenada",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 3,
+      "condicaoRequerida": "legado",
+      "requisitos": ["cac_leg_3"],
+      "_depth": 4,
+      "conteudo": {
+        "cat": "ativo",
+        "f": 2,
+        "m": 0,
+        "efTipo": "teste",
+        "efVal": 2,
+        "critMod": 0,
+        "descricao": "Quando um aliado em Alcance Curto acertar um alvo neste turno, gasta 2 PE-F para ganhar +2 no seu próximo disparo contra o mesmo alvo."
+      }
+    },
+    {
+      "id": "cac_leg_5",
+      "titulo": "Sangue de Montaria",
+      "tipoRecompensa": "atributo",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 4,
+      "condicaoRequerida": "legado",
+      "requisitos": ["cac_leg_4"],
+      "_depth": 5,
+      "opcoesAmbiguas": [
+        { "idOpcao": "a", "tipo": "atributo", "attr": "percepcao", "val": 1, "efeito": "+1 PER" },
+        { "idOpcao": "b", "tipo": "pericia", "periciaNome": "Encontrar", "periciaVal": 2, "efeito": "+2 Encontrar" }
+      ],
+      "conteudo": {
+        "descricao": "Legado da linhagem de batedores (+1 PER, ou +2 Encontrar se já estiver no teto)."
+      }
+    },
+    {
+      "id": "cac_uni_1",
+      "titulo": "+4 SAN",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "unico",
+      "requisitos": ["cac_no_0"],
+      "_depth": 1,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "san",
+        "efVal": 4,
+        "critMod": 0,
+        "descricao": ""
+      }
+    },
+    {
+      "id": "cac_uni_2",
+      "titulo": "Isca Sonora",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "unico",
+      "requisitos": ["cac_uni_1"],
+      "_depth": 2,
+      "conteudo": {
+        "cat": "ativo",
+        "f": 1,
+        "m": 0,
+        "efTipo": "nenhum",
+        "efVal": 0,
+        "critMod": 0,
+        "descricao": "Gasta 1 PE-F para arremessar pedra ou criar som direcionado em Alcance Médio, desviando a atenção de 1 criatura fora de combate por 1 rodada (Percepção DT 15 para perceber o truque)."
+      }
+    },
+    {
+      "id": "cac_uni_3",
+      "titulo": "+3 PE-M",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "unico",
+      "requisitos": ["cac_uni_2"],
+      "_depth": 3,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "pem",
+        "efVal": 3,
+        "critMod": 0,
+        "descricao": ""
+      }
+    },
+    {
+      "id": "cac_uni_4",
+      "titulo": "Resina Entorpecente",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 3,
+      "condicaoRequerida": "unico",
+      "requisitos": ["cac_uni_3"],
+      "_depth": 4,
+      "conteudo": {
+        "cat": "ativo",
+        "f": 0,
+        "m": 2,
+        "efTipo": "nenhum",
+        "efVal": 0,
+        "critMod": 0,
+        "descricao": "Prepara e aplica resina silvestre em 1 munição ou lâmina (2 PE-M): o próximo ataque que acertar reduz o deslocamento do alvo em 1,5m (1 quadrado) por 2 turnos."
+      }
+    },
+    {
+      "id": "cac_uni_5",
+      "titulo": "Paciência de Tocaia",
+      "tipoRecompensa": "atributo",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 4,
+      "condicaoRequerida": "unico",
+      "requisitos": ["cac_uni_4"],
+      "_depth": 5,
+      "opcoesAmbiguas": [
+        { "idOpcao": "a", "tipo": "atributo", "attr": "destreza", "val": 1, "efeito": "+1 DES" },
+        { "idOpcao": "b", "tipo": "pericia", "periciaNome": "Furtividade", "periciaVal": 2, "efeito": "+2 Furtividade" }
+      ],
+      "conteudo": {
+        "descricao": "Segredo de emboscada do tutor solitário (+1 DES, ou +2 Furtividade se já estiver no teto)."
+      }
+    }
+  ]
+}

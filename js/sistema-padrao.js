@@ -1639,7 +1639,7 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "orf_A1a_3",
-        "titulo": "Sumir na Cobertura",
+        "titulo": "Mãos Leves",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -1651,12 +1651,12 @@ export const ARVORES_PADRAO = [
         "_depth": 5,
         "conteudo": {
           "cat": "ativo",
-          "f": 1,
+          "f": 2,
           "m": 0,
-          "efTipo": "teste",
-          "efVal": 2,
+          "efTipo": "nenhum",
+          "efVal": 0,
           "critMod": 0,
-          "descricao": "Gasta 1 PE-F para ganhar +2 em Furtividade ao tentar se esconder usando cobertura parcial ou total."
+          "descricao": "Em distância corpo a corpo de um alvo, você pode gastar 2 PE-F para furtar um item Leve/Miudeza (não empunhado) ou plantar um pequeno objeto nele sem ser notado (Percepção DT 20 para alguém perceber)."
         }
       },
       {
@@ -2868,6 +2868,1594 @@ export const ARVORES_PADRAO = [
         ],
         "conteudo": {
           "descricao": "Ápice do saber conquistado sozinho (+1 ERU, ou +2 Erudição se já estiver no teto)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "arvore_raiz_cacador",
+    "nome": "Raiz do Caçador",
+    "categoriaArvore": "raiz",
+    "raizAssociada": "Caçador",
+    "isPadrao": false,
+    "isEstigma": false,
+    "descricao": "Árvore de infância e formação para quem cresceu aprendendo a tensionar arcos, seguir rastros e sobreviver na mata. Inclui caminho comum (combate à distância ou rastreio/campo) e ramos exclusivos de Legado Familiar e Ensinamento Único.",
+    "nos": [
+      {
+        "id": "cac_no_0",
+        "titulo": "Olho de Aprendiz",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [],
+        "_depth": 0,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Em cenas de exploração ou rastreamento, você recebe +2 em Encontrar para identificar rastros frescos, pegadas ou sinais recentes de passagem na mata."
+        }
+      },
+      {
+        "id": "cac_comum",
+        "titulo": "+3 PE-F",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "exclusiva",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "cac_no_0"
+        ],
+        "_depth": 1,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "pef",
+          "efVal": 3,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "cac_A1",
+        "titulo": "Pontaria",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "cac_comum"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "descricao": "Treino de tensão de corda e compensação de distância com arco curto ou funda.",
+          "bonusPericia": {
+            "Pontaria": 2
+          }
+        }
+      },
+      {
+        "id": "cac_A2",
+        "titulo": "Tiro em Postura Baixa",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "cac_A1"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 1,
+          "critMod": 0,
+          "descricao": "Ao atacar à distância enquanto estiver sob Cobertura Parcial ou agachado/furtivo, recebe +1 no teste de Pontaria."
+        }
+      },
+      {
+        "id": "cac_A3",
+        "titulo": "+3 HP",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "cac_A2"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "hp",
+          "efVal": 3,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "cac_A4",
+        "titulo": "Virote Econômico",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "cac_A3"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 1,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Gasta 1 PE-F ao disparar contra alvo em Alcance Médio (sem Cobertura Total) para ignorar a penalidade de distância daquele tiro."
+        }
+      },
+      {
+        "id": "cac_A5",
+        "titulo": "Pulso Firme de Jovem",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 4,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "cac_A4"
+        ],
+        "_depth": 6,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "destreza",
+            "val": 1,
+            "efeito": "+1 DES"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Pontaria",
+            "periciaVal": 2,
+            "efeito": "+2 Pontaria"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Ápice do treino com arcos (+1 DES, ou +2 Pontaria se já estiver no teto)."
+        }
+      },
+      {
+        "id": "cac_B1",
+        "titulo": "Sobrevivência",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "cac_comum"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "descricao": "Achar água limpa, abrigo seco e seguir trilhas sem se perder na mata.",
+          "bonusPericia": {
+            "Sobrevivência": 2
+          }
+        }
+      },
+      {
+        "id": "cac_B2",
+        "titulo": "Corte e Aproveitamento",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "cac_B1"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Fora de combate, sabe limpar caça pequena, extrair peles e preparar carne sem desperdício (+2 em testes de Sobrevivência ou Culinária para aproveitamento)."
+        }
+      },
+      {
+        "id": "cac_B3",
+        "titulo": "+3 PE-M",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "cac_B2"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "pem",
+          "efVal": 3,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "cac_B4",
+        "titulo": "Leitura de Vento e Cheiro",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "cac_B3"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 0,
+          "m": 2,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Gasta 2 PE-M durante exploração ao ar livre para sentir fumaça, sangue ou presença em Alcance Longo a favor do vento e evitar iniciar o confronto [Desprevenido]."
+        }
+      },
+      {
+        "id": "cac_B5",
+        "titulo": "Instinto de Batedor",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 4,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "cac_B4"
+        ],
+        "_depth": 6,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "percepcao",
+            "val": 1,
+            "efeito": "+1 PER"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Sobrevivência",
+            "periciaVal": 2,
+            "efeito": "+2 Sobrevivência"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Ápice da leitura dos ermos (+1 PER, ou +2 Sobrevivência se já estiver no teto)."
+        }
+      },
+      {
+        "id": "cac_leg_1",
+        "titulo": "+4 PE-F",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "legado",
+        "requisitos": [
+          "cac_no_0"
+        ],
+        "_depth": 1,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "pef",
+          "efVal": 4,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "cac_leg_2",
+        "titulo": "Arco da Família",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "legado",
+        "requisitos": [
+          "cac_leg_1"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Empunhando um arco ou besta mantido sob a técnica da sua família, você causa +1 de dano adicional à distância."
+        }
+      },
+      {
+        "id": "cac_leg_3",
+        "titulo": "Furtividade",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "legado",
+        "requisitos": [
+          "cac_leg_2"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "descricao": "Disciplina silenciosa ensinada por ambos os pais em caçadas conjuntas.",
+          "bonusPericia": {
+            "Furtividade": 2
+          }
+        }
+      },
+      {
+        "id": "cac_leg_4",
+        "titulo": "Caçada Coordenada",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "legado",
+        "requisitos": [
+          "cac_leg_3"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 2,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Quando um aliado em Alcance Curto acertar um alvo neste turno, gasta 2 PE-F para ganhar +2 no seu próximo disparo contra o mesmo alvo."
+        }
+      },
+      {
+        "id": "cac_leg_5",
+        "titulo": "Sangue de Montaria",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 4,
+        "condicaoRequerida": "legado",
+        "requisitos": [
+          "cac_leg_4"
+        ],
+        "_depth": 5,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "percepcao",
+            "val": 1,
+            "efeito": "+1 PER"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Encontrar",
+            "periciaVal": 2,
+            "efeito": "+2 Encontrar"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Legado da linhagem de batedores (+1 PER, ou +2 Encontrar se já estiver no teto)."
+        }
+      },
+      {
+        "id": "cac_uni_1",
+        "titulo": "+4 SAN",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "unico",
+        "requisitos": [
+          "cac_no_0"
+        ],
+        "_depth": 1,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "san",
+          "efVal": 4,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "cac_uni_2",
+        "titulo": "Isca Sonora",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "unico",
+        "requisitos": [
+          "cac_uni_1"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 1,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Gasta 1 PE-F para arremessar pedra ou criar som direcionado em Alcance Médio, desviando a atenção de 1 criatura fora de combate por 1 rodada (Percepção DT 15 para perceber o truque)."
+        }
+      },
+      {
+        "id": "cac_uni_3",
+        "titulo": "+3 PE-M",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "unico",
+        "requisitos": [
+          "cac_uni_2"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "pem",
+          "efVal": 3,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "cac_uni_4",
+        "titulo": "Resina Entorpecente",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "unico",
+        "requisitos": [
+          "cac_uni_3"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 0,
+          "m": 2,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Prepara e aplica resina silvestre em 1 munição ou lâmina (2 PE-M): o próximo ataque que acertar reduz o deslocamento do alvo em 1,5m (1 quadrado) por 2 turnos."
+        }
+      },
+      {
+        "id": "cac_uni_5",
+        "titulo": "Paciência de Tocaia",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 4,
+        "condicaoRequerida": "unico",
+        "requisitos": [
+          "cac_uni_4"
+        ],
+        "_depth": 5,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "destreza",
+            "val": 1,
+            "efeito": "+1 DES"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Furtividade",
+            "periciaVal": 2,
+            "efeito": "+2 Furtividade"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Segredo de emboscada do tutor solitário (+1 DES, ou +2 Furtividade se já estiver no teto)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "arvore_raiz_lenhador",
+    "nome": "Raiz do Lenhador",
+    "categoriaArvore": "raiz",
+    "raizAssociada": "Lenhador",
+    "isPadrao": false,
+    "isEstigma": false,
+    "descricao": "Árvore de infância e formação para quem cresceu derrubando árvores, erguendo troncos e enfrentando o clima dos bosques. Inclui caminho comum (machado/força ou madeira/resistência) e ramos exclusivos de Legado Familiar e Ensinamento Único.",
+    "nos": [
+      {
+        "id": "len_no_0",
+        "titulo": "Ombros Calejados",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [],
+        "_depth": 0,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Você recebe +2 em testes de Atletismo para erguer, arrastar, empurrar obstáculos ou arrombar barreiras de madeira."
+        }
+      },
+      {
+        "id": "len_comum",
+        "titulo": "+4 HP",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "exclusiva",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "len_no_0"
+        ],
+        "_depth": 1,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "hp",
+          "efVal": 4,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "len_A1",
+        "titulo": "Luta",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "len_comum"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "descricao": "Golpes amplos e firmes treinados desde cedo com machado de corte.",
+          "bonusPericia": {
+            "Luta": 2
+          }
+        }
+      },
+      {
+        "id": "len_A2",
+        "titulo": "Corte Certeiro",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "len_A1"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 1,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Gasta 1 PE-F em um golpe corpo a corpo com machado ou arma de corte Média/Pesada para causar +2 de dano adicional contra alvos sem Armadura Pesada ou objetos de madeira."
+        }
+      },
+      {
+        "id": "len_A3",
+        "titulo": "+3 PE-F",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "len_A2"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "pef",
+          "efVal": 3,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "len_A4",
+        "titulo": "Rachadura no Escudo",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "len_A3"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 2,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Gasta 2 PE-F ao realizar ataque corpo a corpo pesado: mesmo que o alvo consiga Bloqueio Parcial ou Completo, ele é empurrado 1,5m (1 quadrado) e sofre -2 no próximo Bloqueio até o próximo turno."
+        }
+      },
+      {
+        "id": "len_A5",
+        "titulo": "Força de Tronco",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 4,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "len_A4"
+        ],
+        "_depth": 6,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "potencia",
+            "val": 1,
+            "efeito": "+1 POT"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Luta",
+            "periciaVal": 2,
+            "efeito": "+2 Luta"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Ápice do impacto pesado (+1 POT, ou +2 Luta se já estiver no teto)."
+        }
+      },
+      {
+        "id": "len_B1",
+        "titulo": "Ferramentas",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "len_comum"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "descricao": "Manuseio seguro de machados, serrotes, cunhas, cordas e reparo de cabos.",
+          "bonusPericia": {
+            "Ferramentas": 2
+          }
+        }
+      },
+      {
+        "id": "len_B2",
+        "titulo": "Conhecimento da Madeira",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "len_B1"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Fora de combate, identifica madeiras boas para fogo/estrutura e pontos fracos em portas, pontes ou barricadas (+2 em Ferramentas ou Encontrar ao trabalhar com madeira)."
+        }
+      },
+      {
+        "id": "len_B3",
+        "titulo": "+5 HP",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "len_B2"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "hp",
+          "efVal": 5,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "len_B4",
+        "titulo": "Pele de Inverno",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "len_B3"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Acostumado ao trabalho sob chuva e geada, recebe +2 em testes de Tenacidade contra frio intenso, exaustão e intempéries."
+        }
+      },
+      {
+        "id": "len_B5",
+        "titulo": "Fôlego da Serraria",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 4,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "len_B4"
+        ],
+        "_depth": 6,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "vigor",
+            "val": 1,
+            "efeito": "+1 VIG"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "habilidade",
+            "efeito": "+5 HP",
+            "habilidade": {
+              "nome": "+5 HP",
+              "cat": "passivo",
+              "f": 0,
+              "m": 0,
+              "efTipo": "hp",
+              "efVal": 5,
+              "critMod": 0,
+              "descricao": ""
+            }
+          }
+        ],
+        "conteudo": {
+          "descricao": "Ápice da resistência física (+1 VIG, ou +5 HP se já estiver no teto)."
+        }
+      },
+      {
+        "id": "len_leg_1",
+        "titulo": "+6 HP",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "legado",
+        "requisitos": [
+          "len_no_0"
+        ],
+        "_depth": 1,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "hp",
+          "efVal": 6,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "len_leg_2",
+        "titulo": "Ritmo de Serra",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "legado",
+        "requisitos": [
+          "len_leg_1"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 2,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Ao atuar lado a lado com 1 aliado em distância corpo a corpo, gasta 2 PE-F para que você e esse aliado ganhem +2 em testes físicos de Atletismo ou Luta até o fim do turno."
+        }
+      },
+      {
+        "id": "len_leg_3",
+        "titulo": "Tenacidade",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "legado",
+        "requisitos": [
+          "len_leg_2"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "descricao": "Resiliência transmitida por gerações de trabalho pesado no bosque.",
+          "bonusPericia": {
+            "Tenacidade": 2
+          }
+        }
+      },
+      {
+        "id": "len_leg_4",
+        "titulo": "Queda Controlada",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "legado",
+        "requisitos": [
+          "len_leg_3"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 2,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Gasta 2 PE-F ao tentar derrubar um inimigo, coluna ou árvore: ganha +2 no teste de Potência + Atletismo e escolhe exatamente para qual lado o alvo cai Derrubado."
+        }
+      },
+      {
+        "id": "len_leg_5",
+        "titulo": "Tronco Inabalável",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 4,
+        "condicaoRequerida": "legado",
+        "requisitos": [
+          "len_leg_4"
+        ],
+        "_depth": 5,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "vigor",
+            "val": 1,
+            "efeito": "+1 VIG"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "habilidade",
+            "efeito": "+6 HP",
+            "habilidade": {
+              "nome": "+6 HP",
+              "cat": "passivo",
+              "f": 0,
+              "m": 0,
+              "efTipo": "hp",
+              "efVal": 6,
+              "critMod": 0,
+              "descricao": ""
+            }
+          }
+        ],
+        "conteudo": {
+          "descricao": "Legado de vitalidade dos lenhadores (+1 VIG, ou +6 HP se já estiver no teto)."
+        }
+      },
+      {
+        "id": "len_uni_1",
+        "titulo": "+4 PE-F",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "unico",
+        "requisitos": [
+          "len_no_0"
+        ],
+        "_depth": 1,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "pef",
+          "efVal": 4,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "len_uni_2",
+        "titulo": "Alavanca de Cunha",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "unico",
+        "requisitos": [
+          "len_uni_1"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 3,
+          "critMod": 0,
+          "descricao": "Ao usar cunhas, barras ou ferramentas para forçar portas, mover pedras ou travar engrenagens, recebe +3 no teste e reduz à metade o tempo do esforço."
+        }
+      },
+      {
+        "id": "len_uni_3",
+        "titulo": "+4 SAN",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "unico",
+        "requisitos": [
+          "len_uni_2"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "san",
+          "efVal": 4,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "len_uni_4",
+        "titulo": "Machadinha Giratória",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "unico",
+        "requisitos": [
+          "len_uni_3"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 2,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Gasta 2 PE-F para arremessar uma machadinha ou arma Leve de corte até Alcance Curto somando Potência no dano e causando +1 de dano no impacto."
+        }
+      },
+      {
+        "id": "len_uni_5",
+        "titulo": "Pulso do Ermitão",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 4,
+        "condicaoRequerida": "unico",
+        "requisitos": [
+          "len_uni_4"
+        ],
+        "_depth": 5,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "potencia",
+            "val": 1,
+            "efeito": "+1 POT"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Atletismo",
+            "periciaVal": 2,
+            "efeito": "+2 Atletismo"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Força bruta refinada pelo tutor isolado (+1 POT, ou +2 Atletismo se já estiver no teto)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "arvore_raiz_guarda",
+    "nome": "Raiz do Guarda / Vigia",
+    "categoriaArvore": "raiz",
+    "raizAssociada": "Guarda / Vigia",
+    "isPadrao": false,
+    "isEstigma": false,
+    "descricao": "Árvore de infância e formação para quem cresceu acompanhando rondas de portão, guaritas noturnas e manutenção da ordem. Inclui caminho comum (defesa/contenção ou patrulha/autoridade) e ramos exclusivos de Legado Familiar e Ensinamento Único.",
+    "nos": [
+      {
+        "id": "gua_no_0",
+        "titulo": "Olhos na Muralha",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [],
+        "_depth": 0,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Durante vigílias, revistas ou rondas, você recebe +2 em Encontrar para notar aproximações suspeitas, armas ocultas ou pessoas fora do comum."
+        }
+      },
+      {
+        "id": "gua_comum",
+        "titulo": "+3 HP",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "exclusiva",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "gua_no_0"
+        ],
+        "_depth": 1,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "hp",
+          "efVal": 3,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "gua_A1",
+        "titulo": "Defesa",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "gua_comum"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "descricao": "Postura de guarita treinada para segurar empurrões e golpes frontais.",
+          "bonusPericia": {
+            "Defesa": 2
+          }
+        }
+      },
+      {
+        "id": "gua_A2",
+        "titulo": "Barreira de Turno",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "gua_A1"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "cat": "reativo",
+          "f": 2,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Reação Básica quando um inimigo tentar passar por você em distância corpo a corpo para alcançar um aliado atrás: gasta 2 PE-F para disputar Luta/Atletismo oposto e travar o avanço dele."
+        }
+      },
+      {
+        "id": "gua_A3",
+        "titulo": "+3 PE-F",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "gua_A2"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "pef",
+          "efVal": 3,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "gua_A4",
+        "titulo": "Contenção Não-Letal",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "gua_A3"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 1,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Gasta 1 PE-F ao declarar golpe não-letal, agarrão ou empurrão corpo a corpo para receber +2 no teste e imobilizar sem matar."
+        }
+      },
+      {
+        "id": "gua_A5",
+        "titulo": "Muralha Jovem",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 4,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "gua_A4"
+        ],
+        "_depth": 6,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "vigor",
+            "val": 1,
+            "efeito": "+1 VIG"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Defesa",
+            "periciaVal": 2,
+            "efeito": "+2 Defesa"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Ápice da firmeza na linha de frente (+1 VIG, ou +2 Defesa se já estiver no teto)."
+        }
+      },
+      {
+        "id": "gua_B1",
+        "titulo": "Intimidação",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "gua_comum"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "descricao": "Tom de voz firme para dispersar tumultos e impor ordem em abordagens.",
+          "bonusPericia": {
+            "Intimidação": 2
+          }
+        }
+      },
+      {
+        "id": "gua_B2",
+        "titulo": "Memória de Rosto",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "gua_B1"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Em cenas urbanas ou de investigação, recebe +2 em Encontrar ou Investigação para reconhecer disfarces comuns, contrabando e rostos vistos antes."
+        }
+      },
+      {
+        "id": "gua_B3",
+        "titulo": "+3 SAN",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "gua_B2"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "san",
+          "efVal": 3,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "gua_B4",
+        "titulo": "Voz de Alto!",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "gua_B3"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 0,
+          "m": 2,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "1 vez por cena social ou pré-combate, gasta 2 PE-M para ordenar parada e receber +2 em Intimidação ou Persuasão para conter civis, guardas ou suspeitos."
+        }
+      },
+      {
+        "id": "gua_B5",
+        "titulo": "Postura de Patrulha",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 4,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "gua_B4"
+        ],
+        "_depth": 6,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "autoridade",
+            "val": 1,
+            "efeito": "+1 AUT"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Encontrar",
+            "periciaVal": 2,
+            "efeito": "+2 Encontrar"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Ápice do comando de ronda (+1 AUT, ou +2 Encontrar se já estiver no teto)."
+        }
+      },
+      {
+        "id": "gua_leg_1",
+        "titulo": "+4 HP",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "legado",
+        "requisitos": [
+          "gua_no_0"
+        ],
+        "_depth": 1,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "hp",
+          "efVal": 4,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "gua_leg_2",
+        "titulo": "Cerco Treinado",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "legado",
+        "requisitos": [
+          "gua_leg_1"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Quando você e pelo menos 1 aliado mantiverem Ocupação sobre o mesmo alvo, a DT de Brecha para o inimigo escapar da Ocupação aumenta em +2."
+        }
+      },
+      {
+        "id": "gua_leg_3",
+        "titulo": "Luta",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "legado",
+        "requisitos": [
+          "gua_leg_2"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "descricao": "Disciplina marcial passada por gerações de sentinelas do portão.",
+          "bonusPericia": {
+            "Luta": 2
+          }
+        }
+      },
+      {
+        "id": "gua_leg_4",
+        "titulo": "Escudo Protetor",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "legado",
+        "requisitos": [
+          "gua_leg_3"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "cat": "reativo",
+          "f": 2,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Reação Básica quando um aliado em distância corpo a corpo sofrer um ataque: gasta 2 PE-F para interpor seu corpo ou escudo e conceder +3 na Defesa dele contra aquele golpe."
+        }
+      },
+      {
+        "id": "gua_leg_5",
+        "titulo": "Sangue de Sentinela",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 4,
+        "condicaoRequerida": "legado",
+        "requisitos": [
+          "gua_leg_4"
+        ],
+        "_depth": 5,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "potencia",
+            "val": 1,
+            "efeito": "+1 POT"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Defesa",
+            "periciaVal": 2,
+            "efeito": "+2 Defesa"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Legado de firmeza marcial (+1 POT, ou +2 Defesa se já estiver no teto)."
+        }
+      },
+      {
+        "id": "gua_uni_1",
+        "titulo": "+4 SAN",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "unico",
+        "requisitos": [
+          "gua_no_0"
+        ],
+        "_depth": 1,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "san",
+          "efVal": 4,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "gua_uni_2",
+        "titulo": "Turno da Madrugada",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "unico",
+        "requisitos": [
+          "gua_uni_1"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 3,
+          "critMod": 0,
+          "descricao": "Acostumado a vigílias noturnas solitárias, recebe +3 no teste de Ímpeto + Vigor (DT 13) para evitar a condição Cansado após Sono Parcial (4–6h)."
+        }
+      },
+      {
+        "id": "gua_uni_3",
+        "titulo": "+3 PE-M",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "unico",
+        "requisitos": [
+          "gua_uni_2"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "pem",
+          "efVal": 3,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "gua_uni_4",
+        "titulo": "Lanterna no Escuro",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "unico",
+        "requisitos": [
+          "gua_uni_3"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Em locais escuros ou sob névoa leve, recebe +2 em Encontrar e Pontaria em Alcance Curto, detectando movimentos mesmo com baixa luminosidade."
+        }
+      },
+      {
+        "id": "gua_uni_5",
+        "titulo": "Olhos de Coruja",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 4,
+        "condicaoRequerida": "unico",
+        "requisitos": [
+          "gua_uni_4"
+        ],
+        "_depth": 5,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "percepcao",
+            "val": 1,
+            "efeito": "+1 PER"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Intuição",
+            "periciaVal": 2,
+            "efeito": "+2 Intuição"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Percepção apurada da escola noturna (+1 PER, ou +2 Intuição se já estiver no teto)."
         }
       }
     ]
