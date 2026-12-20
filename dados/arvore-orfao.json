@@ -1,0 +1,346 @@
+{
+  "id": "arvore_raiz_orfao",
+  "nome": "Caminho do Órfão (Autodidata)",
+  "categoriaArvore": "raiz",
+  "raizAssociada": "Órfão",
+  "isPadrao": false,
+  "isEstigma": false,
+  "descricao": "Árvore exclusiva para quem cresceu sem ofício familiar, aprendendo na rua a improvisar, escapar de perigos e resistir à dureza dos ermos.",
+  "nos": [
+    {
+      "id": "orf_no_1",
+      "titulo": "Sobreviver na Marra",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": [],
+      "_depth": 0,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "nenhum",
+        "efVal": 0,
+        "critMod": 0,
+        "descricao": "Acostumado a se virar sem recursos: ignora a penalidade de ferramentas improvisadas em testes simples e reduz em 1 o dano de quedas ou armadilhas comuns."
+      }
+    },
+    {
+      "id": "orf_no_2",
+      "titulo": "Olhos nas Costas",
+      "tipoRecompensa": "pericia",
+      "tipoRamificacao": "restritiva",
+      "limiteNosSecundarios": 2,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_1"],
+      "_depth": 1,
+      "conteudo": {
+        "descricao": "Atenção constante contra emboscadas e batedores.",
+        "bonusPericia": { "Encontrar": 1, "Iniciativa": 1 }
+      }
+    },
+    {
+      "id": "orf_no_3",
+      "titulo": "Esquiva de Beco",
+      "tipoRecompensa": "pericia",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_2"],
+      "_depth": 2,
+      "conteudo": {
+        "descricao": "Reflexo rápido para sair da trajetória de golpes e sair de cantos apertados.",
+        "bonusPericia": { "Reflexo": 2 }
+      }
+    },
+    {
+      "id": "orf_no_4",
+      "titulo": "Escorregadio",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_3"],
+      "_depth": 3,
+      "conteudo": {
+        "cat": "ativo",
+        "f": 1,
+        "m": 0,
+        "efTipo": "teste",
+        "efVal": 2,
+        "critMod": 0,
+        "descricao": "Gasta 1 PE-F para ganhar +2 em testes para escapar de agarrões, amarras ou sair de brechas em Ocupação."
+      }
+    },
+    {
+      "id": "orf_no_5",
+      "titulo": "+2 PE-F",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_4"],
+      "_depth": 4,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "pef",
+        "efVal": 2,
+        "critMod": 0,
+        "descricao": "Energia física adicional para correr, escalar e reagir."
+      }
+    },
+    {
+      "id": "orf_no_6",
+      "titulo": "Sombra Urbana",
+      "tipoRecompensa": "pericia",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_2"],
+      "_depth": 2,
+      "conteudo": {
+        "descricao": "Mover-se sem chamar atenção em multidões, becos e mato.",
+        "bonusPericia": { "Furtividade": 2 }
+      }
+    },
+    {
+      "id": "orf_no_7",
+      "titulo": "Golpe Sujo",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_6"],
+      "_depth": 3,
+      "conteudo": {
+        "cat": "ativo",
+        "f": 1,
+        "m": 0,
+        "efTipo": "teste",
+        "efVal": 1,
+        "critMod": 0,
+        "descricao": "Gasta 1 PE-F para atacar usando areia, poeira ou finta baixa (+1 no teste). Se acertar, o alvo fica Distraído (-2 em percepção e -3 em reações) até o próximo turno."
+      }
+    },
+    {
+      "id": "orf_no_8",
+      "titulo": "Estômago de Ferro",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "restritiva",
+      "limiteNosSecundarios": 2,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_1"],
+      "_depth": 1,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "hp",
+        "efVal": 3,
+        "critMod": 0,
+        "descricao": "Concede +3 HP máximo e resistência natural contra comida estragada e água turva."
+      }
+    },
+    {
+      "id": "orf_no_9",
+      "titulo": "Pele Dura",
+      "tipoRecompensa": "pericia",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_8"],
+      "_depth": 2,
+      "conteudo": {
+        "descricao": "Aguenta fome, frio e desgaste sem ceder.",
+        "bonusPericia": { "Tenacidade": 2 }
+      }
+    },
+    {
+      "id": "orf_no_10",
+      "titulo": "Descanso em Qualquer Canto",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_9"],
+      "_depth": 3,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "nenhum",
+        "efVal": 0,
+        "critMod": 0,
+        "descricao": "Durante Pausa Curta mesmo sem ração completa, recupera +1 PE-F adicional; em Descanso Longo inóspito, recupera +1 SAN extra."
+      }
+    },
+    {
+      "id": "orf_no_11",
+      "titulo": "+2 SAN",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_10"],
+      "_depth": 4,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "san",
+        "efVal": 2,
+        "critMod": 0,
+        "descricao": "Equilibra o trauma da solidão com resiliência mental."
+      }
+    },
+    {
+      "id": "orf_no_12",
+      "titulo": "Malandragem",
+      "tipoRecompensa": "pericia",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_1"],
+      "_depth": 1,
+      "conteudo": {
+        "descricao": "Ler intenções e inventar desculpas convincentes sob pressão.",
+        "bonusPericia": { "Intuição": 1, "Enganação": 1 }
+      }
+    },
+    {
+      "id": "orf_no_13",
+      "titulo": "Mãos Leves",
+      "tipoRecompensa": "pericia",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_12"],
+      "_depth": 2,
+      "conteudo": {
+        "descricao": "Destreza fina para abrir trancas simples, esconder objetos e improvisar.",
+        "bonusPericia": { "Improviso": 2 }
+      }
+    },
+    {
+      "id": "orf_no_14",
+      "titulo": "Olho de Oportunista",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_13"],
+      "_depth": 3,
+      "conteudo": {
+        "cat": "ativo",
+        "f": 0,
+        "m": 1,
+        "efTipo": "teste",
+        "efVal": 2,
+        "critMod": 0,
+        "descricao": "Gasta 1 PE-M para receber +2 em um teste de Enganação, Intuição ou Investigação rápida em busca de rotas de fuga."
+      }
+    },
+    {
+      "id": "orf_no_15",
+      "titulo": "+2 PE-M",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_14"],
+      "_depth": 4,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "pem",
+        "efVal": 2,
+        "critMod": 0,
+        "descricao": "Astúcia mental extra para sustentar blefes e atenção."
+      }
+    },
+    {
+      "id": "orf_no_16",
+      "titulo": "Têmpera da Rua",
+      "tipoRecompensa": "atributo",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 3,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_7"],
+      "_depth": 4,
+      "opcoesAmbiguas": [
+        {
+          "idOpcao": "a",
+          "tipo": "atributo",
+          "attr": "destreza",
+          "val": 1,
+          "efeito": "+1 DES"
+        },
+        {
+          "idOpcao": "b",
+          "tipo": "atributo",
+          "attr": "impeto",
+          "val": 1,
+          "efeito": "+1 ÍMP"
+        }
+      ],
+      "conteudo": {
+        "descricao": "Escolha entre agilidade corporal (+1 DES) ou garra instintiva (+1 ÍMP)."
+      }
+    },
+    {
+      "id": "orf_no_17",
+      "titulo": "Faro para Abrigo",
+      "tipoRecompensa": "pericia",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_8"],
+      "_depth": 2,
+      "conteudo": {
+        "descricao": "Achar água, esconderijos e passagens seguras nos ermos ou ruínas.",
+        "bonusPericia": { "Sobrevivência": 1 }
+      }
+    },
+    {
+      "id": "orf_no_18",
+      "titulo": "Correr do Perigo",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_17"],
+      "_depth": 3,
+      "conteudo": {
+        "cat": "reativo",
+        "f": 1,
+        "m": 0,
+        "efTipo": "nenhum",
+        "efVal": 0,
+        "critMod": 0,
+        "descricao": "Reação ao iniciar o combate ou ao ser cercado por 2+ inimigos: gasta 1 PE-F para mover-se metade do deslocamento antes de ficar Engajado."
+      }
+    }
+  ]
+}

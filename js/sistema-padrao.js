@@ -328,7 +328,805 @@ export const ITENS_PADRAO = [
   }
 ];
 
-export const ARVORES_PADRAO = [];
+export const ARVORES_PADRAO = [
+  {
+    "id": "arvore_padrao_sobrevivente",
+    "nome": "Caminho do Sobrevivente",
+    "categoriaArvore": "padrao",
+    "raizAssociada": "",
+    "isPadrao": true,
+    "isEstigma": false,
+    "descricao": "Árvore básica comum a todos os personagens. Ensina fundamentos de fôlego, prontidão, sobrevivência e adaptação sem depender de ofício familiar.",
+    "nos": [
+      {
+        "id": "pad_no_1",
+        "titulo": "Instinto de Sobrevivência",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [],
+        "_depth": 0,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Uma vez por descanso longo, ao falhar em um teste de sobrevivência ou resistência física por até 2 pontos, você pode gastar 1 PE-F para transformar a falha em sucesso."
+        }
+      },
+      {
+        "id": "pad_no_2",
+        "titulo": "Passo Ligeiro",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "restritiva",
+        "limiteNosSecundarios": 2,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_no_1"
+        ],
+        "_depth": 1,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 1,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Ao gastar 1 PE-F no início do seu turno, recebe +1,5m (1 quadrado) de deslocamento até o fim da rodada."
+        }
+      },
+      {
+        "id": "pad_no_3",
+        "titulo": "Atenção Redobrada",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_no_2"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "descricao": "Treino para reagir rápido ao primeiro sinal de perigo.",
+          "bonusPericia": {
+            "Iniciativa": 1,
+            "Encontrar": 1
+          }
+        }
+      },
+      {
+        "id": "pad_no_4",
+        "titulo": "Fuga Limpa",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_no_3"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 1,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Você aprende a ler a abertura do oponente para recuar: o custo em PE-F para Desengajar cai de 2 PE-F para 1 PE-F."
+        }
+      },
+      {
+        "id": "pad_no_5",
+        "titulo": "+2 PE-F",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_no_4"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "pef",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Fôlego extra para manobras, corridas e reações."
+        }
+      },
+      {
+        "id": "pad_no_6",
+        "titulo": "Saque Prático",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_no_3"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Reduz em 2 pontos o custo de Iniciativa para saque rápido (armas Leves/Médias custam -1 na Iniciativa; Pesadas custam -3)."
+        }
+      },
+      {
+        "id": "pad_no_7",
+        "titulo": "Reflexo de Estrada",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_no_6"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "descricao": "Acostumado a desviar de pedras, galhos e golpes imprevistos.",
+          "bonusPericia": {
+            "Reflexo": 2
+          }
+        }
+      },
+      {
+        "id": "pad_no_8",
+        "titulo": "Corpo Calejado",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "restritiva",
+        "limiteNosSecundarios": 2,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_no_1"
+        ],
+        "_depth": 1,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "hp",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Concede +2 HP máximo e reduz pela metade o tempo para recuperar fadiga leve."
+        }
+      },
+      {
+        "id": "pad_no_9",
+        "titulo": "Fôlego de Marcha",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_no_8"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "descricao": "Resistência contínua em trilhas longas, frio e escassez.",
+          "bonusPericia": {
+            "Tenacidade": 1,
+            "Atletismo": 1
+          }
+        }
+      },
+      {
+        "id": "pad_no_10",
+        "titulo": "Primeiros Cuidados",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_no_9"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "descricao": "Conhecimento básico de ataduras, estancamento e limpeza de feridas.",
+          "bonusPericia": {
+            "Medicina": 1,
+            "Sobrevivência": 1
+          }
+        }
+      },
+      {
+        "id": "pad_no_11",
+        "titulo": "Último Fôlego",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_no_10"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Ao entrar em estado Morrendo (0 HP), recebe +2 no teste de Vigor + Tenacidade para se manter vivo a cada rodada."
+        }
+      },
+      {
+        "id": "pad_no_12",
+        "titulo": "Mente Firme",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_no_1"
+        ],
+        "_depth": 1,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "san",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Concede +2 SAN máxima para manter a lucidez diante do desconhecido."
+        }
+      },
+      {
+        "id": "pad_no_13",
+        "titulo": "Leitura de Ambiente",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_no_12"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "descricao": "Observação calma para perceber intenções e perigos ocultos.",
+          "bonusPericia": {
+            "Percepção": 1,
+            "Intuição": 1
+          }
+        }
+      },
+      {
+        "id": "pad_no_14",
+        "titulo": "Improviso Prático",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_no_13"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 0,
+          "m": 1,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Gasta 1 PE-M para improvisar uma solução ou ferramenta de emergência, recebendo +2 em um teste de Improviso ou Ofício."
+        }
+      },
+      {
+        "id": "pad_no_15",
+        "titulo": "+2 PE-M",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_no_13"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "pem",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Reserva mental adicional para concentração e suporte."
+        }
+      },
+      {
+        "id": "pad_no_16",
+        "titulo": "Vontade de Ferro",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_no_15"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "descricao": "Firmeza emocional para resistir a pânico, intimidação e traumas.",
+          "bonusPericia": {
+            "Vontade": 2
+          }
+        }
+      },
+      {
+        "id": "pad_no_17",
+        "titulo": "Adaptabilidade",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_no_14"
+        ],
+        "_depth": 4,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "vigor",
+            "val": 1,
+            "efeito": "+1 VIG"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "atributo",
+            "attr": "percepcao",
+            "val": 1,
+            "efeito": "+1 PER"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Escolha entre endurecer sua constituição física (+1 VIG) ou aguçar sua leitura do mundo (+1 PER)."
+        }
+      },
+      {
+        "id": "pad_no_18",
+        "titulo": "Mochila Bem Arrumada",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_no_9"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Você pode sacar um item utilitário ou de cura da mochila como Ação Livre uma vez por cena sem provocar Ataque de Oportunidade."
+        }
+      }
+    ]
+  },
+  {
+    "id": "arvore_raiz_orfao",
+    "nome": "Caminho do Órfão (Autodidata)",
+    "categoriaArvore": "raiz",
+    "raizAssociada": "Órfão",
+    "isPadrao": false,
+    "isEstigma": false,
+    "descricao": "Árvore exclusiva para quem cresceu sem ofício familiar, aprendendo na rua a improvisar, escapar de perigos e resistir à dureza dos ermos.",
+    "nos": [
+      {
+        "id": "orf_no_1",
+        "titulo": "Sobreviver na Marra",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [],
+        "_depth": 0,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Acostumado a se virar sem recursos: ignora a penalidade de ferramentas improvisadas em testes simples e reduz em 1 o dano de quedas ou armadilhas comuns."
+        }
+      },
+      {
+        "id": "orf_no_2",
+        "titulo": "Olhos nas Costas",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "restritiva",
+        "limiteNosSecundarios": 2,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_no_1"
+        ],
+        "_depth": 1,
+        "conteudo": {
+          "descricao": "Atenção constante contra emboscadas e batedores.",
+          "bonusPericia": {
+            "Encontrar": 1,
+            "Iniciativa": 1
+          }
+        }
+      },
+      {
+        "id": "orf_no_3",
+        "titulo": "Esquiva de Beco",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_no_2"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "descricao": "Reflexo rápido para sair da trajetória de golpes e sair de cantos apertados.",
+          "bonusPericia": {
+            "Reflexo": 2
+          }
+        }
+      },
+      {
+        "id": "orf_no_4",
+        "titulo": "Escorregadio",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_no_3"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 1,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Gasta 1 PE-F para ganhar +2 em testes para escapar de agarrões, amarras ou sair de brechas em Ocupação."
+        }
+      },
+      {
+        "id": "orf_no_5",
+        "titulo": "+2 PE-F",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_no_4"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "pef",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Energia física adicional para correr, escalar e reagir."
+        }
+      },
+      {
+        "id": "orf_no_6",
+        "titulo": "Sombra Urbana",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_no_2"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "descricao": "Mover-se sem chamar atenção em multidões, becos e mato.",
+          "bonusPericia": {
+            "Furtividade": 2
+          }
+        }
+      },
+      {
+        "id": "orf_no_7",
+        "titulo": "Golpe Sujo",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_no_6"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 1,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 1,
+          "critMod": 0,
+          "descricao": "Gasta 1 PE-F para atacar usando areia, poeira ou finta baixa (+1 no teste). Se acertar, o alvo fica Distraído (-2 em percepção e -3 em reações) até o próximo turno."
+        }
+      },
+      {
+        "id": "orf_no_8",
+        "titulo": "Estômago de Ferro",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "restritiva",
+        "limiteNosSecundarios": 2,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_no_1"
+        ],
+        "_depth": 1,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "hp",
+          "efVal": 3,
+          "critMod": 0,
+          "descricao": "Concede +3 HP máximo e resistência natural contra comida estragada e água turva."
+        }
+      },
+      {
+        "id": "orf_no_9",
+        "titulo": "Pele Dura",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_no_8"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "descricao": "Aguenta fome, frio e desgaste sem ceder.",
+          "bonusPericia": {
+            "Tenacidade": 2
+          }
+        }
+      },
+      {
+        "id": "orf_no_10",
+        "titulo": "Descanso em Qualquer Canto",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_no_9"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Durante Pausa Curta mesmo sem ração completa, recupera +1 PE-F adicional; em Descanso Longo inóspito, recupera +1 SAN extra."
+        }
+      },
+      {
+        "id": "orf_no_11",
+        "titulo": "+2 SAN",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_no_10"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "san",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Equilibra o trauma da solidão com resiliência mental."
+        }
+      },
+      {
+        "id": "orf_no_12",
+        "titulo": "Malandragem",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_no_1"
+        ],
+        "_depth": 1,
+        "conteudo": {
+          "descricao": "Ler intenções e inventar desculpas convincentes sob pressão.",
+          "bonusPericia": {
+            "Intuição": 1,
+            "Enganação": 1
+          }
+        }
+      },
+      {
+        "id": "orf_no_13",
+        "titulo": "Mãos Leves",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_no_12"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "descricao": "Destreza fina para abrir trancas simples, esconder objetos e improvisar.",
+          "bonusPericia": {
+            "Improviso": 2
+          }
+        }
+      },
+      {
+        "id": "orf_no_14",
+        "titulo": "Olho de Oportunista",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_no_13"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 0,
+          "m": 1,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Gasta 1 PE-M para receber +2 em um teste de Enganação, Intuição ou Investigação rápida em busca de rotas de fuga."
+        }
+      },
+      {
+        "id": "orf_no_15",
+        "titulo": "+2 PE-M",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_no_14"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "pem",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Astúcia mental extra para sustentar blefes e atenção."
+        }
+      },
+      {
+        "id": "orf_no_16",
+        "titulo": "Têmpera da Rua",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_no_7"
+        ],
+        "_depth": 4,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "destreza",
+            "val": 1,
+            "efeito": "+1 DES"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "atributo",
+            "attr": "impeto",
+            "val": 1,
+            "efeito": "+1 ÍMP"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Escolha entre agilidade corporal (+1 DES) ou garra instintiva (+1 ÍMP)."
+        }
+      },
+      {
+        "id": "orf_no_17",
+        "titulo": "Faro para Abrigo",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_no_8"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "descricao": "Achar água, esconderijos e passagens seguras nos ermos ou ruínas.",
+          "bonusPericia": {
+            "Sobrevivência": 1
+          }
+        }
+      },
+      {
+        "id": "orf_no_18",
+        "titulo": "Correr do Perigo",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_no_17"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "cat": "reativo",
+          "f": 1,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Reação ao iniciar o combate ou ao ser cercado por 2+ inimigos: gasta 1 PE-F para mover-se metade do deslocamento antes de ficar Engajado."
+        }
+      }
+    ]
+  }
+];
 
 export function armaUsaPotencia(eq) {
   if (!eq) return true;
