@@ -336,18 +336,331 @@ export const ARVORES_PADRAO = [
     "raizAssociada": "Padrão",
     "isPadrao": true,
     "isEstigma": false,
-    "descricao": "Árvore padrão acessível a todos os personagens. Desenvolve atributos básicos, recursos (HP, SAN, PE-F, PE-M), perícias universais e manobras fundamentais.",
+    "descricao": "Árvore padrão acessível a todos os personagens. Escolha sua especialização entre builds de Agilidade/Tática, Resistência/Força ou Mente/Observação.",
     "nos": [
       {
         "id": "pad_no_0",
-        "titulo": "Último Fôlego",
+        "titulo": "Esquiva Garantida",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "restritiva",
-        "limiteNosSecundarios": 4,
+        "limiteNosSecundarios": 2,
         "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [],
         "_depth": 0,
+        "conteudo": {
+          "cat": "reativo",
+          "f": 3,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "1 vez por cena, ao ser alvo de um ataque, você pode gastar 3 PE-F para realizar uma Esquiva garantida (anula 100% do dano sem precisar rolar)."
+        }
+      },
+      {
+        "id": "pad_a1",
+        "titulo": "Iniciativa",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_no_0"
+        ],
+        "_depth": 1,
+        "conteudo": {
+          "descricao": "Prontidão para reagir e agir antes no início dos confrontos.",
+          "bonusPericia": {
+            "Iniciativa": 2
+          }
+        }
+      },
+      {
+        "id": "pad_a2",
+        "titulo": "+3 PE-F",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_a1"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "pef",
+          "efVal": 3,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "pad_a3",
+        "titulo": "Estilo Ágil ou Tático",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "exclusiva",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_a2"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Define o foco desta trilha: siga o caminho da Mobilidade/Reflexo ou da Tática/Desengajamento."
+        }
+      },
+      {
+        "id": "pad_a4a",
+        "titulo": "Reflexo",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_a3"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "descricao": "Agilidade corporal para desviar de golpes e perigos imediatos.",
+          "bonusPericia": {
+            "Reflexo": 2
+          }
+        }
+      },
+      {
+        "id": "pad_a5a",
+        "titulo": "Saque Prático",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_a4a"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Reduz em 2 pontos o custo de Iniciativa para saque rápido (armas Leves/Médias custam -1 na Iniciativa; Pesadas custam -3)."
+        }
+      },
+      {
+        "id": "pad_a6a",
+        "titulo": "Despertar da Destreza",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 5,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_a5a"
+        ],
+        "_depth": 6,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "destreza",
+            "val": 1,
+            "efeito": "+1 DES"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Reflexo",
+            "periciaVal": 2,
+            "efeito": "+2 Reflexo"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Ápice da agilidade (+1 DES, ou +2 Reflexo se já estiver no teto)."
+        }
+      },
+      {
+        "id": "pad_a4b",
+        "titulo": "Tática",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_a3"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "descricao": "Leitura de combate em equipe, combos e controle de posicionamento.",
+          "bonusPericia": {
+            "Tática": 2
+          }
+        }
+      },
+      {
+        "id": "pad_a5b",
+        "titulo": "Passo Ligeiro",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_a4b"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 1,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Ao gastar 1 PE-F no início do seu turno, você recebe +1,5m (1 quadrado) de deslocamento até o fim da rodada."
+        }
+      },
+      {
+        "id": "pad_a6b",
+        "titulo": "Despertar da Percepção",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 5,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_a5b"
+        ],
+        "_depth": 6,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "percepcao",
+            "val": 1,
+            "efeito": "+1 PER"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Tática",
+            "periciaVal": 2,
+            "efeito": "+2 Tática"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Ápice da leitura tática (+1 PER, ou +2 Tática se já estiver no teto)."
+        }
+      },
+      {
+        "id": "pad_b1",
+        "titulo": "+4 HP",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_no_0"
+        ],
+        "_depth": 1,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "hp",
+          "efVal": 4,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "pad_b2",
+        "titulo": "Atletismo",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_b1"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "descricao": "Condicionamento físico para correr, escalar, saltar e empurrar.",
+          "bonusPericia": {
+            "Atletismo": 2
+          }
+        }
+      },
+      {
+        "id": "pad_b3",
+        "titulo": "Corpo Firme",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "exclusiva",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_b2"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "hp",
+          "efVal": 3,
+          "critMod": 0,
+          "descricao": "Define o foco desta trilha: siga o caminho da Resistência (Tenacidade/Vigor) ou da Força Bruta (Fôlego/Potência)."
+        }
+      },
+      {
+        "id": "pad_b4a",
+        "titulo": "Tenacidade",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_b3"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "descricao": "Resistência física extrema contra dor, desgaste e testes em estado Morrendo.",
+          "bonusPericia": {
+            "Tenacidade": 2
+          }
+        }
+      },
+      {
+        "id": "pad_b5a",
+        "titulo": "Último Fôlego",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_b4a"
+        ],
+        "_depth": 5,
         "conteudo": {
           "cat": "passivo",
           "f": 0,
@@ -359,212 +672,7 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "pad_pot_1",
-        "titulo": "+3 HP",
-        "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 1,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "pad_no_0"
-        ],
-        "_depth": 1,
-        "conteudo": {
-          "cat": "passivo",
-          "f": 0,
-          "m": 0,
-          "efTipo": "hp",
-          "efVal": 3,
-          "critMod": 0,
-          "descricao": ""
-        }
-      },
-      {
-        "id": "pad_pot_2",
-        "titulo": "Atletismo",
-        "tipoRecompensa": "pericia",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 1,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "pad_pot_1"
-        ],
-        "_depth": 2,
-        "conteudo": {
-          "descricao": "Condicionamento físico geral para correr, escalar, saltar e empurrar.",
-          "bonusPericia": {
-            "Atletismo": 2
-          }
-        }
-      },
-      {
-        "id": "pad_pot_3",
-        "titulo": "+2 PE-F",
-        "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 2,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "pad_pot_2"
-        ],
-        "_depth": 3,
-        "conteudo": {
-          "cat": "passivo",
-          "f": 0,
-          "m": 0,
-          "efTipo": "pef",
-          "efVal": 2,
-          "critMod": 0,
-          "descricao": ""
-        }
-      },
-      {
-        "id": "pad_pot_4",
-        "titulo": "Empurrão Firme",
-        "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 2,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "pad_pot_3"
-        ],
-        "_depth": 4,
-        "conteudo": {
-          "cat": "ativo",
-          "f": 1,
-          "m": 0,
-          "efTipo": "teste",
-          "efVal": 2,
-          "critMod": 0,
-          "descricao": "Gasta 1 PE-F para receber +2 em um teste de empurrar, agarrar ou romper Ocupação."
-        }
-      },
-      {
-        "id": "pad_pot_5",
-        "titulo": "Despertar da Potência",
-        "tipoRecompensa": "atributo",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 5,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "pad_pot_4"
-        ],
-        "_depth": 5,
-        "opcoesAmbiguas": [
-          {
-            "idOpcao": "a",
-            "tipo": "atributo",
-            "attr": "potencia",
-            "val": 1,
-            "efeito": "+1 POT"
-          },
-          {
-            "idOpcao": "b",
-            "tipo": "pericia",
-            "periciaNome": "Atletismo",
-            "periciaVal": 2,
-            "efeito": "+2 Atletismo"
-          }
-        ],
-        "conteudo": {
-          "descricao": "Ápice do caminho físico de impacto (+1 POT, ou +2 Atletismo se já estiver no teto)."
-        }
-      },
-      {
-        "id": "pad_vig_1",
-        "titulo": "+4 HP",
-        "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 1,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "pad_no_0"
-        ],
-        "_depth": 1,
-        "conteudo": {
-          "cat": "passivo",
-          "f": 0,
-          "m": 0,
-          "efTipo": "hp",
-          "efVal": 4,
-          "critMod": 0,
-          "descricao": ""
-        }
-      },
-      {
-        "id": "pad_vig_2",
-        "titulo": "+2 PE-F",
-        "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 1,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "pad_vig_1"
-        ],
-        "_depth": 2,
-        "conteudo": {
-          "cat": "passivo",
-          "f": 0,
-          "m": 0,
-          "efTipo": "pef",
-          "efVal": 2,
-          "critMod": 0,
-          "descricao": ""
-        }
-      },
-      {
-        "id": "pad_vig_3",
-        "titulo": "+4 HP",
-        "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 2,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "pad_vig_2"
-        ],
-        "_depth": 3,
-        "conteudo": {
-          "cat": "passivo",
-          "f": 0,
-          "m": 0,
-          "efTipo": "hp",
-          "efVal": 4,
-          "critMod": 0,
-          "descricao": ""
-        }
-      },
-      {
-        "id": "pad_vig_4",
-        "titulo": "Fôlego em Dobro",
-        "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 2,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "pad_vig_3"
-        ],
-        "_depth": 4,
-        "conteudo": {
-          "cat": "passivo",
-          "f": 0,
-          "m": 0,
-          "efTipo": "nenhum",
-          "efVal": 0,
-          "critMod": 0,
-          "descricao": "Durante uma Pausa Curta, você recupera +2 PE-F adicionais."
-        }
-      },
-      {
-        "id": "pad_vig_5",
+        "id": "pad_b6a",
         "titulo": "Despertar do Vigor",
         "tipoRecompensa": "atributo",
         "tipoRamificacao": "livre",
@@ -572,9 +680,9 @@ export const ARVORES_PADRAO = [
         "custoPontos": 5,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "pad_vig_4"
+          "pad_b5a"
         ],
-        "_depth": 5,
+        "_depth": 6,
         "opcoesAmbiguas": [
           {
             "idOpcao": "a",
@@ -604,235 +712,83 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "pad_des_1",
-        "titulo": "Iniciativa",
-        "tipoRecompensa": "pericia",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 1,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "pad_no_0"
-        ],
-        "_depth": 1,
-        "conteudo": {
-          "descricao": "Prontidão para agir antes no início dos confrontos.",
-          "bonusPericia": {
-            "Iniciativa": 2
-          }
-        }
-      },
-      {
-        "id": "pad_des_2",
-        "titulo": "Passo Ligeiro",
-        "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 1,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "pad_des_1"
-        ],
-        "_depth": 2,
-        "conteudo": {
-          "cat": "ativo",
-          "f": 1,
-          "m": 0,
-          "efTipo": "nenhum",
-          "efVal": 0,
-          "critMod": 0,
-          "descricao": "Ao gastar 1 PE-F no início do seu turno, você recebe +1,5m (1 quadrado) de deslocamento até o fim da rodada."
-        }
-      },
-      {
-        "id": "pad_des_3",
-        "titulo": "Reflexo",
-        "tipoRecompensa": "pericia",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 2,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "pad_des_2"
-        ],
-        "_depth": 3,
-        "conteudo": {
-          "descricao": "Agilidade corporal para desviar de perigos e golpes.",
-          "bonusPericia": {
-            "Reflexo": 2
-          }
-        }
-      },
-      {
-        "id": "pad_des_4",
-        "titulo": "Saque Prático",
+        "id": "pad_b4b",
+        "titulo": "+3 PE-F",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "pad_des_3"
+          "pad_b3"
         ],
         "_depth": 4,
         "conteudo": {
           "cat": "passivo",
           "f": 0,
           "m": 0,
-          "efTipo": "nenhum",
-          "efVal": 0,
-          "critMod": 0,
-          "descricao": "Reduz em 2 pontos o custo de Iniciativa para saque rápido (armas Leves/Médias custam -1 na Iniciativa; Pesadas custam -3)."
-        }
-      },
-      {
-        "id": "pad_des_5",
-        "titulo": "Despertar da Destreza",
-        "tipoRecompensa": "atributo",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 5,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "pad_des_4"
-        ],
-        "_depth": 5,
-        "opcoesAmbiguas": [
-          {
-            "idOpcao": "a",
-            "tipo": "atributo",
-            "attr": "destreza",
-            "val": 1,
-            "efeito": "+1 DES"
-          },
-          {
-            "idOpcao": "b",
-            "tipo": "pericia",
-            "periciaNome": "Reflexo",
-            "periciaVal": 2,
-            "efeito": "+2 Reflexo"
-          }
-        ],
-        "conteudo": {
-          "descricao": "Ápice da agilidade e coordenação (+1 DES, ou +2 Reflexo se já estiver no teto)."
-        }
-      },
-      {
-        "id": "pad_per_1",
-        "titulo": "Encontrar",
-        "tipoRecompensa": "pericia",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 1,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "pad_no_0"
-        ],
-        "_depth": 1,
-        "conteudo": {
-          "descricao": "Atenção para notar emboscadas, armadilhas e detalhes escondidos no terreno.",
-          "bonusPericia": {
-            "Encontrar": 2
-          }
-        }
-      },
-      {
-        "id": "pad_per_2",
-        "titulo": "Tática",
-        "tipoRecompensa": "pericia",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 1,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "pad_per_1"
-        ],
-        "_depth": 2,
-        "conteudo": {
-          "descricao": "Leitura básica de combate em equipe e posicionamento.",
-          "bonusPericia": {
-            "Tática": 2
-          }
-        }
-      },
-      {
-        "id": "pad_per_3",
-        "titulo": "+2 PE-M",
-        "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 2,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "pad_per_2"
-        ],
-        "_depth": 3,
-        "conteudo": {
-          "cat": "passivo",
-          "f": 0,
-          "m": 0,
-          "efTipo": "pem",
-          "efVal": 2,
+          "efTipo": "pef",
+          "efVal": 3,
           "critMod": 0,
           "descricao": ""
         }
       },
       {
-        "id": "pad_per_4",
-        "titulo": "Desengajar Ágil",
+        "id": "pad_b5b",
+        "titulo": "Empurrão Firme",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "pad_per_3"
+          "pad_b4b"
         ],
-        "_depth": 4,
+        "_depth": 5,
         "conteudo": {
           "cat": "ativo",
           "f": 1,
           "m": 0,
-          "efTipo": "nenhum",
-          "efVal": 0,
+          "efTipo": "teste",
+          "efVal": 2,
           "critMod": 0,
-          "descricao": "O custo em PE-F para Desengajar de um combate Engajado cai de 2 PE-F para 1 PE-F."
+          "descricao": "Gasta 1 PE-F para receber +2 em um teste de empurrar, agarrar ou romper Ocupação."
         }
       },
       {
-        "id": "pad_per_5",
-        "titulo": "Despertar da Percepção",
+        "id": "pad_b6b",
+        "titulo": "Despertar da Potência",
         "tipoRecompensa": "atributo",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 5,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "pad_per_4"
+          "pad_b5b"
         ],
-        "_depth": 5,
+        "_depth": 6,
         "opcoesAmbiguas": [
           {
             "idOpcao": "a",
             "tipo": "atributo",
-            "attr": "percepcao",
+            "attr": "potencia",
             "val": 1,
-            "efeito": "+1 PER"
+            "efeito": "+1 POT"
           },
           {
             "idOpcao": "b",
             "tipo": "pericia",
-            "periciaNome": "Tática",
+            "periciaNome": "Atletismo",
             "periciaVal": 2,
-            "efeito": "+2 Tática"
+            "efeito": "+2 Atletismo"
           }
         ],
         "conteudo": {
-          "descricao": "Ápice da atenção e leitura de campo (+1 PER, ou +2 Tática se já estiver no teto)."
+          "descricao": "Ápice do impacto físico (+1 POT, ou +2 Atletismo se já estiver no teto)."
         }
       },
       {
-        "id": "pad_imp_1",
+        "id": "pad_c1",
         "titulo": "+4 SAN",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
@@ -854,7 +810,7 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "pad_imp_2",
+        "id": "pad_c2",
         "titulo": "Vontade",
         "tipoRecompensa": "pericia",
         "tipoRamificacao": "livre",
@@ -862,18 +818,40 @@ export const ARVORES_PADRAO = [
         "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "pad_imp_1"
+          "pad_c1"
         ],
         "_depth": 2,
         "conteudo": {
-          "descricao": "Firmeza mental para resistir a pânico, intimidação e pressão psicológica.",
+          "descricao": "Firmeza mental para resistir a medo, intimidação e pressão psicológica.",
           "bonusPericia": {
             "Vontade": 2
           }
         }
       },
       {
-        "id": "pad_imp_3",
+        "id": "pad_c3",
+        "titulo": "+3 PE-M",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "exclusiva",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_c2"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "pem",
+          "efVal": 3,
+          "critMod": 0,
+          "descricao": "Define o foco desta trilha: siga o caminho da Lucidez/Ímpeto ou da Observação/Erudição."
+        }
+      },
+      {
+        "id": "pad_c4a",
         "titulo": "Intuição",
         "tipoRecompensa": "pericia",
         "tipoRamificacao": "livre",
@@ -881,9 +859,9 @@ export const ARVORES_PADRAO = [
         "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "pad_imp_2"
+          "pad_c3"
         ],
-        "_depth": 3,
+        "_depth": 4,
         "conteudo": {
           "descricao": "Instinto apurado para ler intenções ocultas e perigos imediatos.",
           "bonusPericia": {
@@ -892,29 +870,29 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "pad_imp_4",
-        "titulo": "+3 PE-M",
+        "id": "pad_c5a",
+        "titulo": "+4 SAN",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "pad_imp_3"
+          "pad_c4a"
         ],
-        "_depth": 4,
+        "_depth": 5,
         "conteudo": {
           "cat": "passivo",
           "f": 0,
           "m": 0,
-          "efTipo": "pem",
-          "efVal": 3,
+          "efTipo": "san",
+          "efVal": 4,
           "critMod": 0,
           "descricao": ""
         }
       },
       {
-        "id": "pad_imp_5",
+        "id": "pad_c6a",
         "titulo": "Despertar do Ímpeto",
         "tipoRecompensa": "atributo",
         "tipoRamificacao": "livre",
@@ -922,9 +900,9 @@ export const ARVORES_PADRAO = [
         "custoPontos": 5,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "pad_imp_4"
+          "pad_c5a"
         ],
-        "_depth": 5,
+        "_depth": 6,
         "opcoesAmbiguas": [
           {
             "idOpcao": "a",
@@ -942,7 +920,80 @@ export const ARVORES_PADRAO = [
           }
         ],
         "conteudo": {
-          "descricao": "Ápice da garra e estabilidade espiritual (+1 ÍMP, ou +2 Vontade se já estiver no teto)."
+          "descricao": "Ápice da estabilidade espiritual (+1 ÍMP, ou +2 Vontade se já estiver no teto)."
+        }
+      },
+      {
+        "id": "pad_c4b",
+        "titulo": "Encontrar",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_c3"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "descricao": "Atenção para notar armadilhas, emboscadas e detalhes escondidos.",
+          "bonusPericia": {
+            "Encontrar": 2
+          }
+        }
+      },
+      {
+        "id": "pad_c5b",
+        "titulo": "Desengajar Ágil",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_c4b"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 1,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "O custo em PE-F para Desengajar de um combate Engajado cai de 2 PE-F para 1 PE-F."
+        }
+      },
+      {
+        "id": "pad_c6b",
+        "titulo": "Despertar da Erudição",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 5,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_c5b"
+        ],
+        "_depth": 6,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "erudicao",
+            "val": 1,
+            "efeito": "+1 ERU"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Encontrar",
+            "periciaVal": 2,
+            "efeito": "+2 Encontrar"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Ápice do discernimento e preparo (+1 ERU, ou +2 Encontrar se já estiver no teto)."
         }
       }
     ]
@@ -954,14 +1005,14 @@ export const ARVORES_PADRAO = [
     "raizAssociada": "Órfão",
     "isPadrao": false,
     "isEstigma": false,
-    "descricao": "Árvore exclusiva para quem cresceu sem ofício familiar, aprendendo na rua a improvisar, escapar de perigos e resistir à dureza dos ermos.",
+    "descricao": "Árvore maior exclusiva para quem cresceu sem ofício familiar. Como é a única árvore de infância do personagem, oferece bônus mais fortes de HP, SAN e PEs em 3 trilhas de build distintas.",
     "nos": [
       {
-        "id": "orf_no_1",
+        "id": "orf_no_0",
         "titulo": "Sobreviver na Marra",
         "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
+        "tipoRamificacao": "restritiva",
+        "limiteNosSecundarios": 3,
         "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [],
@@ -973,30 +1024,169 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Você ignora penalidades por usar ferramentas improvisadas em testes fora de combate."
+          "descricao": "Você ignora penalidades por usar ferramentas improvisadas fora de combate e reduz em 2 o dano sofrido por quedas ou armadilhas comuns."
         }
       },
       {
-        "id": "orf_no_2",
-        "titulo": "Olhos nas Costas",
+        "id": "orf_a1",
+        "titulo": "Iniciativa",
         "tipoRecompensa": "pericia",
-        "tipoRamificacao": "exclusiva",
+        "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_no_1"
+          "orf_no_0"
         ],
         "_depth": 1,
         "conteudo": {
-          "descricao": "Atenção constante contra emboscadas e aproximações sorrateiras.",
+          "descricao": "Atenção constante contra emboscadas para agir antes no combate.",
           "bonusPericia": {
-            "Iniciativa": 1
+            "Iniciativa": 2
           }
         }
       },
       {
-        "id": "orf_no_3",
+        "id": "orf_a2",
+        "titulo": "+3 PE-F",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_a1"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "pef",
+          "efVal": 3,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "orf_a3",
+        "titulo": "Estilo de Rua",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "exclusiva",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_a2"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Escolha sua especialidade na rua: Sombra e Emboscada ou Evasão e Fuga."
+        }
+      },
+      {
+        "id": "orf_a4a",
+        "titulo": "Furtividade",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_a3"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "descricao": "Mover-se sem ser notado em becos, multidões e mata.",
+          "bonusPericia": {
+            "Furtividade": 2
+          }
+        }
+      },
+      {
+        "id": "orf_a5a",
+        "titulo": "Golpe Sujo",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_a4a"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 1,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 1,
+          "critMod": 0,
+          "descricao": "Gasta 1 PE-F ao atacar (+1 no teste). Se acertar, o alvo fica Distraído (-3 em reações e -2 em percepção) até o próximo turno."
+        }
+      },
+      {
+        "id": "orf_a6a",
+        "titulo": "Saque Oculto",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_a5a"
+        ],
+        "_depth": 6,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Reduz em 2 pontos o custo de Iniciativa para sacar armas Leves sem gastar ação (custa -1 na Iniciativa)."
+        }
+      },
+      {
+        "id": "orf_a7a",
+        "titulo": "Têmpera da Sombra",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 4,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_a6a"
+        ],
+        "_depth": 7,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "destreza",
+            "val": 1,
+            "efeito": "+1 DES"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Furtividade",
+            "periciaVal": 2,
+            "efeito": "+2 Furtividade"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Ápice do caminho furtivo (+1 DES, ou +2 Furtividade se já estiver no teto)."
+        }
+      },
+      {
+        "id": "orf_a4b",
         "titulo": "Reflexo",
         "tipoRecompensa": "pericia",
         "tipoRamificacao": "livre",
@@ -1004,9 +1194,9 @@ export const ARVORES_PADRAO = [
         "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_no_2"
+          "orf_a3"
         ],
-        "_depth": 2,
+        "_depth": 4,
         "conteudo": {
           "descricao": "Esquiva rápida treinada para sair da trajetória de golpes.",
           "bonusPericia": {
@@ -1015,29 +1205,7 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "orf_no_4",
-        "titulo": "+2 PE-F",
-        "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 1,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "orf_no_3"
-        ],
-        "_depth": 3,
-        "conteudo": {
-          "cat": "passivo",
-          "f": 0,
-          "m": 0,
-          "efTipo": "pef",
-          "efVal": 2,
-          "critMod": 0,
-          "descricao": ""
-        }
-      },
-      {
-        "id": "orf_no_5",
+        "id": "orf_a5b",
         "titulo": "Escorregadio",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
@@ -1045,9 +1213,9 @@ export const ARVORES_PADRAO = [
         "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_no_4"
+          "orf_a4b"
         ],
-        "_depth": 4,
+        "_depth": 5,
         "conteudo": {
           "cat": "ativo",
           "f": 1,
@@ -1059,48 +1227,7 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "orf_no_6",
-        "titulo": "Furtividade",
-        "tipoRecompensa": "pericia",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 1,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "orf_no_2"
-        ],
-        "_depth": 2,
-        "conteudo": {
-          "descricao": "Mover-se sem chamar atenção em becos, multidões e mata.",
-          "bonusPericia": {
-            "Furtividade": 2
-          }
-        }
-      },
-      {
-        "id": "orf_no_7",
-        "titulo": "+3 HP",
-        "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 2,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "orf_no_6"
-        ],
-        "_depth": 3,
-        "conteudo": {
-          "cat": "passivo",
-          "f": 0,
-          "m": 0,
-          "efTipo": "hp",
-          "efVal": 3,
-          "critMod": 0,
-          "descricao": ""
-        }
-      },
-      {
-        "id": "orf_no_8",
+        "id": "orf_a6b",
         "titulo": "Recuo Instintivo",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
@@ -1108,9 +1235,9 @@ export const ARVORES_PADRAO = [
         "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_no_7"
+          "orf_a5b"
         ],
-        "_depth": 4,
+        "_depth": 6,
         "conteudo": {
           "cat": "reativo",
           "f": 1,
@@ -1118,81 +1245,257 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Reação Básica ao ser cercado por 2 ou mais inimigos: gasta 1 PE-F para se mover metade do seu deslocamento antes de completar 1 turno Engajado."
+          "descricao": "Reação Básica ao ser cercado por 2 ou mais inimigos: gasta 1 PE-F para se mover metade do deslocamento antes de completar 1 turno Engajado."
         }
       },
       {
-        "id": "orf_no_9",
-        "titulo": "Malandragem",
-        "tipoRecompensa": "pericia",
-        "tipoRamificacao": "restritiva",
-        "limiteNosSecundarios": 2,
-        "custoPontos": 1,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "orf_no_1"
-        ],
-        "_depth": 1,
-        "conteudo": {
-          "descricao": "Lábia e improvisação aprendidas para sair de apuros.",
-          "bonusPericia": {
-            "Enganação": 1
-          }
-        }
-      },
-      {
-        "id": "orf_no_10",
-        "titulo": "Improviso",
-        "tipoRecompensa": "pericia",
+        "id": "orf_a7b",
+        "titulo": "Olho Vivo",
+        "tipoRecompensa": "atributo",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
-        "custoPontos": 1,
+        "custoPontos": 4,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_no_9"
+          "orf_a6b"
         ],
-        "_depth": 2,
-        "conteudo": {
-          "descricao": "Soluções rápidas e gambiarras úteis sem ferramenta apropriada.",
-          "bonusPericia": {
-            "Improviso": 2
+        "_depth": 7,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "percepcao",
+            "val": 1,
+            "efeito": "+1 PER"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Reflexo",
+            "periciaVal": 2,
+            "efeito": "+2 Reflexo"
           }
+        ],
+        "conteudo": {
+          "descricao": "Ápice do reflexo evasivo (+1 PER, ou +2 Reflexo se já estiver no teto)."
         }
       },
       {
-        "id": "orf_no_11",
-        "titulo": "+2 PE-M",
+        "id": "orf_b1",
+        "titulo": "+5 HP",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_no_10"
+          "orf_no_0"
+        ],
+        "_depth": 1,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "hp",
+          "efVal": 5,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "orf_b2",
+        "titulo": "Tenacidade",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_b1"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "descricao": "Resistência física aprendida na escassez e no relento.",
+          "bonusPericia": {
+            "Tenacidade": 2
+          }
+        }
+      },
+      {
+        "id": "orf_b3",
+        "titulo": "+3 PE-F",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "exclusiva",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_b2"
         ],
         "_depth": 3,
         "conteudo": {
           "cat": "passivo",
           "f": 0,
           "m": 0,
-          "efTipo": "pem",
-          "efVal": 2,
+          "efTipo": "pef",
+          "efVal": 3,
           "critMod": 0,
-          "descricao": ""
+          "descricao": "Escolha entre suportar castigo físico (Casca Grossa) ou dominar os ermos (Andarilho)."
         }
       },
       {
-        "id": "orf_no_12",
-        "titulo": "Saque Oculto",
+        "id": "orf_b4a",
+        "titulo": "+6 HP",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_no_11"
+          "orf_b3"
         ],
         "_depth": 4,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "hp",
+          "efVal": 6,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "orf_b5a",
+        "titulo": "Defesa",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_b4a"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "descricao": "Postura firme para aparar ou segurar impactos pesados.",
+          "bonusPericia": {
+            "Defesa": 2
+          }
+        }
+      },
+      {
+        "id": "orf_b6a",
+        "titulo": "+4 HP",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_b5a"
+        ],
+        "_depth": 6,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "hp",
+          "efVal": 4,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "orf_b7a",
+        "titulo": "Corpo Inquebrável",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 4,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_b6a"
+        ],
+        "_depth": 7,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "vigor",
+            "val": 1,
+            "efeito": "+1 VIG"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "habilidade",
+            "efeito": "+6 HP",
+            "habilidade": {
+              "nome": "+6 HP",
+              "cat": "passivo",
+              "f": 0,
+              "m": 0,
+              "efTipo": "hp",
+              "efVal": 6,
+              "critMod": 0,
+              "descricao": ""
+            }
+          }
+        ],
+        "conteudo": {
+          "descricao": "Ápice da resistência do órfão (+1 VIG, ou +6 HP se já estiver no teto)."
+        }
+      },
+      {
+        "id": "orf_b4b",
+        "titulo": "Sobrevivência",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_b3"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "descricao": "Encontrar água, abrigo e orientação longe da cidade.",
+          "bonusPericia": {
+            "Sobrevivência": 2
+          }
+        }
+      },
+      {
+        "id": "orf_b5b",
+        "titulo": "Atletismo",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_b4b"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "descricao": "Esforço corporal em escaladas, corridas e travessias.",
+          "bonusPericia": {
+            "Atletismo": 2
+          }
+        }
+      },
+      {
+        "id": "orf_b6b",
+        "titulo": "Descanso em Qualquer Canto",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_b5b"
+        ],
+        "_depth": 6,
         "conteudo": {
           "cat": "passivo",
           "f": 0,
@@ -1200,49 +1503,144 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Reduz em 2 pontos o custo de Iniciativa para sacar armas Leves sem gastar ação (passa de -3 para -1)."
+          "descricao": "Em Pausa Curta sem ração, recupera +1 PE-F adicional; em Descanso Longo inóspito, recupera +1 SAN adicional."
         }
       },
       {
-        "id": "orf_no_13",
-        "titulo": "Intuição",
+        "id": "orf_b7b",
+        "titulo": "Força dos Ermos",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 4,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_b6b"
+        ],
+        "_depth": 7,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "potencia",
+            "val": 1,
+            "efeito": "+1 POT"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Sobrevivência",
+            "periciaVal": 2,
+            "efeito": "+2 Sobrevivência"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Ápice do vigor selvagem (+1 POT, ou +2 Sobrevivência se já estiver no teto)."
+        }
+      },
+      {
+        "id": "orf_c1",
+        "titulo": "+4 SAN",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_no_0"
+        ],
+        "_depth": 1,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "san",
+          "efVal": 4,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "orf_c2",
+        "titulo": "Enganação",
         "tipoRecompensa": "pericia",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_no_9"
+          "orf_c1"
         ],
         "_depth": 2,
         "conteudo": {
-          "descricao": "Ler intenções ocultas, mentiras e ameaças antes do ataque.",
+          "descricao": "Disfarçar intenções e inventar histórias convincentes sob pressão.",
+          "bonusPericia": {
+            "Enganação": 2
+          }
+        }
+      },
+      {
+        "id": "orf_c3",
+        "titulo": "+3 PE-M",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "exclusiva",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_c2"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "pem",
+          "efVal": 3,
+          "critMod": 0,
+          "descricao": "Escolha seu foco mental: Astúcia & Improviso ou Lucidez & Firmeza."
+        }
+      },
+      {
+        "id": "orf_c4a",
+        "titulo": "Improviso",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_c3"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "descricao": "Soluções rápidas e gambiarras úteis sem ferramenta adequada.",
+          "bonusPericia": {
+            "Improviso": 2
+          }
+        }
+      },
+      {
+        "id": "orf_c5a",
+        "titulo": "Intuição",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_c4a"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "descricao": "Ler intenções ocultas, mentiras e ameaças.",
           "bonusPericia": {
             "Intuição": 2
           }
         }
       },
       {
-        "id": "orf_no_14",
-        "titulo": "Encontrar",
-        "tipoRecompensa": "pericia",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 1,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "orf_no_13"
-        ],
-        "_depth": 3,
-        "conteudo": {
-          "descricao": "Perceber rotas de fuga, passagens discretas e detalhes do ambiente.",
-          "bonusPericia": {
-            "Encontrar": 1
-          }
-        }
-      },
-      {
-        "id": "orf_no_15",
+        "id": "orf_c6a",
         "titulo": "Olho Clínico",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
@@ -1250,9 +1648,9 @@ export const ARVORES_PADRAO = [
         "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_no_14"
+          "orf_c5a"
         ],
-        "_depth": 4,
+        "_depth": 6,
         "conteudo": {
           "cat": "ativo",
           "f": 0,
@@ -1264,117 +1662,138 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "orf_no_16",
-        "titulo": "Tenacidade",
+        "id": "orf_c7a",
+        "titulo": "Presença de Sobrevivente",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 4,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_c6a"
+        ],
+        "_depth": 7,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "autoridade",
+            "val": 1,
+            "efeito": "+1 AUT"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Enganação",
+            "periciaVal": 2,
+            "efeito": "+2 Enganação"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Ápice da malandragem (+1 AUT, ou +2 Enganação se já estiver no teto)."
+        }
+      },
+      {
+        "id": "orf_c4b",
+        "titulo": "Vontade",
         "tipoRecompensa": "pericia",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_no_1"
+          "orf_c3"
         ],
-        "_depth": 1,
+        "_depth": 4,
         "conteudo": {
-          "descricao": "Resistência física aprendida na escassez e no relento.",
+          "descricao": "Firmeza para resistir a pânico e pressão psicológica.",
           "bonusPericia": {
-            "Tenacidade": 2
+            "Vontade": 2
           }
         }
       },
       {
-        "id": "orf_no_17",
-        "titulo": "+3 HP",
+        "id": "orf_c5b",
+        "titulo": "+5 SAN",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_no_16"
+          "orf_c4b"
         ],
-        "_depth": 2,
+        "_depth": 5,
         "conteudo": {
           "cat": "passivo",
           "f": 0,
           "m": 0,
-          "efTipo": "hp",
+          "efTipo": "san",
+          "efVal": 5,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "orf_c6b",
+        "titulo": "+3 PE-M",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_c5b"
+        ],
+        "_depth": 6,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "pem",
           "efVal": 3,
           "critMod": 0,
           "descricao": ""
         }
       },
       {
-        "id": "orf_no_18",
-        "titulo": "Sobrevivência",
-        "tipoRecompensa": "pericia",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 1,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "orf_no_17"
-        ],
-        "_depth": 3,
-        "conteudo": {
-          "descricao": "Encontrar água, abrigo e orientação longe da cidade.",
-          "bonusPericia": {
-            "Sobrevivência": 2
-          }
-        }
-      },
-      {
-        "id": "orf_no_19",
-        "titulo": "+2 SAN",
-        "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 1,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "orf_no_18"
-        ],
-        "_depth": 4,
-        "conteudo": {
-          "cat": "passivo",
-          "f": 0,
-          "m": 0,
-          "efTipo": "san",
-          "efVal": 2,
-          "critMod": 0,
-          "descricao": ""
-        }
-      },
-      {
-        "id": "orf_no_20",
-        "titulo": "Têmpera da Rua",
+        "id": "orf_c7b",
+        "titulo": "Mente Endurecida",
         "tipoRecompensa": "atributo",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
-        "custoPontos": 3,
+        "custoPontos": 4,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_no_19"
+          "orf_c6b"
         ],
-        "_depth": 5,
+        "_depth": 7,
         "opcoesAmbiguas": [
           {
             "idOpcao": "a",
             "tipo": "atributo",
-            "attr": "destreza",
-            "val": 1,
-            "efeito": "+1 DES"
-          },
-          {
-            "idOpcao": "b",
-            "tipo": "atributo",
             "attr": "impeto",
             "val": 1,
             "efeito": "+1 ÍMP"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "habilidade",
+            "efeito": "+5 SAN",
+            "habilidade": {
+              "nome": "+5 SAN",
+              "cat": "passivo",
+              "f": 0,
+              "m": 0,
+              "efTipo": "san",
+              "efVal": 5,
+              "critMod": 0,
+              "descricao": ""
+            }
           }
         ],
         "conteudo": {
-          "descricao": "Escolha entre agilidade corporal (+1 DES) ou garra instintiva (+1 ÍMP)."
+          "descricao": "Ápice da estabilidade mental (+1 ÍMP, ou +5 SAN se já estiver no teto)."
         }
       }
     ]
