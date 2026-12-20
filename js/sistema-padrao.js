@@ -336,26 +336,26 @@ export const ARVORES_PADRAO = [
     "raizAssociada": "Padrão",
     "isPadrao": true,
     "isEstigma": false,
-    "descricao": "Árvore padrão acessível a todos os personagens. Três pilares distintos de evolução (Corpo, Agilidade/Tática e Mente) com escolhas exclusivas e restritivas para definir o estilo da build.",
+    "descricao": "Árvore padrão acessível a todos os personagens. Cinco pilares distintos de evolução (Corpo, Agilidade/Tática, Mente/Foco, Social/Amparo e Campo/Ofício) com restrição rígida para valorizar escolhas de build dentro e fora de combate.",
     "nos": [
       {
         "id": "pad_no_0",
         "titulo": "Esquiva Garantida",
         "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
+        "tipoRamificacao": "restritiva",
+        "limiteNosSecundarios": 3,
         "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [],
         "_depth": 0,
         "conteudo": {
+          "descricao": "1 vez por cena, ao ser alvo de um ataque, você pode gastar 3 PE-F para realizar uma Esquiva garantida (anula 100% do dano sem precisar rolar).",
           "cat": "reativo",
           "f": 3,
           "m": 0,
           "efTipo": "nenhum",
           "efVal": 0,
-          "critMod": 0,
-          "descricao": "1 vez por cena, ao ser alvo de um ataque, você pode gastar 3 PE-F para realizar uma Esquiva garantida (anula 100% do dano sem precisar rolar)."
+          "critMod": 0
         }
       },
       {
@@ -401,7 +401,7 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "pad_1a_1",
-        "titulo": "+4 HP",
+        "titulo": "+2 PE-F",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -412,13 +412,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 3,
         "conteudo": {
+          "descricao": "",
           "cat": "passivo",
           "f": 0,
           "m": 0,
-          "efTipo": "hp",
-          "efVal": 4,
-          "critMod": 0,
-          "descricao": ""
+          "efTipo": "pef",
+          "efVal": 2,
+          "critMod": 0
         }
       },
       {
@@ -434,13 +434,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 4,
         "conteudo": {
+          "descricao": "",
           "cat": "passivo",
           "f": 0,
           "m": 0,
           "efTipo": "hp",
           "efVal": 5,
-          "critMod": 0,
-          "descricao": ""
+          "critMod": 0
         }
       },
       {
@@ -507,7 +507,7 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "pad_1b_1",
-        "titulo": "+2 PE-F",
+        "titulo": "+3 HP",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -518,18 +518,18 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 3,
         "conteudo": {
+          "descricao": "",
           "cat": "passivo",
           "f": 0,
           "m": 0,
-          "efTipo": "pef",
-          "efVal": 2,
-          "critMod": 0,
-          "descricao": ""
+          "efTipo": "hp",
+          "efVal": 3,
+          "critMod": 0
         }
       },
       {
         "id": "pad_1b_2",
-        "titulo": "+3 PE-F",
+        "titulo": "+4 PE-F",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -540,13 +540,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 4,
         "conteudo": {
+          "descricao": "",
           "cat": "passivo",
           "f": 0,
           "m": 0,
           "efTipo": "pef",
-          "efVal": 3,
-          "critMod": 0,
-          "descricao": ""
+          "efVal": 4,
+          "critMod": 0
         }
       },
       {
@@ -562,13 +562,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 5,
         "conteudo": {
+          "descricao": "Gasta 1 Ação Simples e 2 PE-F: até o início do seu próximo turno, recebe +3 em testes de Bloqueio e não pode ser empurrado ou derrubado.",
           "cat": "ativo",
           "f": 2,
           "m": 0,
           "efTipo": "nenhum",
           "efVal": 0,
-          "critMod": 0,
-          "descricao": "1 vez por cena, gasta 1 Ação Simples e 2 PE-F: até o início do seu próximo turno, recebe +2 em testes de Bloqueio e não pode ser empurrado ou derrubado."
+          "critMod": 0
         }
       },
       {
@@ -629,8 +629,8 @@ export const ARVORES_PADRAO = [
         "id": "pad_2_1",
         "titulo": "Passo Ligeiro",
         "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "restritiva",
-        "limiteNosSecundarios": 2,
+        "tipoRamificacao": "exclusiva",
+        "limiteNosSecundarios": 1,
         "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
@@ -638,13 +638,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 2,
         "conteudo": {
+          "descricao": "Ao gastar 1 PE-F no início do seu turno, você recebe +1,5m (1 quadrado) de deslocamento até o fim da rodada.",
           "cat": "ativo",
           "f": 1,
           "m": 0,
           "efTipo": "nenhum",
           "efVal": 0,
-          "critMod": 0,
-          "descricao": "Ao gastar 1 PE-F no início do seu turno, você recebe +1,5m (1 quadrado) de deslocamento até o fim da rodada."
+          "critMod": 0
         }
       },
       {
@@ -662,7 +662,7 @@ export const ARVORES_PADRAO = [
         "conteudo": {
           "descricao": "Agilidade corporal para desviar de golpes e perigos imediatos.",
           "bonusPericia": {
-            "Reflexo": 2
+            "Reflexo": 1
           }
         }
       },
@@ -932,13 +932,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 5,
         "conteudo": {
+          "descricao": "1 vez por cena, ao falhar em um teste de Vontade gasta 2 PE-M para rolar o teste novamente.",
           "cat": "reativo",
           "f": 0,
           "m": 2,
           "efTipo": "nenhum",
           "efVal": 0,
-          "critMod": 0,
-          "descricao": "1 vez por cena, ao falhar em um teste de Vontade para evitar Abalado ou Pânico, gasta 2 PE-M para rolar 1d20 novamente."
+          "critMod": 0
         }
       },
       {
@@ -1027,13 +1027,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 5,
         "conteudo": {
+          "descricao": "1 vez por cena, gasta 1 Ação Simples e 3 PE-M para analisar 1 inimigo visível em alcance médio e ganhar +2 em testes de Luta (corpo a corpo) ou Tática contra ele até o fim do turno.",
           "cat": "ativo",
           "f": 0,
-          "m": 2,
+          "m": 3,
           "efTipo": "teste",
           "efVal": 2,
-          "critMod": 0,
-          "descricao": "1 vez por cena, gasta 1 Ação Simples e 2 PE-M para analisar 1 inimigo visível em alcance médio e ganhar +2 no próximo ataque contra ele."
+          "critMod": 0
         }
       },
       {
@@ -1066,6 +1066,459 @@ export const ARVORES_PADRAO = [
         ],
         "conteudo": {
           "descricao": "Ápice do discernimento e preparo (+1 ERU, ou +2 Encontrar se já estiver no teto)."
+        }
+      },
+      {
+        "id": "pad_4_0",
+        "titulo": "+2 PE-M",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_no_0"
+        ],
+        "_depth": 1,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "pem",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "pad_4_1",
+        "titulo": "Persuasão",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "exclusiva",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_4_0"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "descricao": "Lábia, negociação e construção de acordos em cenas sociais.",
+          "bonusPericia": {
+            "Persuasão": 2
+          }
+        }
+      },
+      {
+        "id": "pad_4a_1",
+        "titulo": "Intuição",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_4_1"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "descricao": "Leitura emocional para perceber intenções ocultas, hesitações e mentiras.",
+          "bonusPericia": {
+            "Intuição": 2
+          }
+        }
+      },
+      {
+        "id": "pad_4a_2",
+        "titulo": "+4 SAN",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_4a_1"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "san",
+          "efVal": 4,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "pad_4a_3",
+        "titulo": "Voz de Amparo",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_4a_2"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 0,
+          "m": 2,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Durante Interlúdio ou Descanso, gasta 2 PE-M ao realizar Apoio Moral em um aliado para somar +2 ao teste (Autoridade + Percepção) e restaurar +1 SAN adicional."
+        }
+      },
+      {
+        "id": "pad_4a_4",
+        "titulo": "Despertar da Autoridade",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 5,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_4a_3"
+        ],
+        "_depth": 6,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "autoridade",
+            "val": 1,
+            "efeito": "+1 AUT"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Intuição",
+            "periciaVal": 2,
+            "efeito": "+2 Intuição"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Ápice da presença e amparo (+1 AUT, ou +2 Intuição se já estiver no teto)."
+        }
+      },
+      {
+        "id": "pad_4b_1",
+        "titulo": "Intimidação",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_4_1"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "descricao": "Imposição moral para coagir, dissuadir ou extrair confissões.",
+          "bonusPericia": {
+            "Intimidação": 2
+          }
+        }
+      },
+      {
+        "id": "pad_4b_2",
+        "titulo": "Enganação",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_4b_1"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "descricao": "Disfarçar intenções, blefar e sustentar histórias falsas sob pressão.",
+          "bonusPericia": {
+            "Enganação": 2
+          }
+        }
+      },
+      {
+        "id": "pad_4b_3",
+        "titulo": "Leitura de Salão",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_4b_2"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 0,
+          "m": 2,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "1 vez por cena social, gasta 2 PE-M para receber +2 em um teste de Persuasão, Enganação ou Intimidação contra um interlocutor."
+        }
+      },
+      {
+        "id": "pad_4b_4",
+        "titulo": "Presença Imponente",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 5,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_4b_3"
+        ],
+        "_depth": 6,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "autoridade",
+            "val": 1,
+            "efeito": "+1 AUT"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Persuasão",
+            "periciaVal": 2,
+            "efeito": "+2 Persuasão"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Ápice do comando e influência (+1 AUT, ou +2 Persuasão se já estiver no teto)."
+        }
+      },
+      {
+        "id": "pad_5_0",
+        "titulo": "+2 PE-F",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_no_0"
+        ],
+        "_depth": 1,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "pef",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "pad_5_1",
+        "titulo": "Improviso",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "exclusiva",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_5_0"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "descricao": "Desenvoltura para improvisar soluções práticas e contornar imprevistos fora de combate.",
+          "bonusPericia": {
+            "Improviso": 2
+          }
+        }
+      },
+      {
+        "id": "pad_5a_1",
+        "titulo": "Sobrevivência",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_5_1"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "descricao": "Orientação, rastreio, abrigo e gestão de recursos em viagem e nos ermos.",
+          "bonusPericia": {
+            "Sobrevivência": 2
+          }
+        }
+      },
+      {
+        "id": "pad_5a_2",
+        "titulo": "Furtividade",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_5a_1"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "descricao": "Mover-se em silêncio e aproveitar sombras ou terreno para evitar detecção.",
+          "bonusPericia": {
+            "Furtividade": 2
+          }
+        }
+      },
+      {
+        "id": "pad_5a_3",
+        "titulo": "Mochila Equilibrada",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_5a_2"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Distribuição prática de peso: sua capacidade de carga aumenta em +1 item Médio antes de entrar em Sobrecarga."
+        }
+      },
+      {
+        "id": "pad_5a_4",
+        "titulo": "Faro de Explorador",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 5,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_5a_3"
+        ],
+        "_depth": 6,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "percepcao",
+            "val": 1,
+            "efeito": "+1 PER"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Sobrevivência",
+            "periciaVal": 2,
+            "efeito": "+2 Sobrevivência"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Ápice da travessia e vigilância (+1 PER, ou +2 Sobrevivência se já estiver no teto)."
+        }
+      },
+      {
+        "id": "pad_5b_1",
+        "titulo": "Investigação",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_5_1"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "descricao": "Examinar pistas, decifrar vestígios e conectar informações da cena.",
+          "bonusPericia": {
+            "Investigação": 2
+          }
+        }
+      },
+      {
+        "id": "pad_5b_2",
+        "titulo": "Medicina",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_5b_1"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "descricao": "Noções práticas de primeiros socorros, sutura e estabilização de feridos.",
+          "bonusPericia": {
+            "Medicina": 2
+          }
+        }
+      },
+      {
+        "id": "pad_5b_3",
+        "titulo": "Primeiros Socorros Firmes",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_5b_2"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Você recebe +2 em testes de Medicina (Erudição + Destreza + Medicina) para Estabilizar aliado Morrendo ou aplicar Primeiros Socorros."
+        }
+      },
+      {
+        "id": "pad_5b_4",
+        "titulo": "Mente Metódica",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 5,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_5b_3"
+        ],
+        "_depth": 6,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "erudicao",
+            "val": 1,
+            "efeito": "+1 ERU"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Investigação",
+            "periciaVal": 2,
+            "efeito": "+2 Investigação"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Ápice da análise e socorros (+1 ERU, ou +2 Investigação se já estiver no teto)."
         }
       }
     ]

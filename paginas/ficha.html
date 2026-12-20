@@ -2163,7 +2163,8 @@
     /* ============================================================ */
     function construirLayoutBlocosInventario() {
       const vig = computado.attr.vigor || 0;
-      const cap = { pesado: vig, medio: vig + 1, leve: vig + 2, miudeza: 10 };
+      const bonusMedioArv = (computado.habilidades || []).some(h => /mochila equilibrada/i.test(h.nome || '')) ? 1 : 0;
+      const cap = { pesado: vig, medio: vig + 1 + bonusMedioArv, leve: vig + 2, miudeza: 10 };
       const inv = fichaDoc.inventario || [];
 
       const blocosBase = {
