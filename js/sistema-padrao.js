@@ -4,7 +4,7 @@
 export const REGRAS_PADRAO = {
   pontosAtributoIniciais: 5,
   estagioInicial: 1,
-  estagioMaturidadeVocacao: 2,
+  estagioMaturidadeVocacao: 3,
   tetosPorEstagio: { 1: 2, 2: 3, 3: 4, 4: 5 },
   pontosEvolucaoIniciais: 0,
   slotsRaizExtraCriacao: 0,
@@ -38,8 +38,8 @@ export const CONDICOES_FAMILIARES_PADRAO = {
   orfao: {
     id: 'orfao',
     nome: 'Órfão / Autodidata',
-    subtitulo: 'Sem ofício familiar (+2 Passatempos & Árvore Própria)',
-    descricao: 'Aprendeu a sobreviver na marra: concede +1 Ponto de Atributo inicial, +2 Passatempos livres e acesso à Árvore do Órfão.'
+    subtitulo: 'Sem ofício familiar (+1 Passatempo & Árvore Própria)',
+    descricao: 'Aprendeu a sobreviver na marra: concede +1 Ponto de Atributo inicial, +1 Passatempo extra e acesso à Árvore do Órfão.'
   }
 };
 
@@ -52,7 +52,7 @@ export const CATEGORIAS_ARVORE = {
 
 export const PERICIAS_LIVRO = [
   'Sobrevivência', 'Furtividade', 'Encontrar', 'Atletismo', 'Tenacidade',
-  'Luta', 'Pontaria', 'Defesa', 'Reflexo',
+  'Luta', 'Pontaria', 'Defesa', 'Reflexo', 'Iniciativa', 'Tática',
   'Investigação', 'Erudição', 'Doutrina', 'Sigilos',
   'Ferramentas', 'Medicina', 'Culinária', 'Improviso',
   'Persuasão', 'Enganação', 'Intimidação', 'Intuição', 'Vontade'
@@ -190,14 +190,14 @@ export const ITENS_PADRAO = [
   },
   {
     id: 'livro_arma_lanca', nome: 'Lança', categoria: 'arma', peso: 'medio',
-    dano: '1d8', criticoMargem: 19, criticoMult: 3, criticoExtra: '', ga: 2, gd: 2, armaDefensiva: false, alcance: 'Curto / Médio',
-    descricao: 'Haste longa com ponta perfurante; ataca a curta ou média distância.'
+    dano: '1d8', criticoMargem: 19, criticoMult: 3, criticoExtra: '', ga: 2, gd: 2, armaDefensiva: false, alcance: 'Haste (3m) / Arremesso Curto',
+    descricao: 'Arma de haste (3m / 2 ▢): mantém 1 inimigo contido à distância; sofre -3 se o alvo colar em 1,5m. Pode ser arremessada à mão (soma POT).'
   },
 
   // ARMAS BRANCAS PESADAS (GA 3 / GD 3)
   {
     id: 'livro_arma_espada_longa', nome: 'Espada Longa', categoria: 'arma', peso: 'pesado',
-    dano: '1d12', criticoMargem: 18, criticoMult: 2, criticoExtra: '', ga: 3, gd: 4, armaDefensiva: true, alcance: 'Curto',
+    dano: '1d12', criticoMargem: 18, criticoMult: 2, criticoExtra: '', ga: 3, gd: 3, armaDefensiva: false, alcance: 'Curto',
     descricao: 'Montante longo de fio mortal e ampla margem de crítico (18-20).'
   },
   {
@@ -207,8 +207,8 @@ export const ITENS_PADRAO = [
   },
   {
     id: 'livro_arma_foice_grande', nome: 'Foice Grande', categoria: 'arma', peso: 'pesado',
-    dano: '2d6', criticoMargem: 19, criticoMult: 2, criticoExtra: '', ga: 3, gd: 3, armaDefensiva: false, alcance: 'Curto',
-    descricao: 'Lâmina curva de haste longa com varredura ampla e cortes profundos.'
+    dano: '2d6', criticoMargem: 19, criticoMult: 2, criticoExtra: '', ga: 3, gd: 3, armaDefensiva: false, alcance: 'Haste (3m)',
+    descricao: 'Arma de haste (3m / 2 ▢) com varredura ampla: mantém 1 inimigo contido a 3m; sofre -3 se o alvo colar em 1,5m.'
   },
   {
     id: 'livro_arma_maca_giratoria', nome: 'Maça Giratória', categoria: 'arma', peso: 'pesado',
@@ -231,40 +231,40 @@ export const ITENS_PADRAO = [
     descricao: 'Lâmina colossal de duas mãos. Requisito obrigatório: Potência 3 ou maior.'
   },
 
-  // ARMAS À DISTÂNCIA & PÓLVORA PRIMITIVA
+  // ARMAS À DISTÂNCIA & PÓLVORA PRIMITIVA (Não somam POT no dano; ataques rápidos à distância)
   {
     id: 'livro_arma_estilingue', nome: 'Estilingue', categoria: 'arma', peso: 'miudeza',
-    dano: '1d4', criticoMargem: 20, criticoMult: 2, criticoExtra: '', ga: 0, gd: 0, armaDefensiva: false, alcance: 'Médio',
+    dano: '1d4', criticoMargem: 20, criticoMult: 2, criticoExtra: '', ga: 0, gd: 0, armaDefensiva: false, somaPot: false, ataqueRapidoDistancia: true, alcance: 'Médio',
     descricao: 'Forquilha elástica discreta para disparos rápidos com pedras ou esferas.'
   },
   {
     id: 'livro_arma_arco_curto', nome: 'Arco Curto', categoria: 'arma', peso: 'leve',
-    dano: '1d6', criticoMargem: 20, criticoMult: 3, criticoExtra: '', ga: 1, gd: 0, armaDefensiva: false, alcance: 'Médio',
+    dano: '1d6', criticoMargem: 20, criticoMult: 3, criticoExtra: '', ga: 1, gd: 0, armaDefensiva: false, somaPot: false, ataqueRapidoDistancia: true, alcance: 'Médio',
     descricao: 'Arco ágil de caça, ideal para emboscadas e disparos em movimento.'
   },
   {
     id: 'livro_arma_arco_longo', nome: 'Arco Longo', categoria: 'arma', peso: 'medio',
-    dano: '1d8', criticoMargem: 19, criticoMult: 3, criticoExtra: '', ga: 2, gd: 0, armaDefensiva: false, alcance: 'Longo',
+    dano: '1d8', criticoMargem: 19, criticoMult: 3, criticoExtra: '', ga: 2, gd: 0, armaDefensiva: false, somaPot: false, ataqueRapidoDistancia: true, alcance: 'Longo',
     descricao: 'Arco alto de grande tensão e alcance extremo.'
   },
   {
     id: 'livro_arma_besta_leve', nome: 'Besta Leve', categoria: 'arma', peso: 'medio',
-    dano: '1d8', criticoMargem: 19, criticoMult: 2, criticoExtra: '', ga: 2, gd: 0, armaDefensiva: false, alcance: 'Médio',
+    dano: '1d8', criticoMargem: 19, criticoMult: 2, criticoExtra: '', ga: 2, gd: 0, armaDefensiva: false, somaPot: false, ataqueRapidoDistancia: true, alcance: 'Médio',
     descricao: 'Besta mecânica de virotes rápidos; exige 1 ação de movimento para recarregar.'
   },
   {
     id: 'livro_arma_besta_pesada', nome: 'Besta Pesada', categoria: 'arma', peso: 'pesado',
-    dano: '1d12', criticoMargem: 19, criticoMult: 2, criticoExtra: '', ga: 3, gd: 0, armaDefensiva: false, alcance: 'Longo',
+    dano: '1d12', criticoMargem: 19, criticoMult: 2, criticoExtra: '', ga: 3, gd: 0, armaDefensiva: false, somaPot: false, ataqueRapidoDistancia: true, alcance: 'Longo',
     descricao: 'Besta de manivela de altíssima perfuração; exige 1 ação padrão para recarregar.'
   },
   {
     id: 'livro_arma_pistola_pederneira', nome: 'Pistola de Pederneira', categoria: 'arma', peso: 'leve',
-    dano: '2d6', criticoMargem: 19, criticoMult: 3, criticoExtra: '', ga: 1, gd: 0, armaDefensiva: false, alcance: 'Curto / Médio',
+    dano: '2d6', criticoMargem: 19, criticoMult: 3, criticoExtra: '', ga: 1, gd: 0, armaDefensiva: false, somaPot: false, ataqueRapidoDistancia: true, alcance: 'Curto / Médio',
     descricao: 'Arma de fogo primitiva de tiro único com pólvora negra. Exige 1 ação padrão para recarregar e emite estrondo alto.'
   },
   {
     id: 'livro_arma_mosquete', nome: 'Mosquete Primitivo', categoria: 'arma', peso: 'pesado',
-    dano: '2d10', criticoMargem: 19, criticoMult: 3, criticoExtra: '', ga: 3, gd: 0, armaDefensiva: false, alcance: 'Longo',
+    dano: '2d10', criticoMargem: 19, criticoMult: 3, criticoExtra: '', ga: 3, gd: 0, armaDefensiva: false, somaPot: false, ataqueRapidoDistancia: true, alcance: 'Longo',
     descricao: 'Cano longo de pólvora negra e pederneira com poder devastador. Exige 1 ação completa para recarregar.'
   },
 
@@ -281,7 +281,7 @@ export const ITENS_PADRAO = [
   },
   {
     id: 'livro_armadura_pesada', nome: 'Armadura Pesada', categoria: 'armadura', peso: 'pesado',
-    rd: 6, penalidadeDesl: -2,
+    rd: 6, penalidadeDesl: -2, penalidadeDes: -2,
     descricao: 'Cota de malha pesada ou placas de aço. Impõe -2m no Deslocamento e -2 em rolagens com Destreza.'
   },
   {
@@ -329,3 +329,24 @@ export const ITENS_PADRAO = [
 ];
 
 export const ARVORES_PADRAO = [];
+
+export function armaUsaPotencia(eq) {
+  if (!eq) return true;
+  if (typeof eq.somaPot === 'boolean') return eq.somaPot;
+  const nome = String(eq.nome || '').toLowerCase();
+  return !/\b(arco|besta|pistola|mosquete|bacamarte|estilingue|espingarda|rifle|revólver|revolver|trabuco)\b/.test(nome);
+}
+
+export function rolarFormulaDados(formula) {
+  const s = String(formula || '').trim();
+  if (!s || s === '0') return { total: 0, dados: [], texto: '' };
+  const m = s.match(/^[+]?(\d+)d(\d+)([+-]\d+)?$/i);
+  if (m) {
+    const qtd = parseInt(m[1]), faces = parseInt(m[2]), b = parseInt(m[3] || 0);
+    const dados = Array.from({ length: qtd }, () => 1 + Math.floor(Math.random() * faces));
+    return { total: dados.reduce((a, x) => a + x, 0) + b, dados, texto: `${qtd}d${faces}${b ? (b > 0 ? `+${b}` : b) : ''}[${dados.join(',')}]` };
+  }
+  const num = parseInt(s);
+  if (!isNaN(num)) return { total: num, dados: [], texto: `${num > 0 ? '+' : ''}${num}` };
+  return { total: 0, dados: [], texto: '' };
+}

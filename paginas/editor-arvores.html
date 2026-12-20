@@ -509,7 +509,7 @@
 
   <script type="module">
     import {
-      auth, db, onAuthStateChanged,
+      auth, db, onAuthStateChanged, escHtml,
       doc, getDoc, updateDoc, addDoc, collection, serverTimestamp
     } from '../js/firebase-config.js';
 
@@ -656,7 +656,7 @@
     };
 
     document.getElementById('btn-salvar-mesa').onclick = async () => {
-      if (!mesaId) return;
+      if (!mesaId || !usuarioAtual || mesaDados?.mestreId !== usuarioAtual.uid) return alert("Apenas o Mestre da mesa pode salvar árvores.");
       const btn = document.getElementById('btn-salvar-mesa');
       btn.disabled = true;
       btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Salvando...';
@@ -685,6 +685,7 @@
 
     document.getElementById('btn-publicar-arvore-mod').onclick = async () => {
       if (!usuarioAtual) return;
+      if (mesaId && mesaDados?.mestreId !== usuarioAtual.uid) return alert("Apenas o Mestre da mesa pode publicar árvores desta mesa.");
       const titulo = prompt("Nome do Mod para publicar esta árvore na Biblioteca:", treeData.nome || "Nova Árvore");
       if (!titulo || !titulo.trim()) return;
 
@@ -711,7 +712,7 @@
     };
 
     document.getElementById('btn-excluir-arvore-mesa').onclick = async () => {
-      if (!mesaId) return;
+      if (!mesaId || !usuarioAtual || mesaDados?.mestreId !== usuarioAtual.uid) return alert("Apenas o Mestre da mesa pode excluir árvores.");
       const existe = (mesaDados?.arvores || []).some(a => a.id === treeData.id);
       if (!existe) return alert("Esta árvore ainda não foi salva na mesa.");
       if (!confirm(`Excluir permanentemente a árvore "${treeData.nome}" desta mesa?`)) return;
@@ -979,19 +980,19 @@
 
           let innerContent = '';
           if (node.tipoRecompensa === 'atributo' || node.tipoRecompensa === 'ambiguo') {
-            const optA = node.opcoesAmbiguas?.[0]?.efeito || 'Opção A';
-            const optB = node.opcoesAmbiguas?.[1]?.efeito || 'Opção B';
+            const optA = escHtml(node.opcoesAmbiguas?.[0]?.efeito || 'Opção A');
+            const optB = escHtml(node.opcoesAmbiguas?.[1]?.efeito || 'Opção B');
             const clsB = node.tipoRecompensa === 'atributo'
               ? 'bg-sky-950/80 border-sky-600/50 text-sky-300'
               : 'bg-amber-950/80 border-amber-600/50 text-amber-300';
-            innerContent = `${costBadge}${singularBadge}${branchIndicator}<div class="text-[11px] font-cinzel font-bold text-stone-200 text-center mb-1 truncate">${node.titulo}</div><div class="grid grid-cols-2 gap-1 text-[9px] font-mono font-bold text-center"><span class="bg-purple-950/80 border border-purple-600/50 text-purple-300 py-0.5 px-1 rounded truncate" title="${optA}">${optA}</span><span class="${clsB} border py-0.5 px-1 rounded truncate" title="${optB}">${optB}</span></div>`;
+            innerContent = `${costBadge}${singularBadge}${branchIndicator}<div class="text-[11px] font-cinzel font-bold text-stone-200 text-center mb-1 truncate">${escHtml(node.titulo)}</div><div class="grid grid-cols-2 gap-1 text-[9px] font-mono font-bold text-center"><span class="bg-purple-950/80 border border-purple-600/50 text-purple-300 py-0.5 px-1 rounded truncate" title="${optA}">${optA}</span><span class="${clsB} border py-0.5 px-1 rounded truncate" title="${optB}">${optB}</span></div>`;
           } else if (node.tipoRecompensa === 'pericia') {
             const entries = Object.entries(node.conteudo?.bonusPericia || {});
-            const periciaTxt = entries.length ? entries.map(([k, v]) => `+${v} ${k}`).join(' · ') : '+1 Perícia';
-            innerContent = `${costBadge}${singularBadge}${branchIndicator}<div class="text-[10px] uppercase font-mono text-sky-400 font-bold truncate">${periciaTxt}</div><div class="text-xs font-cinzel font-bold text-stone-200 truncate">${node.titulo}</div>`;
+            const periciaTxt = entries.length ? entries.map(([k, v]) => `+${v} ${escHtml(k)}`).join(' · ') : '+1 Perícia';
+            innerContent = `${costBadge}${singularBadge}${branchIndicator}<div class="text-[10px] uppercase font-mono text-sky-400 font-bold truncate">${periciaTxt}</div><div class="text-xs font-cinzel font-bold text-stone-200 truncate">${escHtml(node.titulo)}</div>`;
           } else {
             const critTag = (node.conteudo?.critMod && node.conteudo.critMod < 0) ? ` · Crít ${node.conteudo.critMod}` : '';
-            innerContent = `${costBadge}${singularBadge}${branchIndicator}<div class="text-xs font-cinzel font-bold text-gold-300 truncate">${node.titulo}</div><div class="text-[10px] text-stone-400 line-clamp-1">${node.conteudo?.descricao || ''}${critTag}</div>`;
+            innerContent = `${costBadge}${singularBadge}${branchIndicator}<div class="text-xs font-cinzel font-bold text-gold-300 truncate">${escHtml(node.titulo)}</div><div class="text-[10px] text-stone-400 line-clamp-1">${escHtml(node.conteudo?.descricao || '')}${critTag}</div>`;
           }
 
           card.innerHTML = innerContent;
@@ -1016,11 +1017,13 @@
       if (selectedNodeId === childId) atualizarInfoPaiInspetor(childNode);
     }
 
-    function isAncestral(possibleAncestorId, targetNodeId) {
+    function isAncestral(possibleAncestorId, targetNodeId, visitados = new Set()) {
+      if (visitados.has(targetNodeId)) return false;
+      visitados.add(targetNodeId);
       const targetNode = treeData.nos.find(n => n.id === targetNodeId);
       if (!targetNode?.requisitos?.length) return false;
       if (targetNode.requisitos.includes(possibleAncestorId)) return true;
-      return targetNode.requisitos.some(pId => isAncestral(possibleAncestorId, pId));
+      return targetNode.requisitos.some(pId => isAncestral(possibleAncestorId, pId, visitados));
     }
 
     function drawConnectionLines() {

@@ -1,5 +1,5 @@
 import {
-  db, doc, addDoc, updateDoc, deleteDoc, getDocs,
+  db, doc, addDoc, updateDoc, deleteDoc, getDocs, writeBatch,
   collection, query, where, onSnapshot, serverTimestamp
 } from './firebase-config.js';
 import {
@@ -8,7 +8,9 @@ import {
   RAIZES_PADRAO,
   PROFISSOES_LIVRO,
   PASSATEMPOS_PADRAO,
-  ARVORES_PADRAO
+  ARVORES_PADRAO,
+  armaUsaPotencia,
+  rolarFormulaDados
 } from './sistema-padrao.js';
 
 const ATRIBUTOS = [
@@ -137,8 +139,8 @@ export function calcularEstadoFicha(fichaDoc, mesaDados) {
   if (cond === 'orfao') {
     addPericia('Sobrevivência', 2, 'Órfão');
     addPericia('Atletismo', 2, 'Órfão');
-    addPericia('Reflexo', 2, 'Órfão');
-    addPericia('Intuição', 2, 'Órfão');
+    addPericia('Reflexo', 1, 'Órfão');
+    addPericia('Intuição', 1, 'Órfão');
   } else {
     if (h.r1 && profissoes[h.r1]) {
       const prof1 = profissoes[h.r1];
@@ -150,22 +152,20 @@ export function calcularEstadoFicha(fichaDoc, mesaDados) {
         addPericia(prof1.world, 1, `Mundo Raiz 1 (${h.r1})`);
       } else if (cond === 'unico') {
         addPericia(prof1.main[0], 3, `Ensinamento Único (${h.r1})`);
-        addPericia(prof1.main[1], 2, `Ensinamento Único (${h.r1})`);
+        addPericia(prof1.main[1], 3, `Ensinamento Único (${h.r1})`);
         if (sec1) addPericia(sec1, 2, `Secundária (${h.r1})`);
         addPericia(prof1.world, 2, `Mundo (${h.r1})`);
       } else if (cond === 'legado') {
-        addPericia(prof1.main[0], 2, `Legado Familiar (${h.r1})`);
+        addPericia(prof1.main[0], 3, `Legado Familiar (${h.r1})`);
         addPericia(prof1.main[1], 2, `Legado Familiar (${h.r1})`);
         prof1.sec.forEach(s => addPericia(s, 1, `Secundária (${h.r1})`));
-        addPericia(prof1.world, 1, `Mundo (${h.r1})`);
+        addPericia(prof1.world, 2, `Mundo (${h.r1})`);
       }
     }
     if (cond === 'comum' && h.r2 && profissoes[h.r2]) {
       const prof2 = profissoes[h.r2];
-      const sec2 = prof2.sec.includes(h.secEscolhida2) ? h.secEscolhida2 : prof2.sec[0];
       addPericia(prof2.main[0], 2, `Raiz 2 (${h.r2})`);
-      addPericia(prof2.main[1], 2, `Raiz 2 (${h.r2})`);
-      if (sec2) addPericia(sec2, 1, `Sec. Raiz 2 (${h.r2})`);
+      addPericia(prof2.main[1], 1, `Raiz 2 (${h.r2})`);
       addPericia(prof2.world, 1, `Mundo Raiz 2 (${h.r2})`);
     }
   }
@@ -218,7 +218,7 @@ export function calcularEstadoFicha(fichaDoc, mesaDados) {
       : catArv === 'raiz' ? `Raiz · ${arv.raizAssociada || arv.nome}`
       : `Vocação · ${arv.raizAssociada || arv.nome}`;
 
-    (nosIds || []).forEach(noId => {
+    [...new Set(nosIds || [])].forEach(noId => {
       const no = (arv.nos || []).find(n => n.id === noId);
       if (!no) return;
 
@@ -256,6 +256,15 @@ export function calcularEstadoFicha(fichaDoc, mesaDados) {
     }
   });
 
+  const ehAdulto = Boolean(f.adultoLiberado) || estagio >= (regras.estagioMaturidadeVocacao || 3);
+  const tetoPericia = ehAdulto ? 10 : 7;
+  Object.values(pericias).forEach(info => {
+    if (info.val > tetoPericia) {
+      info.val = tetoPericia;
+      info.fontes.push(`Teto Máx (${tetoPericia})`);
+    }
+  });
+
   const attr = {};
   ATRIBUTOS.forEach(([k]) => {
     attr[k] = (attrBase[k] || 0) + (attrArvore[k] || 0) + (attrMaestria[k] || 0);
@@ -269,23 +278,29 @@ export function calcularEstadoFicha(fichaDoc, mesaDados) {
     pem: 5 + attr.impeto + attr.erudicao + (b[3] || 0) + bonusRecArvore.pem
   };
 
-  let rd = 0, penDesl = 0;
+  let rd = 0, penDesl = 0, penDes = 0;
   (f.inventario || []).forEach(it => {
     if (!it.equipado) return;
     if (it.categoria === 'armadura') {
       rd += parseInt(it.rd) || 0;
       penDesl += parseInt(it.penalidadeDesl) || 0;
+      penDes += typeof it.penalidadeDes === 'number' ? it.penalidadeDes : (it.peso === 'pesado' ? -2 : 0);
     }
     if (it.categoria === 'escudo' && it.peso === 'pesado') penDesl -= 1;
     if (it.habilidade?.nome) {
+      const cStr = String(it.habilidade.custo || '');
+      const mF = cStr.match(/(\d+)\s*PE-?F/i);
+      const mM = cStr.match(/(\d+)\s*PE-?M/i);
+      const fItem = mF ? parseInt(mF[1]) : 0;
+      const mItem = mM ? parseInt(mM[1]) : 0;
       habilidades.push({
         id: `item_${it.uid}`,
         nome: `${it.habilidade.nome} (${it.nome})`,
         raiz: 'Equipamento',
         cat: 'ativo',
-        f: 0,
-        m: 0,
-        custoTxt: it.habilidade.custo || '',
+        f: fItem,
+        m: mItem,
+        custoTxt: (fItem || mItem) ? '' : cStr,
         ef: null,
         critMod: 0,
         desc: it.habilidade.efeito || ''
@@ -302,6 +317,7 @@ export function calcularEstadoFicha(fichaDoc, mesaDados) {
     habilidades: habilidades.filter(hab => !String(hab.nome || '').trim().startsWith('+')),
     maxRec,
     rd,
+    penDes,
     desl: Math.max(1, 5 + attr.destreza + penDesl)
   };
 }
@@ -559,37 +575,53 @@ export function iniciarRolagemMapa({ mesaId, fichaIdInicial = '', toast = () => 
     const margemBase = eq?.categoria === 'arma' ? (parseInt(eq.criticoMargem) || 20) : 20;
     const margemCrit = Math.max(2, margemBase + (habObj?.critMod || 0));
 
-    const critico = (dadosRolados.filter(d => d >= margemCrit).length - dadosRolados.filter(d => d === 1).length) * 2;
+    const qtd20 = dadosRolados.filter(d => d === 20).length;
+    const qtd1 = dadosRolados.filter(d => d === 1).length;
+    const critico = (qtd20 - qtd1) * 2;
+    const atingiuMargem = dadoEscolhido >= margemCrit;
+    const deuDanoCritico = atingiuMargem && qtd1 === 0;
+    const critAnulado = atingiuMargem && qtd1 > 0;
+
     const bonusPericia = state.selecao.per ? (comp.pericias[state.selecao.per]?.val || 0) : 0;
     const bonusHabilidade = habObj?.ef ? habObj.ef.v : 0;
     const bonusEquip = eq && modoEq === 'ataque'
       ? (parseInt(eq.ga) || 0) * 2
       : (eq && modoEq === 'bloqueio' ? (parseInt(eq.gd) || 0) * 2 : 0);
+    const penArmadura = state.selecao.attrs.includes('destreza') ? (comp.penDes || 0) : 0;
     const modExtra = parseInt(state.selecao.modExtra) || 0;
 
-    const total = dadoEscolhido + bonusPericia + bonusHabilidade + bonusEquip + modExtra + critico;
+    const total = dadoEscolhido + bonusPericia + bonusHabilidade + bonusEquip + penArmadura + modExtra + critico;
     const indiceEscolhido = dadosRolados.indexOf(dadoEscolhido);
     const secreta = state.souMestre && state.rolagemSecreta;
 
-    const tagTexto = critico > 0 ? `Crítico +${critico}` : critico < 0 ? `Desastre ${critico}` : `Padrão (${margemCrit}+)`;
-    const tagCor = critico > 0
+    const tagTexto = deuDanoCritico
+      ? `💥 CRÍTICO (${margemCrit}+)${critico > 0 ? ` · +${critico}` : ''}`
+      : critAnulado
+        ? `Crítico anulado por 1 (${critico})`
+        : critico > 0
+          ? `20 Nat. +${critico}`
+          : critico < 0
+            ? `Desastre ${critico}`
+            : `Padrão (${margemCrit}+)`;
+    const tagCor = (deuDanoCritico || critico > 0)
       ? 'border-emerald-600 text-emerald-300 bg-emerald-950/60'
-      : critico < 0 ? 'border-red-600 text-red-300 bg-red-950/60' : 'border-stone-700 text-stone-300';
+      : (critAnulado || critico < 0) ? 'border-red-600 text-red-300 bg-red-950/60' : 'border-stone-700 text-stone-300';
 
     const attrStr = state.selecao.attrs.map(siglaAttr).join('+');
+    const armTxt = penArmadura ? ` + Arm:${penArmadura}` : '';
     const modTxt = modExtra ? ` + Mod:${modExtra}` : '';
     exibirResultadoLocal({
       total,
       tagTexto,
       tagCor,
-      formula: `[${attrStr}] d20:${dadoEscolhido} + Per:${bonusPericia} + Hab:${bonusHabilidade} + Eq:${bonusEquip}${modTxt} + Crít:${critico}`,
+      formula: `[${attrStr}] d20:${dadoEscolhido} + Per:${bonusPericia} + Hab:${bonusHabilidade} + Eq:${bonusEquip}${armTxt}${modTxt} + Crít:${critico}`,
       dados: dadosRolados,
       indiceEscolhido,
       secreta
     });
 
-    const desc = `[${attrStr}]${state.selecao.per ? ` · ${state.selecao.per}` : ''}${habObj ? ` · ${habObj.nome}` : ''}${eq && modoEq !== 'none' ? ` · ${eq.nome}` : ''}`;
-    const det = `Dados [${dadosRolados.join(',')}] · Per +${bonusPericia} · Hab +${bonusHabilidade} · Eq +${bonusEquip}${modExtra ? ` · Mod ${modExtra > 0 ? '+' : ''}${modExtra}` : ''} · Crít ${critico}`;
+    const desc = `[${attrStr}]${state.selecao.per ? ` · ${state.selecao.per}` : ''}${habObj ? ` · ${habObj.nome}` : ''}${eq && modoEq !== 'none' ? ` · ${eq.nome}` : ''}${deuDanoCritico ? ' · 💥 CRÍTICO' : critAnulado ? ' · Crít. anulado' : ''}`;
+    const det = `Dados [${dadosRolados.join(',')}] · Per +${bonusPericia} · Hab +${bonusHabilidade} · Eq +${bonusEquip}${penArmadura ? ` · Arm ${penArmadura}` : ''}${modExtra ? ` · Mod ${modExtra > 0 ? '+' : ''}${modExtra}` : ''} · Crít ${critico}`;
 
     await registrarRolagem({
       total,
@@ -618,12 +650,14 @@ export function iniciarRolagemMapa({ mesaId, fichaIdInicial = '', toast = () => 
     const qtd = m ? parseInt(m[1]) : 1, faces = m ? parseInt(m[2]) : 6, b = m ? parseInt(m[3] || 0) : 0;
     const dados = Array.from({ length: qtd }, () => 1 + Math.floor(Math.random() * faces));
     const mult = ehCrit ? (parseInt(eq.criticoMult) || 2) : 1;
-    const pot = comp.attr.potencia || 0;
-    const total = ((dados.reduce((a, x) => a + x, 0) + b) * mult) + pot;
+    const usaPot = armaUsaPotencia(eq);
+    const pot = usaPot ? (comp.attr.potencia || 0) : 0;
+    const extraCrit = ehCrit ? rolarFormulaDados(eq.criticoExtra) : { total: 0, texto: '' };
+    const total = ((dados.reduce((a, x) => a + x, 0) + b) * mult) + pot + extraCrit.total;
     const secreta = state.souMestre && state.rolagemSecreta;
 
     const desc = `Dano ${ehCrit ? 'CRÍTICO ' : ''}(${eq.nome})`;
-    const det = `${eq.dano} [${dados.join(',')}]${ehCrit ? ` ×${mult}` : ''} + POT(${pot})`;
+    const det = `${eq.dano} [${dados.join(',')}]${ehCrit ? ` ×${mult}` : ''}${usaPot ? ` + POT(${pot})` : ' (à distância)'}${extraCrit.texto ? ` + Extra(${extraCrit.texto})` : ''}`;
 
     exibirResultadoLocal({
       total,
@@ -650,12 +684,15 @@ export function iniciarRolagemMapa({ mesaId, fichaIdInicial = '', toast = () => 
     const ehDef = pool === 0;
     const dados = ehDef ? [rolard20(), rolard20()] : Array.from({ length: pool }, rolard20);
     const escolhido = ehDef ? Math.min(...dados) : Math.max(...dados);
-    const critico = (dados.filter(d => d >= margemCrit).length - dados.filter(d => d === 1).length) * 2;
+    const qtd20 = dados.filter(d => d === 20).length;
+    const qtd1 = dados.filter(d => d === 1).length;
+    const critico = (qtd20 - qtd1) * 2;
+    const deuCrit = escolhido >= margemCrit && qtd1 === 0;
     const total = escolhido + bonus + critico;
     const secreta = state.souMestre && state.rolagemSecreta;
 
-    const tagTexto = critico > 0 ? `Crítico +${critico}` : critico < 0 ? `Desastre ${critico}` : (ehDef ? 'Deficiência' : `Padrão (${margemCrit}+)`);
-    const tagCor = critico > 0
+    const tagTexto = deuCrit ? `💥 CRÍTICO (${margemCrit}+)${critico > 0 ? ` · +${critico}` : ''}` : critico > 0 ? `20 Nat. +${critico}` : critico < 0 ? `Desastre ${critico}` : (ehDef ? 'Deficiência' : `Padrão (${margemCrit}+)`);
+    const tagCor = (deuCrit || critico > 0)
       ? 'border-emerald-600 text-emerald-300 bg-emerald-950/60'
       : critico < 0 ? 'border-red-600 text-red-300 bg-red-950/60' : 'border-stone-700 text-stone-300';
 
@@ -740,26 +777,56 @@ export function iniciarRolagemMapa({ mesaId, fichaIdInicial = '', toast = () => 
     const usos = item.usosAtuais ?? item.usosMax ?? 1;
     if (usos <= 0) return toast('Sem usos restantes!', 'erro');
 
-    const m = String(item.curaFormula || '1d4').match(/^(\d+)d(\d+)([+-]\d+)?$/i);
-    const qtd = m ? parseInt(m[1]) : 1, faces = m ? parseInt(m[2]) : 4, b = m ? parseInt(m[3] || 0) : 0;
-    const dados = Array.from({ length: qtd }, () => 1 + Math.floor(Math.random() * faces));
-    const cura = dados.reduce((a, x) => a + x, 0) + b;
+    const dtStr = prompt(`DT do teste de Medicina (ERU+DES+Med) para ${item.nome}:\n14 = Leve | 15 = Médio | 18 = Grave | 0 = Sem teste`, '15');
+    if (dtStr === null) return;
+    const dt = parseInt(dtStr) || 0;
+    const emCombate = confirm('Está em combate?\n\nOK = Sim (cura reduzida pela metade)\nCancelar = Não (cura integral)');
 
     item.usosAtuais = usos - 1;
+    const secreta = state.souMestre && state.rolagemSecreta;
+    let detalhesTeste = '';
+
+    if (dt > 0) {
+      const qtdDados = (comp.attr.erudicao || 0) + (comp.attr.destreza || 0);
+      const r20 = () => 1 + Math.floor(Math.random() * 20);
+      const ehDef = qtdDados === 0;
+      const dadosT = ehDef ? [r20(), r20()] : Array.from({ length: qtdDados }, r20);
+      const escDado = ehDef ? Math.min(...dadosT) : Math.max(...dadosT);
+      const modCrit = (dadosT.filter(d => d === 20).length - dadosT.filter(d => d === 1).length) * 2;
+      const med = comp.pericias['Medicina']?.val || 0;
+      const bItem = parseInt(item.curaBonus) || 0;
+      const penArm = comp.penDes || 0;
+      const resTeste = escDado + med + bItem + penArm + modCrit;
+      detalhesTeste = `Teste ERU+DES+Med: ${resTeste} vs DT ${dt} ([${dadosT.join(',')}] + Med:${med}${bItem ? ` + Item:${bItem}` : ''}${penArm ? ` + Arm:${penArm}` : ''}${modCrit ? ` + Crít:${modCrit}` : ''}) · `;
+
+      if (resTeste < dt) {
+        await updateDoc(doc(db, 'fichas', f.id), { inventario: inv }).catch(onErro);
+        await registrarRolagem({
+          total: resTeste, descricao: `Cura FALHOU (${item.nome})`,
+          detalhes: detalhesTeste + 'Uso consumido, 0 HP recuperados.',
+          personagemNome: f.nome || 'Personagem', fichaId: f.id, secreta
+        });
+        return toast(`Teste de Medicina falhou (${resTeste} vs DT ${dt})!`, 'erro');
+      }
+    }
+
+    const rol = rolarFormulaDados(item.curaFormula || '1d4');
+    const curaBruta = Math.max(1, rol.total);
+    const curaFinal = emCombate ? Math.max(1, Math.floor(curaBruta / 2)) : curaBruta;
+
     const cur = obterRecursosAtuais(f, comp);
-    cur.hp = Math.min(comp.maxRec.hp, cur.hp + cura);
+    cur.hp = Math.min(comp.maxRec.hp, cur.hp + curaFinal);
 
     await updateDoc(doc(db, 'fichas', f.id), { inventario: inv, recursosAtuais: cur }).catch(onErro);
-    const secreta = state.souMestre && state.rolagemSecreta;
     await registrarRolagem({
-      total: cura,
-      descricao: `Cura (${item.nome})`,
-      detalhes: `[${dados.join(',')}] → HP ${cur.hp}/${comp.maxRec.hp}`,
+      total: curaFinal,
+      descricao: `Cura${emCombate ? ' (Combate ½)' : ''} (${item.nome})`,
+      detalhes: `${detalhesTeste}${rol.texto}${emCombate ? ` ÷2 = ${curaFinal}` : ''} → HP ${cur.hp}/${comp.maxRec.hp}`,
       personagemNome: f.nome || 'Personagem',
       fichaId: f.id,
       secreta
     });
-    toast(`+${cura} HP recuperados!`, 'ok');
+    toast(`+${curaFinal} HP recuperados!`, 'ok');
   }
 
   async function ajustarRecurso(chave, delta, paraMax = false) {
@@ -776,29 +843,33 @@ export function iniciarRolagemMapa({ mesaId, fichaIdInicial = '', toast = () => 
     const comp = computarAtiva();
     if (!f || !comp) return;
     const cur = obterRecursosAtuais(f, comp);
+    const vig = comp.attr.vigor || 0;
+    const imp = comp.attr.impeto || 0;
     const secreta = state.souMestre && state.rolagemSecreta;
     if (tipo === 'curto') {
-      const r1 = (1 + Math.floor(Math.random() * 6)) + (comp.attr.vigor || 0);
-      const r2 = (1 + Math.floor(Math.random() * 6)) + (comp.attr.impeto || 0);
+      const comRacao = confirm('Pausa Curta com Ração e Água?\n\nOK = Com Ração (1d6+VIG / 1d6+ÍMP)\nCancelar = Sem Ração (1d4 / 1d4)');
+      const r1 = comRacao ? (1 + Math.floor(Math.random() * 6)) + vig : (1 + Math.floor(Math.random() * 4));
+      const r2 = comRacao ? (1 + Math.floor(Math.random() * 6)) + imp : (1 + Math.floor(Math.random() * 4));
       cur.pef = Math.min(comp.maxRec.pef, cur.pef + r1);
       cur.pem = Math.min(comp.maxRec.pem, cur.pem + r2);
       await updateDoc(doc(db, 'fichas', f.id), { recursosAtuais: cur }).catch(onErro);
       await registrarRolagem({
-        total: r1 + r2, descricao: 'Pausa Curta',
+        total: r1 + r2, descricao: `Pausa Curta (${comRacao ? 'Com Ração' : 'Sem Ração'})`,
         detalhes: `+${r1} PE-F e +${r2} PE-M`,
         personagemNome: f.nome || 'Personagem', fichaId: f.id, secreta
       });
       toast(`Pausa Curta: +${r1} PE-F, +${r2} PE-M`, 'ok');
     } else {
-      const rHp = (1 + Math.floor(Math.random() * 4)) + (comp.attr.vigor || 0);
-      const rSan = (1 + Math.floor(Math.random() * 4)) + (comp.attr.impeto || 0);
+      const seguro = confirm('O Descanso Longo é em Local Seguro / Confortável?\n\nOK = Seguro (1d6+VIG×2 HP, 1+ÍMP×2 SAN)\nCancelar = Inóspito (1d4+VIG HP, 1+ÍMP SAN)');
+      const rHp = seguro ? (1 + Math.floor(Math.random() * 6)) + (vig * 2) : (1 + Math.floor(Math.random() * 4)) + vig;
+      const rSan = seguro ? 1 + (imp * 2) : 1 + imp;
       cur.hp = Math.min(comp.maxRec.hp, cur.hp + rHp);
       cur.san = Math.min(comp.maxRec.san, cur.san + rSan);
       cur.pef = comp.maxRec.pef;
       cur.pem = comp.maxRec.pem;
       await updateDoc(doc(db, 'fichas', f.id), { recursosAtuais: cur }).catch(onErro);
       await registrarRolagem({
-        total: rHp + rSan, descricao: 'Descanso Longo',
+        total: rHp + rSan, descricao: `Descanso Longo (${seguro ? 'Seguro' : 'Inóspito'})`,
         detalhes: `PEs restaurados · +${rHp} HP e +${rSan} SAN`,
         personagemNome: f.nome || 'Personagem', fichaId: f.id, secreta
       });
@@ -1347,7 +1418,7 @@ export function iniciarRolagemMapa({ mesaId, fichaIdInicial = '', toast = () => 
       if (!m || !comp) return;
       state.selecao = {
         attrs: [...(m.attrs || [])],
-        per: m.per && m.per in comp.pericias ? m.per : null,
+        per: m.per && (m.per in comp.pericias || PERICIAS_LIVRO.includes(m.per)) ? m.per : null,
         hab: m.hab && comp.habilidades.some(h => h.id === m.hab) ? m.hab : null,
         equipUid: m.equipUid || state.selecao.equipUid || '',
         modoEq: m.modoEq || state.selecao.modoEq || 'ataque',
@@ -1361,7 +1432,7 @@ export function iniciarRolagemMapa({ mesaId, fichaIdInicial = '', toast = () => 
       if (!m || !comp) return;
       state.selecao = {
         attrs: [...(m.attrs || [])],
-        per: m.per && m.per in comp.pericias ? m.per : null,
+        per: m.per && (m.per in comp.pericias || PERICIAS_LIVRO.includes(m.per)) ? m.per : null,
         hab: m.hab && comp.habilidades.some(h => h.id === m.hab) ? m.hab : null,
         equipUid: m.equipUid || '',
         modoEq: m.modoEq || 'ataque',
@@ -1661,7 +1732,11 @@ export function iniciarRolagemMapa({ mesaId, fichaIdInicial = '', toast = () => 
       if (!state.souMestre || !confirm('Apagar todas as rolagens do histórico público?')) return;
       try {
         const snap = await getDocs(query(collection(db, 'rolagens'), where('mesaId', '==', mesaId)));
-        snap.forEach(d => deleteDoc(doc(db, 'rolagens', d.id)));
+        for (let i = 0; i < snap.docs.length; i += 400) {
+          const batch = writeBatch(db);
+          snap.docs.slice(i, i + 400).forEach(d => batch.delete(doc(db, 'rolagens', d.id)));
+          await batch.commit();
+        }
       } catch (e) { onErro(e); }
     });
   }

@@ -762,7 +762,7 @@
 
   <script type="module">
     import {
-      auth, db, onAuthStateChanged,
+      auth, db, onAuthStateChanged, escHtml, safeUrl,
       doc, updateDoc, addDoc,
       collection, query, where, onSnapshot, serverTimestamp
     } from '../js/firebase-config.js';
@@ -776,7 +776,9 @@
       PROFISSOES_LIVRO,
       PASSATEMPOS_PADRAO,
       ITENS_PADRAO,
-      ARVORES_PADRAO
+      ARVORES_PADRAO,
+      armaUsaPotencia,
+      rolarFormulaDados
     } from '../js/sistema-padrao.js';
 
     const params = new URLSearchParams(window.location.search);
@@ -816,6 +818,7 @@
     const ICONE_CAT = { arma: '⚔️', escudo: '🛡️', armadura: '🦺', cura: '🩹', utilitario: '🎒' };
 
     // Estado Firebase
+    let usuarioAtual = null;
     let mesaDados = null;
     let fichaDoc = null;
     let regras = { ...REGRAS_PADRAO };
@@ -1154,7 +1157,7 @@
       const isOrfao = normalizarCondicaoFamiliar(fichaDoc?.raizesHeranca?.tipo) === 'orfao';
       const baseFoc = regras.passatemposFocados ?? 1;
       const baseMis = regras.passatemposMistos ?? 1;
-      const coringas = isOrfao ? 2 : 0;
+      const coringas = isOrfao ? 1 : 0;
       const lista = obterListaPassatemposSelecionados();
 
       const usadosFoc = lista.filter(p => p.tipo === 'focado').length;
@@ -1211,8 +1214,8 @@
       if (cond === 'orfao') {
         addPericia('Sobrevivência', 2, 'Órfão');
         addPericia('Atletismo', 2, 'Órfão');
-        addPericia('Reflexo', 2, 'Órfão');
-        addPericia('Intuição', 2, 'Órfão');
+        addPericia('Reflexo', 1, 'Órfão');
+        addPericia('Intuição', 1, 'Órfão');
       } else {
         if (h.r1 && profissoes[h.r1]) {
           const prof1 = profissoes[h.r1];
@@ -1225,23 +1228,21 @@
             addPericia(prof1.world, 1, `Mundo Raiz 1 (${h.r1})`);
           } else if (cond === 'unico') {
             addPericia(prof1.main[0], 3, `Ensinamento Único (${h.r1})`);
-            addPericia(prof1.main[1], 2, `Ensinamento Único (${h.r1})`);
+            addPericia(prof1.main[1], 3, `Ensinamento Único (${h.r1})`);
             if (sec1) addPericia(sec1, 2, `Secundária (${h.r1})`);
             addPericia(prof1.world, 2, `Mundo (${h.r1})`);
           } else if (cond === 'legado') {
-            addPericia(prof1.main[0], 2, `Legado Familiar (${h.r1})`);
+            addPericia(prof1.main[0], 3, `Legado Familiar (${h.r1})`);
             addPericia(prof1.main[1], 2, `Legado Familiar (${h.r1})`);
             prof1.sec.forEach(s => addPericia(s, 1, `Secundária (${h.r1})`));
-            addPericia(prof1.world, 1, `Mundo (${h.r1})`);
+            addPericia(prof1.world, 2, `Mundo (${h.r1})`);
           }
         }
 
         if (cond === 'comum' && h.r2 && profissoes[h.r2]) {
           const prof2 = profissoes[h.r2];
-          const sec2 = prof2.sec.includes(h.secEscolhida2) ? h.secEscolhida2 : prof2.sec[0];
           addPericia(prof2.main[0], 2, `Raiz 2 (${h.r2})`);
-          addPericia(prof2.main[1], 2, `Raiz 2 (${h.r2})`);
-          if (sec2) addPericia(sec2, 1, `Sec. Raiz 2 (${h.r2})`);
+          addPericia(prof2.main[1], 1, `Raiz 2 (${h.r2})`);
           addPericia(prof2.world, 1, `Mundo Raiz 2 (${h.r2})`);
         }
       }
@@ -1298,7 +1299,7 @@
           : catArv === 'raiz' ? `Raiz · ${arv.raizAssociada || arv.nome}`
           : `Vocação · ${arv.raizAssociada || arv.nome}`;
 
-        (nosIds || []).forEach(noId => {
+        [...new Set(nosIds || [])].forEach(noId => {
           const no = (arv.nos || []).find(n => n.id === noId);
           if (!no) return;
 
@@ -1337,6 +1338,15 @@
         }
       });
 
+      // Teto de Perícia (+7 Infância / +10 Adulto)
+      const tetoPericia = personagemEhAdulto() ? 10 : 7;
+      Object.values(pericias).forEach(info => {
+        if (info.val > tetoPericia) {
+          info.val = tetoPericia;
+          info.fontes.push(`Teto Máx (${tetoPericia})`);
+        }
+      });
+
       const attr = {};
       ATRIBUTOS.forEach(([k]) => {
         attr[k] = (attrBase[k] || 0) + (attrArvore[k] || 0) + (attrMaestria[k] || 0);
@@ -1350,23 +1360,30 @@
         pem: 5 + attr.impeto + attr.erudicao + (b[3] || 0) + bonusRecArvore.pem
       };
 
-      let rd = 0, penDesl = 0;
+      let rd = 0, penDesl = 0, penDes = 0;
       (f.inventario || []).forEach(it => {
         if (!it.equipado) return;
         if (it.categoria === 'armadura') {
           rd += parseInt(it.rd) || 0;
           penDesl += parseInt(it.penalidadeDesl) || 0;
+          const pDes = typeof it.penalidadeDes === 'number' ? it.penalidadeDes : (it.peso === 'pesado' ? -2 : 0);
+          penDes += pDes;
         }
         if (it.categoria === 'escudo' && it.peso === 'pesado') penDesl -= 1;
         if (it.habilidade?.nome) {
+          const cStr = String(it.habilidade.custo || '');
+          const mF = cStr.match(/(\d+)\s*PE-?F/i);
+          const mM = cStr.match(/(\d+)\s*PE-?M/i);
+          const fItem = mF ? parseInt(mF[1]) : 0;
+          const mItem = mM ? parseInt(mM[1]) : 0;
           habilidades.push({
             id: `item_${it.uid}`,
             nome: `${it.habilidade.nome} (${it.nome})`,
             raiz: 'Equipamento',
             cat: 'ativo',
-            f: 0,
-            m: 0,
-            custoTxt: it.habilidade.custo || '',
+            f: fItem,
+            m: mItem,
+            custoTxt: (fItem || mItem) ? '' : cStr,
             ef: null,
             critMod: 0,
             desc: it.habilidade.efeito || ''
@@ -1383,6 +1400,7 @@
         habilidades,
         maxRec,
         rd,
+        penDes,
         desl: Math.max(1, 5 + attr.destreza + penDesl)
       };
     }
@@ -1642,6 +1660,17 @@
     };
 
     window.definirVocacaoPrincipal = async (nomeVoc) => {
+      const souMestre = mesaDados?.mestreId === usuarioAtual?.uid;
+      if (!souMestre && fichaDoc.vocacaoPrincipal && fichaDoc.vocacaoPrincipal !== nomeVoc) {
+        const arvAtual = obterArvoresMescladas().find(a =>
+          obterCategoriaArvore(a) === 'vocacao' &&
+          (a.raizAssociada === fichaDoc.vocacaoPrincipal || a.nome === fichaDoc.vocacaoPrincipal)
+        );
+        const temNos = arvAtual && ((fichaDoc.nosDesbloqueados || {})[arvAtual.id] || []).length > 0;
+        if (temNos) {
+          return mostrarToast('Vocação já possui nós desbloqueados. Peça ao Mestre para alterar.');
+        }
+      }
       await updateDoc(doc(db, "fichas", fichaId), { vocacaoPrincipal: nomeVoc });
       mostrarToast(`Vocação "${nomeVoc}" definida!`);
     };
@@ -1888,8 +1917,9 @@
     function atualizarValoresRecursos() {
       const cur = obterRecursosAtuais();
       ESTRUTURA_RECURSOS.forEach(([chave]) => {
-        getEl('#v-' + chave).textContent = `${cur[chave]} / ${maximosRecursos[chave]}`;
-        getEl('#b-' + chave).style.width = Math.max(0, (cur[chave] / maximosRecursos[chave]) * 100) + '%';
+        const maxVal = maximosRecursos[chave] || 0;
+        getEl('#v-' + chave).textContent = `${cur[chave]} / ${maxVal}`;
+        getEl('#b-' + chave).style.width = (maxVal > 0 ? Math.min(100, Math.max(0, (cur[chave] / maxVal) * 100)) : 0) + '%';
       });
     }
 
@@ -1978,6 +2008,9 @@
     }
 
     window.converterMaestria = async (pericia) => {
+      if (!fichaDoc?.criacaoFinalizada) {
+        return mostrarToast('Finalize a criação da ficha antes de converter Maestria.');
+      }
       const disp = ATRIBUTOS.filter(([k]) => (computado.attr[k] || 0) < computado.teto);
       if (!disp.length) return mostrarToast(`Todos atributos estão no teto (${computado.teto})!`);
 
@@ -2144,10 +2177,21 @@
       const naoAlocados = [];
       const excedentes = [];
 
-      const ativarConversaoBloco = (blk) => {
+      const ativarConversaoBloco = (blk, tresLeves = false) => {
         if (blk.origPeso === 'pesado' && blk.modo === 'orig') {
-          blk.modo = 'conv';
-          blk.slots = [{ peso: 'medio', item: null }, { peso: 'leve', item: null }];
+          if (tresLeves) {
+            blk.modo = 'conv3';
+            blk.slots = [{ peso: 'leve', item: null }, { peso: 'leve', item: null }, { peso: 'leve', item: null }];
+          } else {
+            blk.modo = 'conv';
+            blk.slots = [{ peso: 'medio', item: null }, { peso: 'leve', item: null }];
+          }
+          return true;
+        }
+        if (blk.origPeso === 'pesado' && blk.modo === 'conv' && tresLeves && !blk.slots[0].item) {
+          const itemLeveExistente = blk.slots[1].item;
+          blk.modo = 'conv3';
+          blk.slots = [{ peso: 'leve', item: null }, { peso: 'leve', item: itemLeveExistente }, { peso: 'leve', item: null }];
           return true;
         }
         if (blk.origPeso === 'medio' && blk.modo === 'orig') {
@@ -2163,7 +2207,9 @@
           const blk = todosBlocos.find(b => b.origKey === it.slotKey);
           if (blk) {
             if (blk.modo === 'orig' && blk.origPeso !== it.peso && !blk.slots[0].item) {
-              ativarConversaoBloco(blk);
+              ativarConversaoBloco(blk, it.peso === 'leve' && it.subIdx === 2);
+            } else if (blk.origPeso === 'pesado' && blk.modo === 'conv' && it.peso === 'leve' && (it.subIdx === 0 || it.subIdx === 2)) {
+              ativarConversaoBloco(blk, true);
             }
             const slotAlvo = blk.slots[it.subIdx];
             if (slotAlvo && !slotAlvo.item && slotAlvo.peso === it.peso) {
@@ -2198,6 +2244,11 @@
             blkM.slots[0].item = it;
             return;
           }
+          const blkPConv = blocosBase.pesado.find(b => b.modo === 'conv' && !b.slots[0].item);
+          if (blkPConv && ativarConversaoBloco(blkPConv, true)) {
+            blkPConv.slots[0].item = it;
+            return;
+          }
           const blkP = blocosBase.pesado.find(b => b.modo === 'orig' && !b.slots[0].item);
           if (blkP && ativarConversaoBloco(blkP)) {
             blkP.slots[1].item = it;
@@ -2209,7 +2260,7 @@
       });
 
       todosBlocos.forEach(blk => {
-        if (blk.modo === 'conv' && blk.slots.every(s => !s.item)) {
+        if ((blk.modo === 'conv' || blk.modo === 'conv3') && blk.slots.every(s => !s.item)) {
           blk.modo = 'orig';
           blk.slots = [{ peso: blk.origPeso, item: null }];
         }
@@ -2390,6 +2441,10 @@
 
           const vazio = blk.slots.every(s => !s.item || s.item.uid === uid);
           if (!vazio) {
+            if (blk.origPeso === 'pesado' && blk.modo === 'conv' && item.peso === 'leve' && !blk.slots[0].item) {
+              await moverItemParaSlot(uid, origKey, 0);
+              return;
+            }
             return mostrarToast(`Este bloco aceita apenas item "${slotAlvo.peso.toUpperCase()}"!`);
           }
 
@@ -2403,6 +2458,11 @@
           }
           if (blk.origPeso === 'medio' && item.peso === 'leve') {
             await moverItemParaSlot(uid, origKey, 0);
+            return;
+          }
+
+          if (!regras.travaAscendenteCarga) {
+            await moverItemParaSlot(uid, origKey, subIdx);
             return;
           }
 
@@ -2465,7 +2525,22 @@
     getEl('#sel-equip-teste').onchange = atualizarBotaoDanoArma;
 
     window.alternarEquiparItem = async (uid) => {
-      const inv = (fichaDoc.inventario || []).map(it => it.uid === uid ? { ...it, equipado: !it.equipado } : it);
+      const alvo = (fichaDoc.inventario || []).find(it => it.uid === uid);
+      if (!alvo) return;
+      const vaiEquipar = !alvo.equipado;
+      if (vaiEquipar) {
+        const { excedentes } = construirLayoutBlocosInventario();
+        if (excedentes.some(e => e.uid === uid)) {
+          return mostrarToast('Item em Sobrecarga! Libere espaço no inventário antes de equipar.');
+        }
+      }
+      const inv = (fichaDoc.inventario || []).map(it => {
+        if (it.uid === uid) return { ...it, equipado: vaiEquipar };
+        if (vaiEquipar && alvo.categoria === 'armadura' && it.categoria === 'armadura' && it.equipado) {
+          return { ...it, equipado: false };
+        }
+        return it;
+      });
       await updateDoc(doc(db, "fichas", fichaId), { inventario: inv });
     };
 
@@ -2474,25 +2549,86 @@
       await updateDoc(doc(db, "fichas", fichaId), { inventario: inv });
     };
 
-    window.usarItemCura = async (uid) => {
-      const inv = [...(fichaDoc.inventario || [])];
+    window.usarItemCura = (uid) => {
+      const item = (fichaDoc.inventario || []).find(i => i.uid === uid);
+      if (!item) return;
+      const usos = item.usosAtuais ?? item.usosMax ?? 1;
+      if (usos <= 0) return mostrarToast('Sem usos restantes!');
+
+      const bonusMed = computado.pericias['Medicina']?.val || 0;
+      const bonusItem = parseInt(item.curaBonus) || 0;
+      const nomeLow = String(item.nome || '').toLowerCase();
+      const exigeMed = nomeLow.includes('kit') || nomeLow.includes('improvisado');
+
+      abrirModal(`🩹 Usar ${escHtml(item.nome)}`, `
+        <div style="display:grid; gap:10px; font-size:12.5px">
+          <div class="mut" style="font-style:normal">
+            Fórmula: <b>${escHtml(item.curaFormula || '1d4')}</b> · Usos: <b>${usos}</b> · Medicina: <b>+${bonusMed}</b>${bonusItem ? ` · Item: <b>${bonusItem > 0 ? '+' : ''}${bonusItem}</b>` : ''}
+          </div>
+          ${exigeMed && bonusMed === 0 ? `<div style="color:#f59e0b; font-size:11.5px">⚠ Pelo livro, ${escHtml(item.nome)} exige conhecimento em Medicina para curar HP (leigos usam apenas para estabilizar).</div>` : ''}
+          <label style="display:grid; gap:4px">
+            <span class="cz" style="font-size:11px; color:var(--acc)">Dificuldade do Teste (ERU + DES + Medicina)</span>
+            <select id="cura-dt">
+              <option value="14">DT 14 — Ferimento Leve</option>
+              <option value="15" selected>DT 15 — Ferimento Médio</option>
+              <option value="18">DT 18 — Ferimento Grave</option>
+              <option value="0">Sem teste (Mestre dispensou)</option>
+            </select>
+          </label>
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer">
+            <input type="checkbox" id="cura-combate">
+            <span>Em combate (cura reduzida pela metade)</span>
+          </label>
+          <button class="btn pri" style="padding:8px" onclick="confirmarUsoItemCura('${uid}')">🎲 Rolar Teste e Aplicar Cura</button>
+        </div>
+      `);
+    };
+
+    window.confirmarUsoItemCura = async (uid) => {
+      const inv = (fichaDoc.inventario || []).map(x => ({ ...x }));
       const item = inv.find(i => i.uid === uid);
       if (!item) return;
       const usos = item.usosAtuais ?? item.usosMax ?? 1;
       if (usos <= 0) return mostrarToast('Sem usos restantes!');
 
-      const m = String(item.curaFormula || '1d4').match(/^(\d+)d(\d+)([+-]\d+)?$/i);
-      const qtd = m ? parseInt(m[1]) : 1, faces = m ? parseInt(m[2]) : 4, b = m ? parseInt(m[3] || 0) : 0;
-      const dados = Array.from({ length: qtd }, () => 1 + Math.floor(Math.random() * faces));
-      const cura = dados.reduce((a, x) => a + x, 0) + b;
+      const dt = parseInt(getEl('#cura-dt')?.value) || 0;
+      const emCombate = Boolean(getEl('#cura-combate')?.checked);
+      fecharModal();
 
       item.usosAtuais = usos - 1;
+      let detalhesTeste = '';
+
+      if (dt > 0) {
+        const qtdDados = (computado.attr.erudicao || 0) + (computado.attr.destreza || 0);
+        const r20 = () => 1 + Math.floor(Math.random() * 20);
+        const ehDef = qtdDados === 0;
+        const dadosT = ehDef ? [r20(), r20()] : Array.from({ length: qtdDados }, r20);
+        const escDado = ehDef ? Math.min(...dadosT) : Math.max(...dadosT);
+        const modCrit = (dadosT.filter(d => d === 20).length - dadosT.filter(d => d === 1).length) * 2;
+        const med = computado.pericias['Medicina']?.val || 0;
+        const bItem = parseInt(item.curaBonus) || 0;
+        const penArm = computado.penDes || 0;
+        const resTeste = escDado + med + bItem + penArm + modCrit;
+        detalhesTeste = `Teste ERU+DES+Med: ${resTeste} vs DT ${dt} ([${dadosT.join(',')}] + Med:${med}${bItem ? ` + Item:${bItem}` : ''}${penArm ? ` + Arm:${penArm}` : ''}${modCrit ? ` + Crít:${modCrit}` : ''}) · `;
+
+        if (resTeste < dt) {
+          await updateDoc(doc(db, "fichas", fichaId), { inventario: inv });
+          await registrarRolagemMesa(resTeste, `Cura FALHOU (${item.nome})`, detalhesTeste + 'Uso consumido, 0 HP recuperados.');
+          mostrarToast(`Teste de Medicina falhou (${resTeste} vs DT ${dt})!`);
+          return;
+        }
+      }
+
+      const rol = rolarFormulaDados(item.curaFormula || '1d4');
+      const curaBruta = Math.max(1, rol.total);
+      const curaFinal = emCombate ? Math.max(1, Math.floor(curaBruta / 2)) : curaBruta;
+
       const cur = obterRecursosAtuais();
-      cur.hp = Math.min(maximosRecursos.hp, cur.hp + cura);
+      cur.hp = Math.min(maximosRecursos.hp, cur.hp + curaFinal);
 
       await updateDoc(doc(db, "fichas", fichaId), { inventario: inv, recursosAtuais: cur });
-      await registrarRolagemMesa(cura, `Cura (${item.nome})`, `[${dados.join(',')}] → HP ${cur.hp}/${maximosRecursos.hp}`);
-      mostrarToast(`+${cura} HP recuperados!`);
+      await registrarRolagemMesa(curaFinal, `Cura${emCombate ? ' (Combate ½)' : ''} (${item.nome})`, `${detalhesTeste}${rol.texto}${emCombate ? ` ÷2 = ${curaFinal}` : ''} → HP ${cur.hp}/${maximosRecursos.hp}`);
+      mostrarToast(`+${curaFinal} HP recuperados!`);
     };
 
     window.abrirModalCatalogoItens = () => {
@@ -2615,7 +2751,7 @@
     }
 
     /* ---------- Rolagens ---------- */
-    window.executarRolarDado = async () => {
+    window.executarRolarDado = async (modExtra = 0) => {
       if (!selecaoTeste.attrs.length) return mostrarToast('Adicione ao menos um atributo.');
 
       const habObj = selecaoTeste.hab && computado.habilidades.find(x => x.id === selecaoTeste.hab);
@@ -2639,33 +2775,50 @@
       const margemBase = eq?.categoria === 'arma' ? (parseInt(eq.criticoMargem) || 20) : 20;
       const margemCrit = Math.max(2, margemBase + (habObj?.critMod || 0));
 
-      const critico = (dadosRolados.filter(d => d >= margemCrit).length - dadosRolados.filter(d => d === 1).length) * 2;
+      const qtd20 = dadosRolados.filter(d => d === 20).length;
+      const qtd1 = dadosRolados.filter(d => d === 1).length;
+      const critico = (qtd20 - qtd1) * 2;
+      const atingiuMargem = dadoEscolhido >= margemCrit;
+      const deuDanoCritico = atingiuMargem && qtd1 === 0;
+      const critAnulado = atingiuMargem && qtd1 > 0;
+
       const bonusPericia = selecaoTeste.per ? (computado.pericias[selecaoTeste.per]?.val || 0) : 0;
       const bonusHabilidade = habObj?.ef ? habObj.ef.v : 0;
       const bonusEquip = eq && modoEq === 'ataque' ? (parseInt(eq.ga) || 0) * 2 : (eq && modoEq === 'bloqueio' ? (parseInt(eq.gd) || 0) * 2 : 0);
+      const penArmadura = selecaoTeste.attrs.includes('destreza') ? (computado.penDes || 0) : 0;
 
-      const total = dadoEscolhido + bonusPericia + bonusHabilidade + bonusEquip + critico;
+      const extraNum = parseInt(modExtra) || 0;
+      const total = dadoEscolhido + bonusPericia + bonusHabilidade + bonusEquip + penArmadura + extraNum + critico;
       const indiceEscolhido = dadosRolados.indexOf(dadoEscolhido);
+
+      const tagTexto = deuDanoCritico
+        ? `💥 CRÍTICO (${margemCrit}+)${critico > 0 ? ` · +${critico}` : ''}`
+        : critAnulado
+          ? `Crítico anulado por 1 (${critico})`
+          : critico > 0
+            ? `20 Nat. +${critico}`
+            : critico < 0
+              ? `Desastre ${critico}`
+              : `Padrão (${margemCrit}+)`;
+      const tagCor = deuDanoCritico || critico > 0 ? 'color:#4cc36f' : (critAnulado || critico < 0 ? 'color:#e05555' : '');
 
       const elOutput = getEl('#out');
       elOutput.hidden = false;
       elOutput.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:baseline">
           <span class="tot">${total}</span>
-          <span class="tag" style="${critico > 0 ? 'color:#4cc36f' : critico < 0 ? 'color:#e05555' : ''}">
-            ${critico > 0 ? 'Crítico +' + critico : critico < 0 ? 'Desastre ' + critico : `Padrão (${margemCrit}+)`}
-          </span>
+          <span class="tag" style="${tagCor}">${tagTexto}</span>
         </div>
         <div class="mut" style="font-style:normal; font-family:monospace">
-          [${selecaoTeste.attrs.map(obterSiglaAtributo).join('+')}] d20:${dadoEscolhido} + Per:${bonusPericia} + Hab:${bonusHabilidade} + Eq:${bonusEquip} + Crít:${critico}
+          [${selecaoTeste.attrs.map(obterSiglaAtributo).join('+')}] d20:${dadoEscolhido} + Per:${bonusPericia} + Hab:${bonusHabilidade} + Eq:${bonusEquip}${penArmadura ? ` + Arm:${penArmadura}` : ''}${extraNum ? ` + Mod:${extraNum}` : ''} + Crít:${critico}
         </div>
         <div>
           ${dadosRolados.map((d, i) => `<span class="die ${i === indiceEscolhido ? 'pk' : ''}">${d}</span>`).join('')}
         </div>
       `;
 
-      const desc = `[${selecaoTeste.attrs.map(obterSiglaAtributo).join('+')}]${selecaoTeste.per ? ` · ${selecaoTeste.per}` : ''}${habObj ? ` · ${habObj.nome}` : ''}`;
-      const det = `Dados [${dadosRolados.join(',')}] · Per +${bonusPericia} · Hab +${bonusHabilidade} · Eq +${bonusEquip} · Crít ${critico}`;
+      const desc = `[${selecaoTeste.attrs.map(obterSiglaAtributo).join('+')}]${selecaoTeste.per ? ` · ${selecaoTeste.per}` : ''}${habObj ? ` · ${habObj.nome}` : ''}${deuDanoCritico ? ' · 💥 CRÍTICO' : critAnulado ? ' · Crít. anulado' : ''}`;
+      const det = `Dados [${dadosRolados.join(',')}] · Per +${bonusPericia} · Hab +${bonusHabilidade} · Eq +${bonusEquip}${penArmadura ? ` · Arm ${penArmadura}` : ''}${extraNum ? ` · Mod ${extraNum > 0 ? '+' : ''}${extraNum}` : ''} · Crít ${critico}`;
       await registrarRolagemMesa(total, desc, det);
     };
 
@@ -2678,10 +2831,25 @@
       const qtd = m ? parseInt(m[1]) : 1, faces = m ? parseInt(m[2]) : 6, b = m ? parseInt(m[3] || 0) : 0;
       const dados = Array.from({ length: qtd }, () => 1 + Math.floor(Math.random() * faces));
       const mult = ehCrit ? (parseInt(eq.criticoMult) || 2) : 1;
-      const pot = computado.attr.potencia || 0;
-      const total = ((dados.reduce((a, x) => a + x, 0) + b) * mult) + pot;
+      const usaPot = armaUsaPotencia(eq);
+      const pot = usaPot ? (computado.attr.potencia || 0) : 0;
+      const extraCrit = ehCrit ? rolarFormulaDados(eq.criticoExtra) : { total: 0, texto: '' };
+      const total = ((dados.reduce((a, x) => a + x, 0) + b) * mult) + pot + extraCrit.total;
 
-      await registrarRolagemMesa(total, `Dano ${ehCrit ? 'CRÍTICO ' : ''}(${eq.nome})`, `${eq.dano} [${dados.join(',')}]${ehCrit ? ` ×${mult}` : ''} + POT(${pot})`);
+      const desc = `Dano ${ehCrit ? 'CRÍTICO ' : ''}(${eq.nome})`;
+      const det = `${eq.dano} [${dados.join(',')}]${ehCrit ? ` ×${mult}` : ''}${usaPot ? ` + POT(${pot})` : ' (à distância)'}${extraCrit.texto ? ` + Extra(${extraCrit.texto})` : ''}`;
+
+      const elOutput = getEl('#out');
+      elOutput.hidden = false;
+      elOutput.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:baseline">
+          <span class="tot">${total}</span>
+          <span class="tag" style="${ehCrit ? 'color:#f59e0b' : 'color:#e05555'}">${ehCrit ? `💥 Dano Crítico ×${mult}` : '💥 Dano Normal'}</span>
+        </div>
+        <div class="mut" style="font-style:normal; font-family:monospace">${escHtml(det)}</div>
+      `;
+
+      await registrarRolagemMesa(total, desc, det);
     };
 
     window.executarDadoLivre = async () => {
@@ -2749,7 +2917,7 @@
             atualizarBotaoDanoArma();
           }
           renderizarSelecaoTeste();
-          executarRolarDado();
+          executarRolarDado(macro.modExtra || 0);
         };
         div.querySelector('.x').onclick = async () => {
           const novas = [...lista];
@@ -2809,37 +2977,49 @@
     /* ---------- Descanso ---------- */
     window.abrirModalDescanso = () => {
       abrirModal('Realizar Descanso', `
-        <div style="display:grid; gap:8px">
-          <button class="btn" style="text-align:left; padding:8px" onclick="executarDescanso('curto')">
-            <b class="cz" style="color:var(--acc)">⏳ Pausa Curta</b><br>
-            <span class="mut" style="font-style:normal">Recupera 1d6 + Vigor (PE-F) e 1d6 + Ímpeto (PE-M).</span>
-          </button>
-          <button class="btn" style="text-align:left; padding:8px" onclick="executarDescanso('longo')">
-            <b class="cz" style="color:#4cc36f">🌙 Descanso Longo</b><br>
-            <span class="mut" style="font-style:normal">Restaura PE-F e PE-M ao máximo, e recupera 1d4 + Vigor (HP) e 1d4 + Ímpeto (SAN).</span>
-          </button>
+        <div style="display:grid; gap:10px">
+          <div style="border:1px solid var(--line); border-radius:8px; padding:10px; display:grid; gap:6px">
+            <b class="cz" style="color:var(--acc)">⏳ Pausa Curta</b>
+            <label style="display:flex; align-items:center; gap:6px; font-size:12px; cursor:pointer">
+              <input type="checkbox" id="desc-racao" checked>
+              <span>Com Ração e Água (1d6+VIG PE-F e 1d6+ÍMP PE-M; sem = 1d4 cada)</span>
+            </label>
+            <button class="btn pri" style="padding:6px" onclick="executarDescanso('curto')">Executar Pausa Curta</button>
+          </div>
+          <div style="border:1px solid var(--line); border-radius:8px; padding:10px; display:grid; gap:6px">
+            <b class="cz" style="color:#4cc36f">🌙 Descanso Longo</b>
+            <select id="desc-local" style="font-size:12px">
+              <option value="seguro">🏠 Local Seguro / Confortável (PEs máx · 1d6+VIG×2 HP · 1+ÍMP×2 SAN)</option>
+              <option value="inospito">⛺ Inóspito / Acampamento (PEs máx · 1d4+VIG HP · 1+ÍMP SAN)</option>
+            </select>
+            <button class="btn pri" style="padding:6px" onclick="executarDescanso('longo')">Executar Descanso Longo</button>
+          </div>
         </div>
       `);
     };
 
     window.executarDescanso = async (tipo) => {
       const cur = obterRecursosAtuais();
+      const vig = computado.attr.vigor || 0;
+      const imp = computado.attr.impeto || 0;
       if (tipo === 'curto') {
-        const r1 = (1 + Math.floor(Math.random() * 6)) + (computado.attr.vigor || 0);
-        const r2 = (1 + Math.floor(Math.random() * 6)) + (computado.attr.impeto || 0);
+        const comRacao = Boolean(getEl('#desc-racao')?.checked);
+        const r1 = comRacao ? (1 + Math.floor(Math.random() * 6)) + vig : (1 + Math.floor(Math.random() * 4));
+        const r2 = comRacao ? (1 + Math.floor(Math.random() * 6)) + imp : (1 + Math.floor(Math.random() * 4));
         cur.pef = Math.min(maximosRecursos.pef, cur.pef + r1);
         cur.pem = Math.min(maximosRecursos.pem, cur.pem + r2);
         await updateDoc(doc(db, "fichas", fichaId), { recursosAtuais: cur });
-        await registrarRolagemMesa(r1 + r2, 'Pausa Curta', `+${r1} PE-F e +${r2} PE-M`);
+        await registrarRolagemMesa(r1 + r2, `Pausa Curta (${comRacao ? 'Com Ração' : 'Sem Ração'})`, `+${r1} PE-F e +${r2} PE-M`);
       } else {
-        const rHp = (1 + Math.floor(Math.random() * 4)) + (computado.attr.vigor || 0);
-        const rSan = (1 + Math.floor(Math.random() * 4)) + (computado.attr.impeto || 0);
+        const seguro = (getEl('#desc-local')?.value || 'seguro') === 'seguro';
+        const rHp = seguro ? (1 + Math.floor(Math.random() * 6)) + (vig * 2) : (1 + Math.floor(Math.random() * 4)) + vig;
+        const rSan = seguro ? 1 + (imp * 2) : 1 + imp;
         cur.hp = Math.min(maximosRecursos.hp, cur.hp + rHp);
         cur.san = Math.min(maximosRecursos.san, cur.san + rSan);
         cur.pef = maximosRecursos.pef;
         cur.pem = maximosRecursos.pem;
         await updateDoc(doc(db, "fichas", fichaId), { recursosAtuais: cur });
-        await registrarRolagemMesa(rHp + rSan, 'Descanso Longo', `PEs restaurados · +${rHp} HP e +${rSan} SAN`);
+        await registrarRolagemMesa(rHp + rSan, `Descanso Longo (${seguro ? 'Seguro' : 'Inóspito'})`, `PEs restaurados · +${rHp} HP e +${rSan} SAN`);
       }
       fecharModal();
     };
@@ -3111,8 +3291,11 @@
       if (desb.has(node.id)) return { st: 'done', msg: 'Desbloqueado' };
 
       // Limite de profundidade liberada pelo Mestre em Estigmas
-      if (modInfo.modo === 'estigma' && typeof modInfo.maxDepth === 'number' && (node._depth || 0) > modInfo.maxDepth) {
-        return { st: 'lock', msg: `Bloqueado pelo Mestre (liberado até nível ${modInfo.maxDepth}).` };
+      if (modInfo.modo === 'estigma' && typeof modInfo.maxDepth === 'number') {
+        const profCalculada = typeof node._depth === 'number' ? node._depth : obterAncestraisNo(arvore, node.id).length;
+        if (profCalculada > modInfo.maxDepth) {
+          return { st: 'lock', msg: `Bloqueado pelo Mestre (liberado até nível ${modInfo.maxDepth}).` };
+        }
       }
 
       // Verifica trava de Condição Familiar (Ramo de Legado Familiar ou Ensinamento Único)
@@ -3340,7 +3523,7 @@
         const desb = new Set((fichaDoc.nosDesbloqueados || {})[arvore.id] || []);
 
         (arvore.nos || []).forEach(n => {
-          const tEl = getEl(`#tv-n-${n.id}`);
+          const tEl = document.getElementById(`tv-n-${n.id}`);
           if (!tEl) return;
 
           const filhos = (arvore.nos || []).filter(f => (f.requisitos || []).includes(n.id));
@@ -3359,7 +3542,7 @@
           }
 
           (n.requisitos || []).forEach(rId => {
-            const sEl = getEl(`#tv-n-${rId}`);
+            const sEl = document.getElementById(`tv-n-${rId}`);
             const paiObj = nodeMap.get(rId);
             if (!sEl) return;
 
@@ -3465,15 +3648,23 @@
       }
 
       if (st.st === 'avail') {
-        getEl('#btn-exec-compra').onclick = async () => {
+        const btnCompra = getEl('#btn-exec-compra');
+        btnCompra.onclick = async () => {
+          if (btnCompra.disabled) return;
+          const nosAtuais = (fichaDoc.nosDesbloqueados || {})[arvore.id] || [];
+          if (nosAtuais.includes(node.id)) return mostrarToast('Nó já desbloqueado.');
+
           const custo = parseInt(node.custoPontos) || 1;
+          const saldoAtual = usaPtEstigma ? (fichaDoc.pontosEstigma || 0) : (fichaDoc.pontosEvolucao || 0);
+          if (saldoAtual < custo) return mostrarToast('Pontos insuficientes!');
+
           const upd = {
-            [`nosDesbloqueados.${arvore.id}`]: [...((fichaDoc.nosDesbloqueados || {})[arvore.id] || []), node.id]
+            [`nosDesbloqueados.${arvore.id}`]: [...nosAtuais, node.id]
           };
           if (usaPtEstigma) {
-            upd.pontosEstigma = (fichaDoc.pontosEstigma || 0) - custo;
+            upd.pontosEstigma = saldoAtual - custo;
           } else {
-            upd.pontosEvolucao = (fichaDoc.pontosEvolucao || 0) - custo;
+            upd.pontosEvolucao = saldoAtual - custo;
           }
           if (temOpcoes) {
             const esc = getEl('#sel-opt-amb').value;
@@ -3483,10 +3674,17 @@
             }
             upd[`escolhasAmbiguas.${node.id}`] = esc;
           }
-          await updateDoc(doc(db, "fichas", fichaId), upd);
-          box.hidden = true;
-          noInspecionadoId = null;
-          mostrarToast(`"${node.titulo}" desbloqueado!`);
+          btnCompra.disabled = true;
+          try {
+            await updateDoc(doc(db, "fichas", fichaId), upd);
+            box.hidden = true;
+            noInspecionadoId = null;
+            mostrarToast(`"${node.titulo}" desbloqueado!`);
+          } catch (err) {
+            btnCompra.disabled = false;
+            console.error(err);
+            mostrarToast('Erro ao desbloquear nó.');
+          }
         };
       }
     }
@@ -3497,18 +3695,23 @@
       cont.innerHTML = lista.length ? lista.map(r => `
         <div class="hist-item">
           <div style="display:flex; justify-content:space-between; align-items:baseline">
-            <b class="cz" style="color:var(--acc); font-size:11px">${r.personagemNome || 'Personagem'}</b>
-            <b class="cz" style="font-size:16px; color:var(--acc)">${r.total}</b>
+            <b class="cz" style="color:var(--acc); font-size:11px">${escHtml(r.personagemNome || 'Personagem')}</b>
+            <b class="cz" style="font-size:16px; color:var(--acc)">${escHtml(r.total)}</b>
           </div>
-          <div style="font-size:11px">${r.descricao || ''}</div>
-          <div class="mut" style="font-style:normal; font-family:monospace; font-size:10px">${r.detalhes || ''}</div>
+          <div style="font-size:11px">${escHtml(r.descricao || '')}</div>
+          <div class="mut" style="font-style:normal; font-family:monospace; font-size:10px">${escHtml(r.detalhes || '')}</div>
         </div>
       `).join('') : '<span class="mut">Nenhuma rolagem ainda.</span>';
     }
 
     /* ---------- Inicialização e Listeners Tempo Real ---------- */
     function sincronizarTelaCompleta() {
-      if (!mesaDados || !fichaDoc) return;
+      if (!mesaDados || !fichaDoc || !usuarioAtual) return;
+      const podeAcessar = fichaDoc.donoId === usuarioAtual.uid || mesaDados.mestreId === usuarioAtual.uid;
+      if (!podeAcessar) {
+        alert('Você não tem permissão para acessar esta ficha.');
+        return window.location.href = `mesa.html?id=${mesaId}`;
+      }
       RAIZES = {
         ...RAIZES_PADRAO,
         ...(mesaDados.raizesDisponiveis || {})
@@ -3541,32 +3744,47 @@
       }
     }
 
+    let unsubMesaFicha = null, unsubDocFicha = null, unsubRolFicha = null;
+    let interfaceInicializada = false;
+
     onAuthStateChanged(auth, (user) => {
       if (!user) return window.location.href = '../index.html';
+      usuarioAtual = user;
 
-      construirInterfaceRecursos();
-      montarColunasLayout();
-      inicializarDragAndDrop();
+      if (!interfaceInicializada) {
+        interfaceInicializada = true;
+        construirInterfaceRecursos();
+        montarColunasLayout();
+        inicializarDragAndDrop();
+      }
 
-      onSnapshot(doc(db, "mesas", mesaId), (snap) => {
+      unsubMesaFicha?.(); unsubDocFicha?.(); unsubRolFicha?.();
+
+      unsubMesaFicha = onSnapshot(doc(db, "mesas", mesaId), (snap) => {
         if (!snap.exists()) return window.location.href = '../index.html';
         mesaDados = snap.data();
         sincronizarTelaCompleta();
-      });
+      }, (err) => console.error('Erro ao ler mesa:', err));
 
-      onSnapshot(doc(db, "fichas", fichaId), (snap) => {
+      unsubDocFicha = onSnapshot(doc(db, "fichas", fichaId), (snap) => {
         if (!snap.exists()) return window.location.href = `mesa.html?id=${mesaId}`;
         fichaDoc = snap.data();
         sincronizarTelaCompleta();
+      }, (err) => {
+        console.error('Erro ao ler ficha:', err);
+        if (err?.code === 'permission-denied') {
+          alert('Sem permissão para acessar esta ficha.');
+          window.location.href = `mesa.html?id=${mesaId}`;
+        }
       });
 
       const qRolagens = query(collection(db, "rolagens"), where("mesaId", "==", mesaId));
-      onSnapshot(qRolagens, (snap) => {
+      unsubRolFicha = onSnapshot(qRolagens, (snap) => {
         const lista = [];
         snap.forEach(d => lista.push(d.data()));
         lista.sort((a, b) => (b.criadoEm?.toMillis?.() || Date.now()) - (a.criadoEm?.toMillis?.() || Date.now()));
         renderizarHistoricoLateral(lista.slice(0, 25));
-      });
+      }, (err) => console.error('Erro ao ler rolagens:', err));
     });
   </script>
 </body>

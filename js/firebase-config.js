@@ -23,7 +23,8 @@ import {
   serverTimestamp,// <-- ADICIONAR
   onSnapshot,
   arrayUnion,
-  increment
+  increment,
+  writeBatch
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -52,7 +53,23 @@ export async function loginComGoogle() {
 
 export async function deslogar() {
   await signOut(auth);
-  window.location.href = "/index.html";
+  const emSubpasta = /\/paginas\//i.test(window.location.pathname);
+  window.location.href = emSubpasta ? "../index.html" : "index.html";
+}
+
+export function escHtml(str) {
+  return String(str ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+export function safeUrl(url) {
+  const s = String(url ?? '').trim();
+  if (!s) return '';
+  if (/^https?:\/\//i.test(s) || /^data:image\/(png|jpeg|jpg|webp|gif|svg\+xml);/i.test(s)) {
+    return s.replace(/["'()\\<>]/g, encodeURIComponent);
+  }
+  return '';
 }
 
 export {
@@ -72,6 +89,7 @@ export {
   serverTimestamp,// <-- ADICIONAR
   onSnapshot,
   arrayUnion,
-  increment
+  increment,
+  writeBatch
 };
 

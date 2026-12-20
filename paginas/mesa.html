@@ -166,7 +166,7 @@
                 <input type="number" id="cfg-pass-misto" min="0" max="5" class="w-full mt-1 bg-stone-900 border border-stone-700 rounded px-2 py-1 font-mono text-gold-300">
               </div>
             </div>
-            <p class="text-[10px] text-stone-500">Órfãos ganham automaticamente +2 passatempos extras.</p>
+            <p class="text-[10px] text-stone-500">Órfãos ganham automaticamente +1 passatempo extra.</p>
           </div>
 
           <div class="bg-stone-950 p-3.5 rounded border border-stone-800 space-y-2 flex flex-col justify-between">
@@ -764,7 +764,7 @@
 
   <script type="module">
     import {
-      auth, db, onAuthStateChanged,
+      auth, db, onAuthStateChanged, escHtml, safeUrl, writeBatch,
       doc, updateDoc, addDoc, deleteDoc, getDocs,
       collection, query, where, onSnapshot, serverTimestamp
     } from '../js/firebase-config.js';
@@ -840,6 +840,11 @@
       };
     })();
 
+    let unsubMesa = null;
+    let unsubFichas = null;
+    let unsubRolagens = null;
+    let papelFichasAtual = null;
+
     onAuthStateChanged(auth, (user) => {
       if (!user) return window.location.href = '../index.html';
       usuarioAtual = user;
@@ -847,13 +852,23 @@
     });
 
     function iniciarListeners() {
-      onSnapshot(doc(db, "mesas", mesaId), (snap) => {
+      unsubMesa?.(); unsubFichas?.(); unsubRolagens?.();
+      unsubMesa = unsubFichas = unsubRolagens = null;
+      papelFichasAtual = null;
+
+      unsubMesa = onSnapshot(doc(db, "mesas", mesaId), (snap) => {
         if (!snap.exists()) {
           alert("Mesa não encontrada!");
           return window.location.href = '../index.html';
         }
         mesaDados = snap.data();
         souMestre = mesaDados.mestreId === usuarioAtual.uid;
+        const ehMembro = souMestre || (mesaDados.jogadores || []).includes(usuarioAtual.uid);
+        if (!ehMembro) {
+          alert("Você não participa desta mesa. Entre usando o código de convite.");
+          return window.location.href = '../index.html';
+        }
+
         regrasAtuais = {
           ...REGRAS_PADRAO,
           ...(mesaDados.regras || {}),
@@ -865,22 +880,28 @@
           renderizarGavetaRegras();
           renderizarCatalogoItens();
         }
-      });
 
-      const qFichas = query(collection(db, "fichas"), where("mesaId", "==", mesaId));
-      onSnapshot(qFichas, (snapshot) => {
-        const fichas = [];
-        snapshot.forEach(d => fichas.push({ id: d.id, ...d.data() }));
-        renderizarListaFichas(fichas);
-      });
+        if (papelFichasAtual !== souMestre) {
+          papelFichasAtual = souMestre;
+          unsubFichas?.();
+          const qFichas = souMestre
+            ? query(collection(db, "fichas"), where("mesaId", "==", mesaId))
+            : query(collection(db, "fichas"), where("mesaId", "==", mesaId), where("donoId", "==", usuarioAtual.uid));
+          unsubFichas = onSnapshot(qFichas, (snapshot) => {
+            const fichas = [];
+            snapshot.forEach(d => fichas.push({ id: d.id, ...d.data() }));
+            renderizarListaFichas(fichas);
+          }, (err) => console.error("Erro ao ler fichas:", err));
+        }
+      }, (err) => console.error("Erro ao ler mesa:", err));
 
       const qRolagens = query(collection(db, "rolagens"), where("mesaId", "==", mesaId));
-      onSnapshot(qRolagens, (snapshot) => {
+      unsubRolagens = onSnapshot(qRolagens, (snapshot) => {
         const lista = [];
         snapshot.forEach(d => lista.push({ id: d.id, ...d.data() }));
         lista.sort((a, b) => (b.criadoEm?.toMillis?.() || Date.now()) - (a.criadoEm?.toMillis?.() || Date.now()));
         renderizarFeedRolagens(lista.slice(0, 30));
-      });
+      }, (err) => console.error("Erro ao ler rolagens:", err));
     }
 
     function renderizarCabecalhoMesa() {
@@ -1418,8 +1439,9 @@
         }
 
         const borda = BORDA_PESO[it.peso] || 'border-stone-700';
-        const thumb = it.imagem
-          ? `<img src="${it.imagem}" alt="${it.nome}" class="w-12 h-12 rounded-lg object-cover border-2 ${borda} shrink-0">`
+        const imgUrl = safeUrl(it.imagem);
+        const thumb = imgUrl
+          ? `<img src="${imgUrl}" alt="${escHtml(it.nome)}" class="w-12 h-12 rounded-lg object-cover border-2 ${borda} shrink-0">`
           : `<div class="w-12 h-12 rounded-lg bg-stone-900 border-2 ${borda} flex items-center justify-center text-xl shrink-0">${ICONE_CATEGORIA[it.categoria] || '🎒'}</div>`;
 
         return `
@@ -1428,15 +1450,15 @@
               ${thumb}
               <div class="space-y-1 min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <strong class="font-cinzel text-gold-300 truncate">${it.nome}</strong>
-                  <span class="px-1.5 py-0.5 rounded bg-stone-900 text-stone-400 font-mono text-[10px] uppercase">${it.peso}</span>
+                  <strong class="font-cinzel text-gold-300 truncate">${escHtml(it.nome)}</strong>
+                  <span class="px-1.5 py-0.5 rounded bg-stone-900 text-stone-400 font-mono text-[10px] uppercase">${escHtml(it.peso)}</span>
                 </div>
                 ${stats ? `<div class="font-mono text-[11px] text-stone-300">${stats}</div>` : ''}
-                ${it.descricao ? `<p class="text-stone-400 text-[11px] line-clamp-2">${it.descricao}</p>` : ''}
-                ${it.habilidade ? `<div class="text-[11px] text-purple-300">✨ <strong>${it.habilidade.nome}</strong> ${it.habilidade.custo ? `(${it.habilidade.custo})` : ''}: ${it.habilidade.efeito}</div>` : ''}
+                ${it.descricao ? `<p class="text-stone-400 text-[11px] line-clamp-2">${escHtml(it.descricao)}</p>` : ''}
+                ${it.habilidade ? `<div class="text-[11px] text-purple-300">✨ <strong>${escHtml(it.habilidade.nome)}</strong> ${it.habilidade.custo ? `(${escHtml(it.habilidade.custo)})` : ''}: ${escHtml(it.habilidade.efeito)}</div>` : ''}
               </div>
             </div>
-            <button data-del-item="${it.id}" class="text-stone-500 hover:text-red-400 shrink-0">✕</button>
+            <button data-del-item="${escHtml(it.id)}" class="text-stone-500 hover:text-red-400 shrink-0">✕</button>
           </div>
         `;
       }).join('');
@@ -1474,39 +1496,39 @@
       const h = ficha.raizesHeranca || {};
       const cond = normalizarCondicaoFamiliar(h.tipo);
       const raizPrincipal = cond === 'orfao' ? 'Órfão' : (h.r1 || '');
-      const bonusRaiz = (mesaDados?.raizesDisponiveis || RAIZES_PADRAO)[raizPrincipal] || [0, 0, 0, 0];
+      const raizesMescladas = { ...RAIZES_PADRAO, ...(mesaDados?.raizesDisponiveis || {}) };
+      const bonusRaiz = raizesMescladas[raizPrincipal] || [0, 0, 0, 0];
 
       const attr = { ...(ficha.atributosBase || {}) };
-      const bonusArvoreRec = {
-        hp: ficha.bonusRecursosArvore?.hp || 0,
-        san: ficha.bonusRecursosArvore?.san || 0,
-        pef: ficha.bonusRecursosArvore?.pef || 0,
-        pem: ficha.bonusRecursosArvore?.pem || 0
-      };
+      const bonusArvoreRec = { hp: 0, san: 0, pef: 0, pem: 0 };
 
-      const arvores = mesaDados?.arvores || [];
+      const arvoresMesa = mesaDados?.arvores || [];
+      const idsMesa = new Set(arvoresMesa.map(a => a.id));
+      const arvores = [...ARVORES_PADRAO.filter(a => !idsMesa.has(a.id)), ...arvoresMesa];
       const escolhasAmbiguas = ficha.escolhasAmbiguas || {};
 
       Object.entries(ficha.nosDesbloqueados || {}).forEach(([arvId, nosIds]) => {
         const arv = arvores.find(a => a.id === arvId);
         if (!arv) return;
-        (nosIds || []).forEach(noId => {
+        [...new Set(nosIds || [])].forEach(noId => {
           const no = (arv.nos || []).find(n => n.id === noId);
           if (!no) return;
 
-          if (no.efeitoTipo === 'atributo' && no.efeitoAlvo) {
-            attr[no.efeitoAlvo] = (attr[no.efeitoAlvo] || 0) + (parseInt(no.efeitoValor) || 1);
-          }
-
           if ((no.tipoRecompensa === 'atributo' || no.tipoRecompensa === 'ambiguo') && no.opcoesAmbiguas) {
-            const escId = escolhasAmbiguas[no.id] || escolhasAmbiguas[`${arvId}_${no.id}`];
+            const escId = escolhasAmbiguas[no.id] || escolhasAmbiguas[`${arvId}_${no.id}`] || 'a';
             const opc = no.opcoesAmbiguas.find(o => o.idOpcao === escId) || no.opcoesAmbiguas[0];
-            if (opc && (!opc.tipo || opc.tipo === 'atributo') && opc.attr) {
-              attr[opc.attr] = (attr[opc.attr] || 0) + (parseInt(opc.val) || 1);
+            if (opc) {
+              const tipoOpt = opc.tipo || (opc.attr ? 'atributo' : (opc.habilidade ? 'habilidade' : 'outro'));
+              if (tipoOpt === 'atributo' && opc.attr) {
+                attr[opc.attr] = (attr[opc.attr] || 0) + (parseInt(opc.val) || 1);
+              } else if (tipoOpt === 'habilidade' && opc.habilidade?.efTipo) {
+                const k = opc.habilidade.efTipo;
+                if (bonusArvoreRec[k] !== undefined) bonusArvoreRec[k] += (parseInt(opc.habilidade.efVal) || 0);
+              }
             }
           }
 
-          if (no.tipoRecompensa === 'habilidade' && no.conteudo && no.conteudo.efTipo) {
+          if (no.tipoRecompensa === 'habilidade' && no.conteudo?.efTipo) {
             const k = no.conteudo.efTipo;
             const v = parseInt(no.conteudo.efVal) || 0;
             if (bonusArvoreRec[k] !== undefined) bonusArvoreRec[k] += v;
@@ -1866,8 +1888,8 @@
             <div class="space-y-2.5">
               <div class="flex justify-between items-start gap-2">
                 <div>
-                  <h3 class="font-cinzel font-bold text-base text-gold-300">${f.nome}</h3>
-                  <p class="text-[11px] text-stone-400">${f.donoNome || '—'} · ${origemTxt}</p>
+                  <h3 class="font-cinzel font-bold text-base text-gold-300">${escHtml(f.nome)}</h3>
+                  <p class="text-[11px] text-stone-400">${escHtml(f.donoNome || '—')} · ${escHtml(origemTxt)}</p>
                 </div>
                 <span class="px-2 py-0.5 rounded text-[10px] font-mono ${f.criacaoFinalizada ? 'bg-emerald-950 text-emerald-300 border border-emerald-700' : 'bg-sky-950 text-sky-300 border border-sky-700'}">
                   ${f.criacaoFinalizada ? '🔒 Finalizada' : '✏️ Em Criação'}
@@ -1894,9 +1916,9 @@
                 <span class="text-emerald-400 font-mono font-bold">${f.pontosEvolucao || 0} PT${regrasAtuais.pontosEstigmaSeparados ? ` · ${f.pontosEstigma || 0} PT-E` : ''}</span>
               </div>
               <div class="flex flex-wrap gap-1.5 text-[10px]">
-                ${f.vocacaoPrincipal ? `<span class="px-2 py-0.5 rounded bg-sky-950/70 border border-sky-700/60 text-sky-300">⚔️ Vocação: ${f.vocacaoPrincipal}</span>` : ''}
+                ${f.vocacaoPrincipal ? `<span class="px-2 py-0.5 rounded bg-sky-950/70 border border-sky-700/60 text-sky-300">⚔️ Vocação: ${escHtml(f.vocacaoPrincipal)}</span>` : ''}
                 ${qtdEstigmas > 0 ? `<span class="px-2 py-0.5 rounded bg-purple-950/70 border border-purple-700/60 text-purple-300">🔮 ${qtdEstigmas} Estigma(s)</span>` : ''}
-                ${(f.raizesExtras || []).length ? `<span class="px-2 py-0.5 rounded bg-emerald-950/70 border border-emerald-700/60 text-emerald-300">+ ${f.raizesExtras.join(', ')}</span>` : ''}
+                ${(f.raizesExtras || []).length ? `<span class="px-2 py-0.5 rounded bg-emerald-950/70 border border-emerald-700/60 text-emerald-300">+ ${escHtml(f.raizesExtras.join(', '))}</span>` : ''}
               </div>
             </div>
 
@@ -1913,7 +1935,7 @@
               ` : ''}
 
               ${podeExcluir ? `
-                <button data-del-ficha="${f.id}" data-nome-ficha="${f.nome}" class="px-2 py-1.5 rounded bg-red-950/60 border border-red-900 hover:border-red-500 text-red-400 text-xs" title="Excluir Ficha">🗑️</button>
+                <button data-del-ficha="${f.id}" data-nome-ficha="${escHtml(f.nome)}" class="px-2 py-1.5 rounded bg-red-950/60 border border-red-900 hover:border-red-500 text-red-400 text-xs" title="Excluir Ficha">🗑️</button>
               ` : ''}
             </div>
           </div>
@@ -1951,11 +1973,11 @@
       feed.innerHTML = lista.map(r => `
         <div class="bg-stone-950 border ${r.ehMestre ? 'border-gold-700/50' : 'border-stone-800'} rounded p-2.5 space-y-1">
           <div class="flex justify-between items-baseline">
-            <strong class="font-cinzel ${r.ehMestre ? 'text-amber-400' : 'text-gold-300'}">${r.personagemNome || 'Personagem'}</strong>
-            <span class="font-cinzel font-bold text-lg text-gold-400">${r.total}</span>
+            <strong class="font-cinzel ${r.ehMestre ? 'text-amber-400' : 'text-gold-300'}">${escHtml(r.personagemNome || 'Personagem')}</strong>
+            <span class="font-cinzel font-bold text-lg text-gold-400">${escHtml(r.total)}</span>
           </div>
-          <div class="text-[11px] text-stone-300">${r.descricao || ''}</div>
-          <div class="font-mono text-[10px] text-stone-500">${r.detalhes || ''}</div>
+          <div class="text-[11px] text-stone-300">${escHtml(r.descricao || '')}</div>
+          <div class="font-mono text-[10px] text-stone-500">${escHtml(r.detalhes || '')}</div>
         </div>
       `).join('');
     }
@@ -2022,7 +2044,11 @@
       if (!confirm("Deseja apagar todas as rolagens do histórico público?")) return;
       const q = query(collection(db, "rolagens"), where("mesaId", "==", mesaId));
       const snap = await getDocs(q);
-      snap.forEach(d => deleteDoc(doc(db, "rolagens", d.id)));
+      for (let i = 0; i < snap.docs.length; i += 400) {
+        const batch = writeBatch(db);
+        snap.docs.slice(i, i + 400).forEach(d => batch.delete(doc(db, "rolagens", d.id)));
+        await batch.commit();
+      }
     };
 
     /* ========================================================= */
@@ -2184,10 +2210,10 @@
           <div class="bg-stone-950 border border-stone-800 rounded-lg p-4 flex flex-col justify-between gap-3">
             <div>
               <div class="flex items-start justify-between gap-2">
-                <h4 class="font-cinzel font-bold text-gold-300 text-sm">${m.titulo}</h4>
-                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-stone-900 text-stone-400 shrink-0">por ${m.autorNome || 'Anônimo'}</span>
+                <h4 class="font-cinzel font-bold text-gold-300 text-sm">${escHtml(m.titulo)}</h4>
+                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-stone-900 text-stone-400 shrink-0">por ${escHtml(m.autorNome || 'Anônimo')}</span>
               </div>
-              <p class="text-stone-400 mt-1 line-clamp-2">${m.descricao || 'Sem descrição.'}</p>
+              <p class="text-stone-400 mt-1 line-clamp-2">${escHtml(m.descricao || 'Sem descrição.')}</p>
               <div class="flex flex-wrap gap-1.5 mt-2.5">
                 ${tags.map(t => `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-stone-900 border border-stone-800 text-stone-300">${t}</span>`).join('')}
               </div>

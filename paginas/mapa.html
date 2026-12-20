@@ -357,7 +357,7 @@
 
   <script type="module">
     import {
-      auth, db, onAuthStateChanged,
+      auth, db, onAuthStateChanged, safeUrl,
       doc, getDocs, setDoc, updateDoc, deleteDoc,
       collection, query, where, onSnapshot
     } from '../js/firebase-config.js';
@@ -1852,7 +1852,7 @@
         const ativo = m.id === mesaDados?.mapaAtivoId;
         return `<div class="rounded-lg border ${atual ? 'border-gold-500 bg-gold-700/10' : 'border-stone-800 bg-stone-950 hover:border-stone-600'} p-2 flex items-center gap-2">
           <button data-abrir-mapa="${m.id}" class="flex-1 flex items-center gap-2 text-left min-w-0">
-            <span class="w-8 h-8 rounded shrink-0 border border-stone-700 bg-cover bg-center" style="background-color:${esc(m.corFundo || '#2a2a2e')};${m.fundo?.url ? `background-image:url('${esc(m.fundo.url)}')` : ''}"></span>
+            <span class="w-8 h-8 rounded shrink-0 border border-stone-700 bg-cover bg-center" style="background-color:${esc(m.corFundo || '#2a2a2e')};${safeUrl(m.fundo?.url) ? `background-image:url('${safeUrl(m.fundo.url)}')` : ''}"></span>
             <span class="min-w-0">
               <span class="block font-cinzel font-bold text-[11px] truncate ${atual ? 'text-gold-300' : 'text-stone-200'}">${esc(m.nome)}</span>
               <span class="block text-[10px] ${ativo ? 'text-emerald-400' : 'text-stone-500'}">${ativo ? '📡 Visível aos jogadores' : 'Oculto dos jogadores'}</span>
@@ -2227,7 +2227,7 @@
           const edita = podeEditar(t);
           return `<div class="flex items-center gap-1.5 p-1.5 rounded border ${t.id === selecionadoId ? 'border-gold-500 bg-gold-700/10' : 'border-stone-800 bg-stone-950'}">
             <button data-focar-token="${t.id}" class="flex-1 flex items-center gap-2 min-w-0 text-left" title="Centralizar e selecionar">
-              <span class="w-6 h-6 rounded-full shrink-0 border border-stone-700 bg-cover bg-center flex items-center justify-center text-[9px] font-bold text-white" style="background-color:${esc(t.cor)};${t.imagem ? `background-image:url('${esc(t.imagem)}')` : ''}">${t.imagem ? '' : esc(iniciais(t.nome))}</span>
+              <span class="w-6 h-6 rounded-full shrink-0 border border-stone-700 bg-cover bg-center flex items-center justify-center text-[9px] font-bold text-white" style="background-color:${esc(t.cor)};${safeUrl(t.imagem) ? `background-image:url('${safeUrl(t.imagem)}')` : ''}">${safeUrl(t.imagem) ? '' : esc(iniciais(t.nome))}</span>
               <span class="truncate ${t.oculto ? 'text-stone-500 italic' : 'text-stone-200'}">${esc(t.nome)}</span>
             </button>
             ${edita ? `
@@ -2287,8 +2287,8 @@
     // Formulário de token genérico (mestre)
     const tkUrl = $('tk-img-url');
     function previewTk() {
-      const u = tkUrl.value.trim();
-      $('tk-img-preview').innerHTML = u ? `<img src="${esc(u)}" class="w-full h-full object-cover">` : '?';
+      const u = safeUrl(tkUrl.value.trim());
+      $('tk-img-preview').innerHTML = u ? `<img src="${u}" class="w-full h-full object-cover">` : '?';
     }
     tkUrl.oninput = previewTk;
     $('tk-img-arquivo').onchange = async (e) => {
@@ -2343,15 +2343,23 @@
       onErro: erroFirestore
     });
 
+    let unsubMesaMapa = null;
+
     onAuthStateChanged(auth, (user) => {
       if (!user) return window.location.href = '../index.html';
       usuario = user;
 
-      onSnapshot(doc(db, 'mesas', mesaId), (snap) => {
+      unsubMesaMapa?.();
+      unsubMesaMapa = onSnapshot(doc(db, 'mesas', mesaId), (snap) => {
         if (!snap.exists()) { alert('Mesa não encontrada!'); return window.location.href = '../index.html'; }
         mesaDados = snap.data();
         const eraMestre = souMestre;
         souMestre = mesaDados.mestreId === usuario.uid;
+        const ehMembro = souMestre || (mesaDados.jogadores || []).includes(usuario.uid);
+        if (!ehMembro) {
+          alert('Você não participa desta mesa. Entre usando o código de convite.');
+          return window.location.href = '../index.html';
+        }
 
         if (!papelConfigurado || eraMestre !== souMestre) {
           papelConfigurado = true;
@@ -2365,15 +2373,17 @@
               renderListaMapas();
             }, erroFirestore);
           }
-          if (!unsubFichas) {
-            unsubFichas = onSnapshot(query(collection(db, 'fichas'), where('mesaId', '==', mesaId)), (s) => {
-              fichas = [];
-              s.forEach(d => fichas.push({ id: d.id, ...d.data() }));
-              fichas.sort((a, b) => (a.nome || '').localeCompare(b.nome || ''));
-              renderPainelTokens();
-              rolagemUI.atualizarContexto({ fichas });
-            }, () => { });
-          }
+          unsubFichas?.();
+          const qFichasMapa = souMestre
+            ? query(collection(db, 'fichas'), where('mesaId', '==', mesaId))
+            : query(collection(db, 'fichas'), where('mesaId', '==', mesaId), where('donoId', '==', usuario.uid));
+          unsubFichas = onSnapshot(qFichasMapa, (s) => {
+            fichas = [];
+            s.forEach(d => fichas.push({ id: d.id, ...d.data() }));
+            fichas.sort((a, b) => (a.nome || '').localeCompare(b.nome || ''));
+            renderPainelTokens();
+            rolagemUI.atualizarContexto({ fichas });
+          }, () => { });
         }
 
         if (!souMestre) {

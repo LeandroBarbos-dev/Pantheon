@@ -211,7 +211,7 @@
   <!-- Lógica Firebase do Lobby -->
   <script type="module">
     import {
-      auth, db, loginComGoogle, deslogar, onAuthStateChanged,
+      auth, db, loginComGoogle, deslogar, onAuthStateChanged, escHtml, safeUrl,
       collection, addDoc, getDocs, updateDoc, doc, query, where, arrayUnion
     } from './js/firebase-config.js';
 
@@ -227,10 +227,11 @@
     onAuthStateChanged(auth, async (user) => {
       usuarioAtual = user;
       if (user) {
+        const foto = safeUrl(user.photoURL);
         authArea.innerHTML = `
           <div class="flex items-center gap-2.5">
-            <img src="${user.photoURL || ''}" alt="" class="w-7 h-7 rounded-full border border-gold-500">
-            <span class="text-xs font-cinzel text-stone-200 hidden sm:inline">${user.displayName}</span>
+            ${foto ? `<img src="${foto}" alt="" class="w-7 h-7 rounded-full border border-gold-500">` : ''}
+            <span class="text-xs font-cinzel text-stone-200 hidden sm:inline">${escHtml(user.displayName || user.email || 'Usuário')}</span>
             <button id="btn-logout" class="px-2.5 py-1 rounded border border-stone-700 hover:border-red-500 text-stone-400 hover:text-red-400 text-xs font-cinzel transition-all">
               Sair
             </button>
@@ -252,10 +253,14 @@
       }
     });
 
-    // Gerar código aleatório estilo PANT-4821
+    // Gerar código aleatório seguro estilo PANT-A7K9M2
     function gerarCodigoConvite() {
-      const num = Math.floor(1000 + Math.random() * 9000);
-      return `PANT-${num}`;
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      const bytes = new Uint8Array(6);
+      (window.crypto || { getRandomValues: a => a.forEach((_, i) => a[i] = Math.floor(Math.random() * 256)) }).getRandomValues(bytes);
+      for (let i = 0; i < 6; i++) code += chars[bytes[i] % chars.length];
+      return `PANT-${code}`;
     }
 
     // Criar Mesa (Usuário vira Mestre)
@@ -340,10 +345,10 @@
                 <span class="font-mono text-[10px] uppercase px-2 py-0.5 rounded border ${souMestre ? 'bg-amber-950/80 border-gold-500 text-gold-300' : 'bg-sky-950/80 border-sky-600 text-sky-300'}">
                   ${souMestre ? '👑 Mestre' : '⚔️ Jogador'}
                 </span>
-                <span class="font-mono text-[11px] text-stone-400">${mesa.codigoConvite}</span>
+                <span class="font-mono text-[11px] text-stone-400">${escHtml(mesa.codigoConvite)}</span>
               </div>
-              <h3 class="font-cinzel text-lg font-bold text-gold-400 group-hover:text-gold-300 truncate">${mesa.nome}</h3>
-              <p class="text-xs text-stone-400 mt-1">Mestre: ${mesa.mestreNome || 'Desconhecido'}</p>
+              <h3 class="font-cinzel text-lg font-bold text-gold-400 group-hover:text-gold-300 truncate">${escHtml(mesa.nome)}</h3>
+              <p class="text-xs text-stone-400 mt-1">Mestre: ${escHtml(mesa.mestreNome || 'Desconhecido')}</p>
             </div>
             <div class="mt-4 pt-3 border-t border-stone-800/80 flex justify-between items-center font-cinzel text-xs text-gold-500 group-hover:text-gold-300">
               <span>Abrir Mesa</span>

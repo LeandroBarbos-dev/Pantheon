@@ -1,0 +1,21 @@
+{
+  "displayName": "pantheon",
+  "description": "PANTHEON: sistema e ficha digital de RPG com gestão de mesas, árvores de habilidades e sync em tempo real via Firebase.",
+  "color": "#f59e0b",
+  "icon": "hub://icons/pantheon-1797691311675.svg",
+  "banner": "hub://banners/pantheon-1797692975975.png",
+  "status": "active",
+  "tags": [
+    "HTML/CSS"
+  ],
+  "runCommand": "",
+  "openCount": 1,
+  "lastOpenedAt": 1797770849691,
+  "links": [
+    {
+      "id": "1797770944903",
+      "label": "Site",
+      "url": "https://pantheon-five-dun.vercel.app"
+    }
+  ]
+}

@@ -1,0 +1,613 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — PANTHEON RPG
+// ===============================================================
+//
+// Collection: mesas/{mesaId}
+//   - nome: string (required, 1..120 chars)
+//   - mestreId: string UID (required, immutable after create)
+//   - mestreNome: string | null (optional, <= 120 chars)
+//   - codigoConvite: string (required, 1..32 chars)
+//   - jogadores: list<string> (required, <= 100 UIDs)
+//   - regras: map (optional)
+//   - raizesDisponiveis: map (optional)
+//   - passatemposDisponiveis: map (optional)
+//   - profissoesDisponiveis: map (optional)
+//   - catalogoItens: list (optional, <= 500 items)
+//   - arvores: list (optional, <= 500 items)
+//   - mapaAtivoId: string | null (optional, <= 128 chars)
+//   - testesMestre: list (optional, <= 500 items)
+//   - criadoEm: string | timestamp (optional, immutable after create)
+//
+// Subcollections: mesas/{mesaId}/{document=**}
+//   - Readable by mesa members (mestreId or in jogadores)
+//   - Writable only by mestreId
+//
+// Collection: fichas/{fichaId}
+//   - mesaId: string (required, immutable)
+//   - donoId: string UID (required, immutable)
+//   - donoNome: string | null (optional, <= 120 chars)
+//   - nome: string (required, 1..120 chars)
+//   - criacaoFinalizada: bool (optional; players may only transition false -> true)
+//   - adultoLiberado: bool (optional; Mestre-only on update)
+//   - estagioBiologico: int (optional, 1..10; Mestre-only on update)
+//   - tetoIndividualOverride: int | null (optional, 1..100; Mestre-only on update)
+//   - pontosEvolucao: int (optional, 0..10000; players may only decrease or keep equal)
+//   - pontosEstigma: int (optional, 0..10000; players may only decrease or keep equal)
+//   - raizesHeranca: map (optional)
+//   - vocacaoPrincipal: string (optional, <= 120 chars)
+//   - raizesExtras: list (optional, <= 100; Mestre-only on update)
+//   - estigmasLiberados: list (optional, <= 100; Mestre-only except during creation when mesa permits)
+//   - passatempos: map (optional)
+//   - atributosBase: map (optional)
+//   - conversoesMaestria: list (optional, <= 200)
+//   - nosDesbloqueados: map (optional)
+//   - escolhasAmbiguas: map (optional)
+//   - inventario: list (optional, <= 500)
+//   - macros: list (optional, <= 200)
+//   - testesPersonalizados: list (optional, <= 200)
+//   - recursosAtuais: map (optional)
+//   - criadoEm: timestamp | string (optional, immutable)
+//
+// Collection: rolagens/{rolagemId}
+//   - mesaId: string (required)
+//   - fichaId: string | null (optional, <= 128 chars)
+//   - ehMestre: bool (optional; only Mestre may set true)
+//   - personagemNome: string (required, 1..120 chars)
+//   - total: number (required, -100000..100000)
+//   - descricao: string (required, <= 500 chars)
+//   - detalhes: string (optional, <= 2000 chars)
+//   - criadoEm: timestamp (optional)
+//
+// Collection: mapas/{mapaId}
+//   - mesaId: string (required, immutable)
+//   - nome: string (required, 1..120 chars)
+//   - corFundo: string (optional, <= 32 chars)
+//   - grid: map (optional)
+//   - fundo: map (optional)
+//   - terreno: map (optional; editable by members if permissoes.jogadoresDesenham == true)
+//   - permissoes: map (optional, { jogadoresDesenham: bool })
+//   - criadorId: string UID (optional, immutable)
+//   - criadoEmMs: number (optional, >= 0)
+//
+// Collection: mapaElementos/{elementoId}
+//   - mapaId: string (required, immutable)
+//   - mesaId: string (required, immutable, must match parent mapa.mesaId)
+//   - tipo: string (required, enum: traco|linha|parede|retangulo|circulo|texto|carimbo|token|ping)
+//   - criadorId: string UID (required, immutable)
+//   - donoId: string | null (optional, <= 128 chars)
+//   - oculto: bool (optional; non-Mestres must set false on create)
+//   - [type-specific geometry/style fields validated where present]
+//
+// Collection: mods/{modId}
+//   - titulo: string (required, 1..150 chars)
+//   - descricao: string (optional, <= 2000 chars)
+//   - autorId: string UID (required, immutable)
+//   - autorNome: string | null (optional, <= 120 chars)
+//   - visibilidade: string (required, enum: publico|mesa|privado)
+//   - mesaIdOrigem: string | null (optional, <= 128 chars)
+//   - tiposInclusos: list (optional, <= 20)
+//   - conteudo: map (optional)
+//   - criadoEm: timestamp (optional, immutable)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Core Auth & Membership Helpers
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function mesaPath(mesaId) {
+      return /databases/$(database)/documents/mesas/$(mesaId);
+    }
+
+    function mesaExists(mesaId) {
+      return mesaId is string && mesaId.size() > 0 && exists(mesaPath(mesaId));
+    }
+
+    function getMesa(mesaId) {
+      return get(mesaPath(mesaId));
+    }
+
+    function isMestre(mesaId) {
+      return isAuthenticated()
+        && mesaExists(mesaId)
+        && getMesa(mesaId).data.mestreId == request.auth.uid;
+    }
+
+    function isMembro(mesaId) {
+      return isAuthenticated()
+        && mesaExists(mesaId)
+        && (
+          getMesa(mesaId).data.mestreId == request.auth.uid
+          || request.auth.uid in getMesa(mesaId).data.get('jogadores', [])
+        );
+    }
+
+    function mapaPath(mapaId) {
+      return /databases/$(database)/documents/mapas/$(mapaId);
+    }
+
+    function isMapaMembro(mapaId) {
+      return isAuthenticated()
+        && mapaId is string
+        && mapaId.size() > 0
+        && exists(mapaPath(mapaId))
+        && isMembro(get(mapaPath(mapaId)).data.mesaId);
+    }
+
+    // ===============================================================
+    // Generic Field & Schema Validation Helpers
+    // ===============================================================
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidId(val) {
+      return val is string && val.size() > 0 && val.size() <= 128;
+    }
+
+    function isNonEmptyString(val, maxLen) {
+      return val is string && val.size() > 0 && val.size() <= maxLen;
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isOptionalNullableString(data, field, maxLen) {
+      return !(field in data)
+        || data[field] == null
+        || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isOptionalBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    function isOptionalIntRange(data, field, minVal, maxVal) {
+      return !(field in data)
+        || (data[field] is int && data[field] >= minVal && data[field] <= maxVal);
+    }
+
+    function isOptionalNullableIntRange(data, field, minVal, maxVal) {
+      return !(field in data)
+        || data[field] == null
+        || (data[field] is int && data[field] >= minVal && data[field] <= maxVal);
+    }
+
+    function isOptionalNumberMin(data, field, minVal) {
+      return !(field in data) || (data[field] is number && data[field] >= minVal);
+    }
+
+    function isOptionalList(data, field, maxSize) {
+      return !(field in data) || (data[field] is list && data[field].size() <= maxSize);
+    }
+
+    function isOptionalMap(data, field) {
+      return !(field in data) || data[field] is map;
+    }
+
+    function isOptionalTimestampOrString(data, field) {
+      return !(field in data)
+        || data[field] is timestamp
+        || (data[field] is string && data[field].size() <= 64);
+    }
+
+    // ===============================================================
+    // Domain Validators (Used on BOTH create and update)
+    // ===============================================================
+
+    function isValidMesa(data) {
+      let allowed = [
+        'nome', 'mestreId', 'mestreNome', 'codigoConvite', 'jogadores',
+        'regras', 'raizesDisponiveis', 'passatemposDisponiveis',
+        'profissoesDisponiveis', 'catalogoItens', 'arvores',
+        'mapaAtivoId', 'testesMestre', 'criadoEm'
+      ];
+      return hasOnlyAllowedFields(data, allowed)
+        && hasRequiredFields(data, ['nome', 'mestreId', 'codigoConvite', 'jogadores'])
+        && isNonEmptyString(data.nome, 120)
+        && isValidId(data.mestreId)
+        && isOptionalNullableString(data, 'mestreNome', 120)
+        && isNonEmptyString(data.codigoConvite, 32)
+        && data.jogadores is list
+        && data.jogadores.size() <= 100
+        && isOptionalMap(data, 'regras')
+        && isOptionalMap(data, 'raizesDisponiveis')
+        && isOptionalMap(data, 'passatemposDisponiveis')
+        && isOptionalMap(data, 'profissoesDisponiveis')
+        && isOptionalList(data, 'catalogoItens', 500)
+        && isOptionalList(data, 'arvores', 500)
+        && isOptionalNullableString(data, 'mapaAtivoId', 128)
+        && isOptionalList(data, 'testesMestre', 500)
+        && isOptionalTimestampOrString(data, 'criadoEm');
+    }
+
+    function isValidPlayerJoinMesa() {
+      let oldJogadores = resource.data.get('jogadores', []);
+      let newJogadores = request.resource.data.jogadores;
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['jogadores'])
+        && oldJogadores is list
+        && newJogadores is list
+        && newJogadores.size() <= 100
+        && request.auth.uid in newJogadores
+        && newJogadores.hasAll(oldJogadores)
+        && (
+          // Adding self via arrayUnion
+          (!(request.auth.uid in oldJogadores) && newJogadores.size() == oldJogadores.size() + 1)
+          // Or idempotent re-join when already in jogadores
+          || (request.auth.uid in oldJogadores && newJogadores.size() == oldJogadores.size())
+        );
+    }
+
+    function isValidFicha(data) {
+      let allowed = [
+        'mesaId', 'donoId', 'donoNome', 'nome',
+        'criacaoFinalizada', 'adultoLiberado', 'estagioBiologico',
+        'tetoIndividualOverride', 'pontosEvolucao', 'pontosEstigma',
+        'raizesHeranca', 'vocacaoPrincipal', 'raizesExtras',
+        'estigmasLiberados', 'passatempos', 'atributosBase',
+        'conversoesMaestria', 'nosDesbloqueados', 'escolhasAmbiguas',
+        'inventario', 'macros', 'testesPersonalizados',
+        'recursosAtuais', 'criadoEm'
+      ];
+      return hasOnlyAllowedFields(data, allowed)
+        && hasRequiredFields(data, ['mesaId', 'donoId', 'nome'])
+        && isValidId(data.mesaId)
+        && isValidId(data.donoId)
+        && isOptionalNullableString(data, 'donoNome', 120)
+        && isNonEmptyString(data.nome, 120)
+        && isOptionalBool(data, 'criacaoFinalizada')
+        && isOptionalBool(data, 'adultoLiberado')
+        && isOptionalIntRange(data, 'estagioBiologico', 1, 10)
+        && isOptionalNullableIntRange(data, 'tetoIndividualOverride', 1, 100)
+        && isOptionalIntRange(data, 'pontosEvolucao', 0, 10000)
+        && isOptionalIntRange(data, 'pontosEstigma', 0, 10000)
+        && isOptionalMap(data, 'raizesHeranca')
+        && isOptionalString(data, 'vocacaoPrincipal', 120)
+        && isOptionalList(data, 'raizesExtras', 100)
+        && isOptionalList(data, 'estigmasLiberados', 100)
+        && isOptionalMap(data, 'passatempos')
+        && isOptionalMap(data, 'atributosBase')
+        && isOptionalList(data, 'conversoesMaestria', 200)
+        && isOptionalMap(data, 'nosDesbloqueados')
+        && isOptionalMap(data, 'escolhasAmbiguas')
+        && isOptionalList(data, 'inventario', 500)
+        && isOptionalList(data, 'macros', 200)
+        && isOptionalList(data, 'testesPersonalizados', 200)
+        && isOptionalMap(data, 'recursosAtuais')
+        && isOptionalTimestampOrString(data, 'criadoEm');
+    }
+
+    function isValidPlayerFichaCreate() {
+      let data = request.resource.data;
+      let regras = getMesa(data.mesaId).data.get('regras', {});
+      let ptInicial = regras.get('pontosEvolucaoIniciais', 0);
+      let estagioInicial = regras.get('estagioInicial', 1);
+      return data.get('adultoLiberado', false) == false
+        && data.get('tetoIndividualOverride', null) == null
+        && data.get('pontosEstigma', 0) == 0
+        && data.get('pontosEvolucao', 0) <= ptInicial
+        && data.get('estagioBiologico', 1) == estagioInicial
+        && data.get('raizesExtras', []) == []
+        && data.get('estigmasLiberados', []) == [];
+    }
+
+    function isValidPlayerFichaUpdate() {
+      let oldData = resource.data;
+      let newData = request.resource.data;
+      let estigmaCriacaoPermitido =
+        oldData.get('criacaoFinalizada', false) == false
+        && mesaExists(oldData.mesaId)
+        && getMesa(oldData.mesaId).data.get('regras', {}).get('permitirEstigmaCriacao', false) == true;
+
+      return oldData.donoId == request.auth.uid
+        && areImmutableFieldsUnchanged(['donoId', 'mesaId', 'criadoEm'])
+        // Players may spend (decrease) or leave points unchanged, never increase them
+        && newData.get('pontosEvolucao', 0) <= oldData.get('pontosEvolucao', 0)
+        && newData.get('pontosEstigma', 0) <= oldData.get('pontosEstigma', 0)
+        // Mestre-controlled progression fields cannot be altered by players
+        && newData.get('estagioBiologico', 1) == oldData.get('estagioBiologico', 1)
+        && newData.get('tetoIndividualOverride', null) == oldData.get('tetoIndividualOverride', null)
+        && newData.get('adultoLiberado', false) == oldData.get('adultoLiberado', false)
+        && newData.get('raizesExtras', []) == oldData.get('raizesExtras', [])
+        // Players can finalize creation (false -> true), never unlock it (true -> false)
+        && (oldData.get('criacaoFinalizada', false) == false || newData.get('criacaoFinalizada', false) == true)
+        // Stigmata list is Mestre-controlled except during character creation if mesa rule enables it
+        && (
+          newData.get('estigmasLiberados', []) == oldData.get('estigmasLiberados', [])
+          || estigmaCriacaoPermitido
+        );
+    }
+
+    function isValidRolagem(data) {
+      let allowed = [
+        'mesaId', 'fichaId', 'ehMestre', 'personagemNome',
+        'total', 'descricao', 'detalhes', 'criadoEm'
+      ];
+      return hasOnlyAllowedFields(data, allowed)
+        && hasRequiredFields(data, ['mesaId', 'personagemNome', 'total', 'descricao'])
+        && isValidId(data.mesaId)
+        && isOptionalNullableString(data, 'fichaId', 128)
+        && isOptionalBool(data, 'ehMestre')
+        && isNonEmptyString(data.personagemNome, 120)
+        && data.total is number && data.total >= -100000 && data.total <= 100000
+        && data.descricao is string && data.descricao.size() <= 500
+        && isOptionalString(data, 'detalhes', 2000)
+        && isOptionalTimestampOrString(data, 'criadoEm');
+    }
+
+    function isValidMapa(data) {
+      let allowed = [
+        'mesaId', 'nome', 'corFundo', 'grid', 'fundo',
+        'terreno', 'permissoes', 'criadorId', 'criadoEmMs'
+      ];
+      return hasOnlyAllowedFields(data, allowed)
+        && hasRequiredFields(data, ['mesaId', 'nome'])
+        && isValidId(data.mesaId)
+        && isNonEmptyString(data.nome, 120)
+        && isOptionalString(data, 'corFundo', 32)
+        && isOptionalMap(data, 'grid')
+        && isOptionalMap(data, 'fundo')
+        && isOptionalMap(data, 'terreno')
+        && isOptionalMap(data, 'permissoes')
+        && isOptionalNullableString(data, 'criadorId', 128)
+        && isOptionalNumberMin(data, 'criadoEmMs', 0);
+    }
+
+    function isValidMapaElemento(data) {
+      let validTipos = [
+        'traco', 'linha', 'parede', 'retangulo',
+        'circulo', 'texto', 'carimbo', 'token', 'ping'
+      ];
+      return hasRequiredFields(data, ['mapaId', 'mesaId', 'tipo', 'criadorId'])
+        && isValidId(data.mapaId)
+        && isValidId(data.mesaId)
+        && data.tipo in validTipos
+        && isValidId(data.criadorId)
+        && isOptionalNullableString(data, 'donoId', 128)
+        && isOptionalBool(data, 'oculto')
+        && isOptionalString(data, 'texto', 1000)
+        && isOptionalString(data, 'nome', 120)
+        && isOptionalList(data, 'pontos', 5000);
+    }
+
+    function isValidMod(data) {
+      let allowed = [
+        'titulo', 'descricao', 'autorId', 'autorNome',
+        'visibilidade', 'mesaIdOrigem', 'tiposInclusos',
+        'conteudo', 'criadoEm'
+      ];
+      return hasOnlyAllowedFields(data, allowed)
+        && hasRequiredFields(data, ['titulo', 'autorId', 'visibilidade'])
+        && isNonEmptyString(data.titulo, 150)
+        && isOptionalString(data, 'descricao', 2000)
+        && isValidId(data.autorId)
+        && isOptionalNullableString(data, 'autorNome', 120)
+        && data.visibilidade in ['publico', 'mesa', 'privado']
+        && isOptionalNullableString(data, 'mesaIdOrigem', 128)
+        && isOptionalList(data, 'tiposInclusos', 20)
+        && isOptionalMap(data, 'conteudo')
+        && isOptionalTimestampOrString(data, 'criadoEm');
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // 1. MESAS (RPG Tables)
+    match /mesas/{mesaId} {
+      // Authenticated users can read mesas to query by codigoConvite or list their mesas
+      allow read: if isAuthenticated();
+
+      // Creator must set themselves as mestreId
+      allow create: if isAuthenticated()
+        && request.resource.data.mestreId == request.auth.uid
+        && isValidMesa(request.resource.data);
+
+      // Mestre can update mesa settings (mestreId immutable); players may only add themselves to jogadores
+      allow update: if isAuthenticated()
+        && isValidMesa(request.resource.data)
+        && (
+          (
+            resource.data.mestreId == request.auth.uid
+            && areImmutableFieldsUnchanged(['mestreId', 'criadoEm'])
+          )
+          || isValidPlayerJoinMesa()
+        );
+
+      // Only Mestre can delete the mesa
+      allow delete: if isAuthenticated()
+        && resource.data.mestreId == request.auth.uid;
+
+      // Subcollections under mesas/{mesaId}
+      match /{document=**} {
+        allow read: if isMembro(mesaId);
+        allow write: if isMestre(mesaId);
+      }
+    }
+
+    // 2. FICHAS (Character Sheets)
+    match /fichas/{fichaId} {
+      // Readable only by the sheet owner or the mesa's Mestre
+      allow read: if isAuthenticated()
+        && (
+          resource.data.donoId == request.auth.uid
+          || isMestre(resource.data.mesaId)
+        );
+
+      // Mesa members can create their own character sheet (non-Mestres must respect initial table limits)
+      allow create: if isAuthenticated()
+        && request.resource.data.donoId == request.auth.uid
+        && isMembro(request.resource.data.mesaId)
+        && isValidFicha(request.resource.data)
+        && (
+          isMestre(request.resource.data.mesaId)
+          || isValidPlayerFichaCreate()
+        );
+
+      // Mestre can update any sheet in their mesa; owner can update within anti-cheat constraints
+      allow update: if isAuthenticated()
+        && isValidFicha(request.resource.data)
+        && (
+          (
+            isMestre(resource.data.mesaId)
+            && areImmutableFieldsUnchanged(['mesaId', 'criadoEm'])
+          )
+          || isValidPlayerFichaUpdate()
+        );
+
+      // Mestre can delete any sheet; owner can delete only while creation is not finalized
+      allow delete: if isAuthenticated()
+        && (
+          isMestre(resource.data.mesaId)
+          || (
+            resource.data.donoId == request.auth.uid
+            && resource.data.get('criacaoFinalizada', false) == false
+          )
+        );
+    }
+
+    // 3. ROLAGENS (Dice Roll Feed)
+    match /rolagens/{rolagemId} {
+      allow read: if isAuthenticated()
+        && isMembro(resource.data.mesaId);
+
+      // Members can log rolls; only Mestre can flag ehMestre: true
+      allow create: if isAuthenticated()
+        && isMembro(request.resource.data.mesaId)
+        && isValidRolagem(request.resource.data)
+        && (
+          request.resource.data.get('ehMestre', false) == false
+          || isMestre(request.resource.data.mesaId)
+        );
+
+      // Roll history is immutable
+      allow update: if false;
+
+      // Only Mestre can clear/delete rolls
+      allow delete: if isAuthenticated()
+        && isMestre(resource.data.mesaId);
+    }
+
+    // 4. MAPAS (Tactical Maps)
+    match /mapas/{mapaId} {
+      allow read: if isAuthenticated()
+        && isMembro(resource.data.mesaId);
+
+      allow create: if isAuthenticated()
+        && isMestre(request.resource.data.mesaId)
+        && isValidMapa(request.resource.data);
+
+      // Mestre can update map settings; members can paint terreno when jogadoresDesenham is enabled
+      allow update: if isAuthenticated()
+        && isValidMapa(request.resource.data)
+        && areImmutableFieldsUnchanged(['mesaId', 'criadorId'])
+        && (
+          isMestre(resource.data.mesaId)
+          || (
+            isMembro(resource.data.mesaId)
+            && resource.data.get('permissoes', {}).get('jogadoresDesenham', false) == true
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['terreno'])
+          )
+        );
+
+      allow delete: if isAuthenticated()
+        && isMestre(resource.data.mesaId);
+    }
+
+    // 5. MAPA ELEMENTOS (Tokens, Drawings, Pings)
+    match /mapaElementos/{elementoId} {
+      // Supports queries filtered by either mesaId or mapaId (mapa.html queries by mapaId)
+      allow read: if isAuthenticated()
+        && (
+          isMembro(resource.data.mesaId)
+          || isMapaMembro(resource.data.mapaId)
+        );
+
+      // Members can create elements on maps in their mesa; non-Mestres must set criadorId == uid and oculto == false
+      allow create: if isAuthenticated()
+        && isValidMapaElemento(request.resource.data)
+        && isMembro(request.resource.data.mesaId)
+        && exists(mapaPath(request.resource.data.mapaId))
+        && get(mapaPath(request.resource.data.mapaId)).data.mesaId == request.resource.data.mesaId
+        && (
+          isMestre(request.resource.data.mesaId)
+          || (
+            request.resource.data.criadorId == request.auth.uid
+            && request.resource.data.get('oculto', false) == false
+          )
+        );
+
+      // Mestre, token owner (donoId), or element creator can update; non-Mestres cannot mark oculto: true
+      allow update: if isAuthenticated()
+        && isValidMapaElemento(request.resource.data)
+        && areImmutableFieldsUnchanged(['mapaId', 'mesaId', 'criadorId'])
+        && (
+          isMestre(resource.data.mesaId)
+          || (
+            (
+              resource.data.get('donoId', '') == request.auth.uid
+              || resource.data.criadorId == request.auth.uid
+            )
+            && request.resource.data.get('oculto', false) == resource.data.get('oculto', false)
+          )
+        );
+
+      // Mestre, token owner (donoId), or element creator can delete
+      allow delete: if isAuthenticated()
+        && (
+          isMestre(resource.data.mesaId)
+          || resource.data.get('donoId', '') == request.auth.uid
+          || resource.data.criadorId == request.auth.uid
+        );
+    }
+
+    // 6. MODS (Community & Personal Homebrew Library)
+    match /mods/{modId} {
+      allow read: if isAuthenticated()
+        && (
+          resource.data.visibilidade == 'publico'
+          || resource.data.autorId == request.auth.uid
+        );
+
+      allow create: if isAuthenticated()
+        && request.resource.data.autorId == request.auth.uid
+        && isValidMod(request.resource.data);
+
+      allow update: if isAuthenticated()
+        && resource.data.autorId == request.auth.uid
+        && areImmutableFieldsUnchanged(['autorId', 'criadoEm'])
+        && isValidMod(request.resource.data);
+
+      allow delete: if isAuthenticated()
+        && resource.data.autorId == request.auth.uid;
+    }
+
+    // Default deny for all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
