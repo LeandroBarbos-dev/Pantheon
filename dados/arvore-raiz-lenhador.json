@@ -5,11 +5,11 @@
   "raizAssociada": "Lenhador",
   "isPadrao": false,
   "isEstigma": false,
-  "descricao": "Árvore de infância e formação para quem cresceu derrubando árvores, erguendo troncos e enfrentando o clima dos bosques. Inclui caminho comum (machado/força ou madeira/resistência) e ramos exclusivos de Legado Familiar e Ensinamento Único.",
+  "descricao": "Árvore de infância e formação para lenhadores iniciantes (48 nós): mantém a estrutura de 5 trilhas comuns (36 nós, do cabo de machado ao trabalho na floresta) com habilidades leves e iniciantes, somada às 2 trilhas exclusivas de ★ Legado Familiar e ✦ Ensinamento Único.",
   "nos": [
     {
       "id": "len_no_0",
-      "titulo": "Ombros Calejados",
+      "titulo": "Calejado de Lenha",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
@@ -21,22 +21,173 @@
         "cat": "passivo",
         "f": 0,
         "m": 0,
-        "efTipo": "teste",
-        "efVal": 2,
+        "efTipo": "nenhum",
+        "efVal": 0,
         "critMod": 0,
-        "descricao": "Você recebe +2 em testes de Atletismo para erguer, arrastar, empurrar obstáculos ou arrombar barreiras de madeira."
+        "descricao": "Ao usar machados ou ferramentas contra objetos, caixotes e portas de madeira, causa +2 de dano e não sofre desgaste comum na lâmina."
       }
     },
+
     {
-      "id": "len_comum",
-      "titulo": "+4 HP",
+      "id": "len_p1",
+      "titulo": "Firmeza no Cabo",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "exclusiva",
       "limiteNosSecundarios": 1,
-      "custoPontos": 1,
+      "custoPontos": 2,
       "condicaoRequerida": "todas",
       "requisitos": ["len_no_0"],
       "_depth": 1,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "teste",
+        "efVal": 1,
+        "critMod": 0,
+        "descricao": "Ao segurar machados ou armas Médias/Pesadas com as duas mãos, recebe +1 no teste de Luta."
+      }
+    },
+
+    {
+      "id": "len_1a_2",
+      "titulo": "Luta",
+      "tipoRecompensa": "pericia",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_p1"],
+      "_depth": 2,
+      "conteudo": {
+        "descricao": "Golpes amplos treinados rachando toras desde cedo.",
+        "bonusPericia": { "Luta": 2 }
+      }
+    },
+    {
+      "id": "len_1a_3",
+      "titulo": "Corte Certeiro",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_1a_2"],
+      "_depth": 3,
+      "conteudo": {
+        "cat": "ativo",
+        "f": 1,
+        "m": 0,
+        "efTipo": "nenhum",
+        "efVal": 0,
+        "critMod": 0,
+        "descricao": "Gasta 1 PE-F em golpe corpo a corpo com arma de corte Média/Pesada para causar +2 de dano contra alvos sem Armadura Pesada."
+      }
+    },
+    {
+      "id": "len_1a_4",
+      "titulo": "Desequilibrar Guarda",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_1a_3"],
+      "_depth": 4,
+      "conteudo": {
+        "cat": "ativo",
+        "f": 2,
+        "m": 0,
+        "efTipo": "nenhum",
+        "efVal": 0,
+        "critMod": 0,
+        "descricao": "Quando um inimigo bloquear seu golpe com Bloqueio Parcial, gasta 2 PE-F para impor -1 na próxima defesa dele até seu próximo turno."
+      }
+    },
+    {
+      "id": "len_1a_5",
+      "titulo": "Pulso de Serraria",
+      "tipoRecompensa": "atributo",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 3,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_1a_4"],
+      "_depth": 5,
+      "opcoesAmbiguas": [
+        { "idOpcao": "a", "tipo": "atributo", "attr": "potencia", "val": 1, "efeito": "+1 POT" },
+        { "idOpcao": "b", "tipo": "pericia", "periciaNome": "Luta", "periciaVal": 2, "efeito": "+2 Luta" }
+      ],
+      "conteudo": {
+        "descricao": "Impulso físico de impacto (+1 POT, ou +2 Luta se já estiver no teto)."
+      }
+    },
+    {
+      "id": "len_1a_6",
+      "titulo": "Empurrão de Machado",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 3,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_1a_5"],
+      "_depth": 6,
+      "conteudo": {
+        "cat": "ativo",
+        "f": 2,
+        "m": 0,
+        "efTipo": "teste",
+        "efVal": 2,
+        "critMod": 0,
+        "descricao": "Gasta 2 PE-F para usar uma ação de empurrão corpo a corpo com +2 em Potência + Atletismo e afastar o alvo 1,5m (1 quadrado)."
+      }
+    },
+    {
+      "id": "len_1a_7",
+      "titulo": "Pancada no Flanco",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 3,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_1a_6"],
+      "_depth": 7,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "nenhum",
+        "efVal": 0,
+        "critMod": 0,
+        "descricao": "Contra alvos que já estejam sob Ocupação ou [Distraídos], seus ataques corpo a corpo com machado ou ferramenta Pesada causam +1 de dano."
+      }
+    },
+
+    {
+      "id": "len_1b_2",
+      "titulo": "Defesa",
+      "tipoRecompensa": "pericia",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_p1"],
+      "_depth": 2,
+      "conteudo": {
+        "descricao": "Aprender a segurar impacto de galhos e golpes usando o cabo da ferramenta.",
+        "bonusPericia": { "Defesa": 2 }
+      }
+    },
+    {
+      "id": "len_1b_3",
+      "titulo": "+4 HP",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_1b_2"],
+      "_depth": 3,
       "conteudo": {
         "cat": "passivo",
         "f": 0,
@@ -48,50 +199,55 @@
       }
     },
     {
-      "id": "len_A1",
-      "titulo": "Luta",
-      "tipoRecompensa": "pericia",
-      "tipoRamificacao": "livre",
-      "limiteNosSecundarios": 1,
-      "custoPontos": 1,
-      "condicaoRequerida": "todas",
-      "requisitos": ["len_comum"],
-      "_depth": 2,
-      "conteudo": {
-        "descricao": "Golpes amplos e firmes treinados desde cedo com machado de corte.",
-        "bonusPericia": { "Luta": 2 }
-      }
-    },
-    {
-      "id": "len_A2",
-      "titulo": "Corte Certeiro",
+      "id": "len_1b_4",
+      "titulo": "Base Firme",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 2,
       "condicaoRequerida": "todas",
-      "requisitos": ["len_A1"],
-      "_depth": 3,
+      "requisitos": ["len_1b_3"],
+      "_depth": 4,
       "conteudo": {
-        "cat": "ativo",
-        "f": 1,
+        "cat": "passivo",
+        "f": 0,
         "m": 0,
-        "efTipo": "nenhum",
-        "efVal": 0,
+        "efTipo": "teste",
+        "efVal": 2,
         "critMod": 0,
-        "descricao": "Gasta 1 PE-F em um golpe corpo a corpo com machado ou arma de corte Média/Pesada para causar +2 de dano adicional contra alvos sem Armadura Pesada ou objetos de madeira."
+        "descricao": "Recebe +2 em testes de Atletismo ou Tenacidade para resistir a empurrões e tentativas de deixá-lo [Derrubado]."
       }
     },
     {
-      "id": "len_A3",
+      "id": "len_1b_5",
+      "titulo": "Aparar com o Cabo",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_1b_4"],
+      "_depth": 5,
+      "conteudo": {
+        "cat": "reativo",
+        "f": 1,
+        "m": 0,
+        "efTipo": "teste",
+        "efVal": 1,
+        "critMod": 0,
+        "descricao": "Reação Básica ao Bloquear usando arma Média/Pesada de duas mãos (sem escudo): gasta 1 PE-F para ganhar +1 na Defesa contra aquele ataque."
+      }
+    },
+    {
+      "id": "len_1b_6",
       "titulo": "+3 PE-F",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 2,
       "condicaoRequerida": "todas",
-      "requisitos": ["len_A2"],
-      "_depth": 4,
+      "requisitos": ["len_1b_5"],
+      "_depth": 6,
       "conteudo": {
         "cat": "passivo",
         "f": 0,
@@ -103,67 +259,71 @@
       }
     },
     {
-      "id": "len_A4",
-      "titulo": "Rachadura no Escudo",
+      "id": "len_1b_7",
+      "titulo": "Absorver Pancada",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 3,
       "condicaoRequerida": "todas",
-      "requisitos": ["len_A3"],
-      "_depth": 5,
+      "requisitos": ["len_1b_6"],
+      "_depth": 7,
       "conteudo": {
-        "cat": "ativo",
+        "cat": "reativo",
         "f": 2,
         "m": 0,
         "efTipo": "nenhum",
         "efVal": 0,
         "critMod": 0,
-        "descricao": "Gasta 2 PE-F ao realizar ataque corpo a corpo pesado: mesmo que o alvo consiga Bloqueio Parcial ou Completo, ele é empurrado 1,5m (1 quadrado) e sofre -2 no próximo Bloqueio até o próximo turno."
+        "descricao": "1 vez por cena, Reação Básica ao sofrer dano físico contundente: gasta 2 PE-F para reduzir o dano recebido em 2 pontos."
       }
     },
+
     {
-      "id": "len_A5",
-      "titulo": "Força de Tronco",
-      "tipoRecompensa": "atributo",
-      "tipoRamificacao": "livre",
-      "limiteNosSecundarios": 1,
-      "custoPontos": 4,
+      "id": "len_p2",
+      "titulo": "Ombros de Carga",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "restritiva",
+      "limiteNosSecundarios": 3,
+      "custoPontos": 2,
       "condicaoRequerida": "todas",
-      "requisitos": ["len_A4"],
-      "_depth": 6,
-      "opcoesAmbiguas": [
-        { "idOpcao": "a", "tipo": "atributo", "attr": "potencia", "val": 1, "efeito": "+1 POT" },
-        { "idOpcao": "b", "tipo": "pericia", "periciaNome": "Luta", "periciaVal": 2, "efeito": "+2 Luta" }
-      ],
+      "requisitos": ["len_no_0"],
+      "_depth": 1,
       "conteudo": {
-        "descricao": "Ápice do impacto pesado (+1 POT, ou +2 Luta se já estiver no teto)."
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "teste",
+        "efVal": 2,
+        "critMod": 0,
+        "descricao": "Recebe +2 em testes de Atletismo para erguer, arrastar ou carregar lenha e cargas pesadas fora de combate."
       }
     },
+
     {
-      "id": "len_B1",
-      "titulo": "Ferramentas",
+      "id": "len_2a_2",
+      "titulo": "Tenacidade",
       "tipoRecompensa": "pericia",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 1,
       "condicaoRequerida": "todas",
-      "requisitos": ["len_comum"],
+      "requisitos": ["len_p2"],
       "_depth": 2,
       "conteudo": {
-        "descricao": "Manuseio seguro de machados, serrotes, cunhas, cordas e reparo de cabos.",
-        "bonusPericia": { "Ferramentas": 2 }
+        "descricao": "Resistência adquirida trabalhando no frio e sob chuva desde criança.",
+        "bonusPericia": { "Tenacidade": 2 }
       }
     },
     {
-      "id": "len_B2",
-      "titulo": "Conhecimento da Madeira",
+      "id": "len_2a_3",
+      "titulo": "Pele de Inverno",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 2,
       "condicaoRequerida": "todas",
-      "requisitos": ["len_B1"],
+      "requisitos": ["len_2a_2"],
       "_depth": 3,
       "conteudo": {
         "cat": "passivo",
@@ -172,39 +332,133 @@
         "efTipo": "teste",
         "efVal": 2,
         "critMod": 0,
-        "descricao": "Fora de combate, identifica madeiras boas para fogo/estrutura e pontos fracos em portas, pontes ou barricadas (+2 em Ferramentas ou Encontrar ao trabalhar com madeira)."
+        "descricao": "Recebe +2 em testes de Tenacidade contra frio intenso, chuva e exaustão de marcha."
       }
     },
     {
-      "id": "len_B3",
-      "titulo": "+5 HP",
+      "id": "len_2a_4",
+      "titulo": "+3 HP",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
-      "custoPontos": 2,
+      "custoPontos": 1,
       "condicaoRequerida": "todas",
-      "requisitos": ["len_B2"],
+      "requisitos": ["len_2a_3"],
       "_depth": 4,
       "conteudo": {
         "cat": "passivo",
         "f": 0,
         "m": 0,
         "efTipo": "hp",
-        "efVal": 5,
+        "efVal": 3,
         "critMod": 0,
         "descricao": ""
       }
     },
     {
-      "id": "len_B4",
-      "titulo": "Pele de Inverno",
+      "id": "len_2a_5",
+      "titulo": "+2 PE-F",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_2a_4"],
+      "_depth": 5,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "pef",
+        "efVal": 2,
+        "critMod": 0,
+        "descricao": ""
+      }
+    },
+    {
+      "id": "len_2a_6",
+      "titulo": "Fôlego de Fronteira",
+      "tipoRecompensa": "atributo",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 3,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_2a_5"],
+      "_depth": 6,
+      "opcoesAmbiguas": [
+        { "idOpcao": "a", "tipo": "atributo", "attr": "vigor", "val": 1, "efeito": "+1 VIG" },
+        { "idOpcao": "b", "tipo": "pericia", "periciaNome": "Sobrevivência", "periciaVal": 2, "efeito": "+2 Sobrevivência" }
+      ],
+      "conteudo": {
+        "descricao": "Corpo calejado pelos bosques (+1 VIG, ou +2 Sobrevivência se já estiver no teto)."
+      }
+    },
+    {
+      "id": "len_2a_7",
+      "titulo": "Brado de Esforço",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_2a_6"],
+      "_depth": 7,
+      "conteudo": {
+        "cat": "ativo",
+        "f": 0,
+        "m": 2,
+        "efTipo": "nenhum",
+        "efVal": 0,
+        "critMod": 0,
+        "descricao": "1 vez por cena, gasta 2 PE-M para ignorar por 1 turno a penalidade de -1 causada pela condição [Cansado]."
+      }
+    },
+    {
+      "id": "len_2a_8",
+      "titulo": "Fincado no Chão",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 3,
       "condicaoRequerida": "todas",
-      "requisitos": ["len_B3"],
-      "_depth": 5,
+      "requisitos": ["len_2a_7"],
+      "_depth": 8,
+      "conteudo": {
+        "cat": "reativo",
+        "f": 1,
+        "m": 0,
+        "efTipo": "nenhum",
+        "efVal": 0,
+        "critMod": 0,
+        "descricao": "Reação Básica em combate Engajado: gasta 1 PE-F para ganhar +2 contra empurrões ou manobras que tentem movê-lo."
+      }
+    },
+
+    {
+      "id": "len_2b_2",
+      "titulo": "Ferramentas",
+      "tipoRecompensa": "pericia",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_p2"],
+      "_depth": 2,
+      "conteudo": {
+        "descricao": "Uso seguro de machados, serrotes, cunhas e cordas.",
+        "bonusPericia": { "Ferramentas": 2 }
+      }
+    },
+    {
+      "id": "len_2b_3",
+      "titulo": "Conhecimento da Madeira",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_2b_2"],
+      "_depth": 3,
       "conteudo": {
         "cat": "passivo",
         "f": 0,
@@ -212,30 +466,245 @@
         "efTipo": "teste",
         "efVal": 2,
         "critMod": 0,
-        "descricao": "Acostumado ao trabalho sob chuva e geada, recebe +2 em testes de Tenacidade contra frio intenso, exaustão e intempéries."
+        "descricao": "Identifica madeiras úteis para fogueira/obra e pontos fracos em portas ou pontes (+2 em Ferramentas ou Encontrar com estruturas de madeira)."
       }
     },
     {
-      "id": "len_B5",
-      "titulo": "Fôlego da Serraria",
+      "id": "len_2b_4",
+      "titulo": "+2 PE-M",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_2b_3"],
+      "_depth": 4,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "pem",
+        "efVal": 2,
+        "critMod": 0,
+        "descricao": ""
+      }
+    },
+    {
+      "id": "len_2b_5",
+      "titulo": "+2 HP",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_2b_4"],
+      "_depth": 5,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "hp",
+        "efVal": 2,
+        "critMod": 0,
+        "descricao": ""
+      }
+    },
+    {
+      "id": "len_2b_6",
+      "titulo": "Olho de Serraria",
       "tipoRecompensa": "atributo",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
-      "custoPontos": 4,
+      "custoPontos": 3,
       "condicaoRequerida": "todas",
-      "requisitos": ["len_B4"],
+      "requisitos": ["len_2b_5"],
       "_depth": 6,
       "opcoesAmbiguas": [
-        { "idOpcao": "a", "tipo": "atributo", "attr": "vigor", "val": 1, "efeito": "+1 VIG" },
-        { "idOpcao": "b", "tipo": "habilidade", "efeito": "+5 HP", "habilidade": { "nome": "+5 HP", "cat": "passivo", "f": 0, "m": 0, "efTipo": "hp", "efVal": 5, "critMod": 0, "descricao": "" } }
+        { "idOpcao": "a", "tipo": "atributo", "attr": "percepcao", "val": 1, "efeito": "+1 PER" },
+        { "idOpcao": "b", "tipo": "pericia", "periciaNome": "Investigação", "periciaVal": 2, "efeito": "+2 Investigação" }
       ],
       "conteudo": {
-        "descricao": "Ápice da resistência física (+1 VIG, ou +5 HP se já estiver no teto)."
+        "descricao": "Atenção para rachaduras e pontos frágeis (+1 PER, ou +2 Investigação se já estiver no teto)."
       }
     },
     {
+      "id": "len_2b_7",
+      "titulo": "Conserto de Cabo",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_2b_6"],
+      "_depth": 7,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "nenhum",
+        "efVal": 0,
+        "critMod": 0,
+        "descricao": "Durante Pausa Curta, conserta cabos quebrados de armas, escudos simples de madeira ou ferramentas comuns usando madeira local."
+      }
+    },
+    {
+      "id": "len_2b_8",
+      "titulo": "Corte em Barricada",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 3,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_2b_7"],
+      "_depth": 8,
+      "conteudo": {
+        "cat": "ativo",
+        "f": 1,
+        "m": 0,
+        "efTipo": "nenhum",
+        "efVal": 0,
+        "critMod": 0,
+        "descricao": "Gasta 1 PE-F ao golpear portas, caixotes ou barreiras comuns de madeira para causar +3 de dano estrutural."
+      }
+    },
+
+    {
+      "id": "len_p3",
+      "titulo": "Embalo do Machado",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_no_0"],
+      "_depth": 1,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "nenhum",
+        "efVal": 0,
+        "critMod": 0,
+        "descricao": "Ao avançar pelo menos 3m (2 quadrados) em linha reta antes de atacar com arma de corte Média ou Pesada, recebe +1 de dano no golpe."
+      }
+    },
+    {
+      "id": "len_3_2",
+      "titulo": "Atletismo",
+      "tipoRecompensa": "pericia",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_p3"],
+      "_depth": 2,
+      "conteudo": {
+        "descricao": "Força diária de carregar toras e escalar encostas.",
+        "bonusPericia": { "Atletismo": 2 }
+      }
+    },
+    {
+      "id": "len_3_3",
+      "titulo": "+4 SAN",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_3_2"],
+      "_depth": 3,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "san",
+        "efVal": 4,
+        "critMod": 0,
+        "descricao": ""
+      }
+    },
+    {
+      "id": "len_3_4",
+      "titulo": "Costas Largas",
+      "tipoRecompensa": "atributo",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 3,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_3_3"],
+      "_depth": 4,
+      "opcoesAmbiguas": [
+        { "idOpcao": "a", "tipo": "atributo", "attr": "vigor", "val": 1, "efeito": "+1 VIG" },
+        { "idOpcao": "b", "tipo": "habilidade", "efeito": "+4 HP", "habilidade": { "nome": "+4 HP", "cat": "passivo", "f": 0, "m": 0, "efTipo": "hp", "efVal": 4, "critMod": 0, "descricao": "" } }
+      ],
+      "conteudo": {
+        "descricao": "Estrutura física robusta (+1 VIG, ou +4 HP se já estiver no teto)."
+      }
+    },
+    {
+      "id": "len_3_5",
+      "titulo": "Fogueira Rápida",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_3_4"],
+      "_depth": 5,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "nenhum",
+        "efVal": 0,
+        "critMod": 0,
+        "descricao": "Consegue acender fogo mesmo com madeira úmida usando lascas secas e machadinha, reduzindo pela metade o tempo para montar acampamento."
+      }
+    },
+    {
+      "id": "len_3_6",
+      "titulo": "Carregar Aliado",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_3_5"],
+      "_depth": 6,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "nenhum",
+        "efVal": 0,
+        "critMod": 0,
+        "descricao": "Ao carregar ou apoiar um aliado ferido/desacordado para fora de perigo, reduz pela metade a penalidade no seu deslocamento."
+      }
+    },
+    {
+      "id": "len_3_7",
+      "titulo": "Último Impulso",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 3,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_3_6"],
+      "_depth": 7,
+      "conteudo": {
+        "cat": "ativo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "nenhum",
+        "efVal": 0,
+        "critMod": 0,
+        "descricao": "1 vez por cena, se seu PE-F chegar a 0, pode gastar 2 HP para ativar uma habilidade ou manobra que custe 1 PE-F."
+      }
+    },
+
+    {
       "id": "len_leg_1",
-      "titulo": "+6 HP",
+      "titulo": "+5 HP",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
@@ -248,7 +717,7 @@
         "f": 0,
         "m": 0,
         "efTipo": "hp",
-        "efVal": 6,
+        "efVal": 5,
         "critMod": 0,
         "descricao": ""
       }
@@ -268,9 +737,9 @@
         "f": 2,
         "m": 0,
         "efTipo": "teste",
-        "efVal": 2,
+        "efVal": 1,
         "critMod": 0,
-        "descricao": "Ao atuar lado a lado com 1 aliado em distância corpo a corpo, gasta 2 PE-F para que você e esse aliado ganhem +2 em testes físicos de Atletismo ou Luta até o fim do turno."
+        "descricao": "Ao atuar em distância corpo a corpo de 1 aliado, gasta 2 PE-F para que você e esse aliado somem +1 em Atletismo ou Luta neste turno."
       }
     },
     {
@@ -290,14 +759,34 @@
     },
     {
       "id": "len_leg_4",
+      "titulo": "Lâmina Bem Afiada",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "legado",
+      "requisitos": ["len_leg_3"],
+      "_depth": 4,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "nenhum",
+        "efVal": 0,
+        "critMod": 0,
+        "descricao": "Ao gastar 10 minutos na Pausa Curta amolando sua arma de corte, o primeiro acerto dela na cena seguinte causa +2 de dano."
+      }
+    },
+    {
+      "id": "len_leg_5",
       "titulo": "Queda Controlada",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 3,
       "condicaoRequerida": "legado",
-      "requisitos": ["len_leg_3"],
-      "_depth": 4,
+      "requisitos": ["len_leg_4"],
+      "_depth": 5,
       "conteudo": {
         "cat": "ativo",
         "f": 2,
@@ -305,27 +794,28 @@
         "efTipo": "teste",
         "efVal": 2,
         "critMod": 0,
-        "descricao": "Gasta 2 PE-F ao tentar derrubar um inimigo, coluna ou árvore: ganha +2 no teste de Potência + Atletismo e escolhe exatamente para qual lado o alvo cai Derrubado."
+        "descricao": "Gasta 2 PE-F ao tentar derrubar um inimigo, coluna ou árvore: recebe +2 no teste de Potência + Atletismo e escolhe para qual lado cai [Derrubado]."
       }
     },
     {
-      "id": "len_leg_5",
-      "titulo": "Tronco Inabalável",
+      "id": "len_leg_6",
+      "titulo": "Tronco da Linhagem",
       "tipoRecompensa": "atributo",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 4,
       "condicaoRequerida": "legado",
-      "requisitos": ["len_leg_4"],
-      "_depth": 5,
+      "requisitos": ["len_leg_5"],
+      "_depth": 6,
       "opcoesAmbiguas": [
         { "idOpcao": "a", "tipo": "atributo", "attr": "vigor", "val": 1, "efeito": "+1 VIG" },
-        { "idOpcao": "b", "tipo": "habilidade", "efeito": "+6 HP", "habilidade": { "nome": "+6 HP", "cat": "passivo", "f": 0, "m": 0, "efTipo": "hp", "efVal": 6, "critMod": 0, "descricao": "" } }
+        { "idOpcao": "b", "tipo": "habilidade", "efeito": "+5 HP", "habilidade": { "nome": "+5 HP", "cat": "passivo", "f": 0, "m": 0, "efTipo": "hp", "efVal": 5, "critMod": 0, "descricao": "" } }
       ],
       "conteudo": {
-        "descricao": "Legado de vitalidade dos lenhadores (+1 VIG, ou +6 HP se já estiver no teto)."
+        "descricao": "Legado de vitalidade dos lenhadores (+1 VIG, ou +5 HP se já estiver no teto)."
       }
     },
+
     {
       "id": "len_uni_1",
       "titulo": "+4 PE-F",
@@ -361,9 +851,9 @@
         "f": 0,
         "m": 0,
         "efTipo": "teste",
-        "efVal": 3,
+        "efVal": 2,
         "critMod": 0,
-        "descricao": "Ao usar cunhas, barras ou ferramentas para forçar portas, mover pedras ou travar engrenagens, recebe +3 no teste e reduz à metade o tempo do esforço."
+        "descricao": "Ao usar cunhas ou barras de ferro/madeira para forçar portas, mover pedras ou travar engrenagens, recebe +2 no teste."
       }
     },
     {
@@ -403,25 +893,45 @@
         "efTipo": "nenhum",
         "efVal": 0,
         "critMod": 0,
-        "descricao": "Gasta 2 PE-F para arremessar uma machadinha ou arma Leve de corte até Alcance Curto somando Potência no dano e causando +1 de dano no impacto."
+        "descricao": "Gasta 2 PE-F para arremessar machadinha ou arma Leve de corte até Alcance Curto somando Potência no dano."
       }
     },
     {
       "id": "len_uni_5",
+      "titulo": "Queda Silenciosa",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "unico",
+      "requisitos": ["len_uni_4"],
+      "_depth": 5,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "nenhum",
+        "efVal": 0,
+        "critMod": 0,
+        "descricao": "Sabe derrubar galhos, portas ou barricadas amortecendo o estrondo (-2 em Encontrar inimigo para ouvir a queda à distância)."
+      }
+    },
+    {
+      "id": "len_uni_6",
       "titulo": "Pulso do Ermitão",
       "tipoRecompensa": "atributo",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 4,
       "condicaoRequerida": "unico",
-      "requisitos": ["len_uni_4"],
-      "_depth": 5,
+      "requisitos": ["len_uni_5"],
+      "_depth": 6,
       "opcoesAmbiguas": [
         { "idOpcao": "a", "tipo": "atributo", "attr": "potencia", "val": 1, "efeito": "+1 POT" },
         { "idOpcao": "b", "tipo": "pericia", "periciaNome": "Atletismo", "periciaVal": 2, "efeito": "+2 Atletismo" }
       ],
       "conteudo": {
-        "descricao": "Força bruta refinada pelo tutor isolado (+1 POT, ou +2 Atletismo se já estiver no teto)."
+        "descricao": "Força refinada pelo tutor isolado (+1 POT, ou +2 Atletismo se já estiver no teto)."
       }
     }
   ]
