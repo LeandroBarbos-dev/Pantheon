@@ -5,7 +5,7 @@
   "raizAssociada": "Órfão",
   "isPadrao": false,
   "isEstigma": false,
-  "descricao": "Árvore maior exclusiva para quem cresceu sem ofício familiar. Como é a única árvore de infância do personagem, oferece bônus mais altos de HP, SAN e PEs em 3 trilhas completas.",
+  "descricao": "Árvore maior exclusiva para quem cresceu sem ofício familiar. Oferece bônus maiores de HP, SAN e PEs em 3 trilhas e limita os ganhos de Atributo da árvore a no máximo 2 (somando no máximo 3 com o ponto inicial).",
   "nos": [
     {
       "id": "orf_no_0",
@@ -105,7 +105,7 @@
     },
     {
       "id": "orf_1a_4",
-      "titulo": "Saque Oculto",
+      "titulo": "Sumir na Cobertura",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
@@ -114,13 +114,13 @@
       "requisitos": ["orf_1a_3"],
       "_depth": 5,
       "conteudo": {
-        "cat": "passivo",
-        "f": 0,
+        "cat": "ativo",
+        "f": 1,
         "m": 0,
-        "efTipo": "nenhum",
-        "efVal": 0,
+        "efTipo": "teste",
+        "efVal": 2,
         "critMod": 0,
-        "descricao": "Reduz em 2 pontos o custo de Iniciativa para sacar armas Leves sem gastar ação (custa -1 na Iniciativa)."
+        "descricao": "Gasta 1 PE-F para ganhar +2 em Furtividade ao tentar se esconder usando cobertura parcial ou total."
       }
     },
     {
@@ -431,7 +431,7 @@
 
     {
       "id": "orf_c3_ini",
-      "titulo": "+4 SAN",
+      "titulo": "+5 SAN",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "exclusiva",
       "limiteNosSecundarios": 1,
@@ -444,7 +444,7 @@
         "f": 0,
         "m": 0,
         "efTipo": "san",
-        "efVal": 4,
+        "efVal": 5,
         "critMod": 0,
         "descricao": ""
       }
@@ -481,7 +481,7 @@
     },
     {
       "id": "orf_3a_3",
-      "titulo": "+3 PE-M",
+      "titulo": "+4 PE-M",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
@@ -494,7 +494,7 @@
         "f": 0,
         "m": 0,
         "efTipo": "pem",
-        "efVal": 3,
+        "efVal": 4,
         "critMod": 0,
         "descricao": ""
       }
@@ -519,24 +519,6 @@
         "descricao": "Gasta 1 PE-M para receber +2 em um teste de Enganação ou Intuição."
       }
     },
-    {
-      "id": "orf_3a_5",
-      "titulo": "Presença de Sobrevivente",
-      "tipoRecompensa": "atributo",
-      "tipoRamificacao": "livre",
-      "limiteNosSecundarios": 1,
-      "custoPontos": 4,
-      "condicaoRequerida": "todas",
-      "requisitos": ["orf_3a_4"],
-      "_depth": 6,
-      "opcoesAmbiguas": [
-        { "idOpcao": "a", "tipo": "atributo", "attr": "autoridade", "val": 1, "efeito": "+1 AUT" },
-        { "idOpcao": "b", "tipo": "pericia", "periciaNome": "Enganação", "periciaVal": 2, "efeito": "+2 Enganação" }
-      ],
-      "conteudo": {
-        "descricao": "Ápice da malandragem (+1 AUT, ou +2 Enganação se já estiver no teto)."
-      }
-    },
 
     {
       "id": "orf_3b_1",
@@ -555,7 +537,7 @@
     },
     {
       "id": "orf_3b_2",
-      "titulo": "+5 SAN",
+      "titulo": "+6 SAN",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
@@ -568,7 +550,7 @@
         "f": 0,
         "m": 0,
         "efTipo": "san",
-        "efVal": 5,
+        "efVal": 6,
         "critMod": 0,
         "descricao": ""
       }
@@ -590,40 +572,22 @@
     },
     {
       "id": "orf_3b_4",
-      "titulo": "+3 PE-M",
+      "titulo": "Sangue Frio da Rua",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
-      "custoPontos": 2,
+      "custoPontos": 3,
       "condicaoRequerida": "todas",
       "requisitos": ["orf_3b_3"],
       "_depth": 5,
       "conteudo": {
-        "cat": "passivo",
+        "cat": "ativo",
         "f": 0,
-        "m": 0,
-        "efTipo": "pem",
-        "efVal": 3,
+        "m": 2,
+        "efTipo": "nenhum",
+        "efVal": 0,
         "critMod": 0,
-        "descricao": ""
-      }
-    },
-    {
-      "id": "orf_3b_5",
-      "titulo": "Mente Endurecida",
-      "tipoRecompensa": "atributo",
-      "tipoRamificacao": "livre",
-      "limiteNosSecundarios": 1,
-      "custoPontos": 4,
-      "condicaoRequerida": "todas",
-      "requisitos": ["orf_3b_4"],
-      "_depth": 6,
-      "opcoesAmbiguas": [
-        { "idOpcao": "a", "tipo": "atributo", "attr": "impeto", "val": 1, "efeito": "+1 ÍMP" },
-        { "idOpcao": "b", "tipo": "habilidade", "efeito": "+5 SAN", "habilidade": { "nome": "+5 SAN", "cat": "passivo", "f": 0, "m": 0, "efTipo": "san", "efVal": 5, "critMod": 0, "descricao": "" } }
-      ],
-      "conteudo": {
-        "descricao": "Ápice da estabilidade mental (+1 ÍMP, ou +5 SAN se já estiver no teto)."
+        "descricao": "1 vez por cena, ao sofrer a condição Abalado ou Pânico, gasta 2 PE-M para ignorar os efeitos da condição por 1 rodada inteira."
       }
     }
   ]

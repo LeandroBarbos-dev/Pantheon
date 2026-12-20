@@ -336,7 +336,7 @@ export const ARVORES_PADRAO = [
     "raizAssociada": "Padrão",
     "isPadrao": true,
     "isEstigma": false,
-    "descricao": "Árvore padrão acessível a todos os personagens. Permite explorar 3 pilares (Corpo, Agilidade e Mente) com escolhas de especialização em cada caminho.",
+    "descricao": "Árvore padrão acessível a todos os personagens. Três pilares distintos de evolução (Corpo, Agilidade/Tática e Mente) com escolhas exclusivas e restritivas para definir o estilo da build.",
     "nos": [
       {
         "id": "pad_no_0",
@@ -359,10 +359,10 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "pad_c1_ini",
+        "id": "pad_1_0",
         "titulo": "+3 HP",
         "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "exclusiva",
+        "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 1,
         "condicaoRequerida": "todas",
@@ -381,15 +381,15 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "pad_1a_1",
+        "id": "pad_1_1",
         "titulo": "Atletismo",
         "tipoRecompensa": "pericia",
-        "tipoRamificacao": "livre",
+        "tipoRamificacao": "exclusiva",
         "limiteNosSecundarios": 1,
         "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "pad_c1_ini"
+          "pad_1_0"
         ],
         "_depth": 2,
         "conteudo": {
@@ -400,7 +400,7 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "pad_1a_2",
+        "id": "pad_1a_1",
         "titulo": "+4 HP",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
@@ -408,7 +408,7 @@ export const ARVORES_PADRAO = [
         "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "pad_1a_1"
+          "pad_1_1"
         ],
         "_depth": 3,
         "conteudo": {
@@ -422,17 +422,39 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "pad_1a_3",
-        "titulo": "Último Fôlego",
+        "id": "pad_1a_2",
+        "titulo": "+5 HP",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "pad_1a_2"
+          "pad_1a_1"
         ],
         "_depth": 4,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "hp",
+          "efVal": 5,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "pad_1a_3",
+        "titulo": "Último Fôlego",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_1a_2"
+        ],
+        "_depth": 5,
         "conteudo": {
           "cat": "passivo",
           "f": 0,
@@ -445,7 +467,7 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "pad_1a_4",
-        "titulo": "Firmeza do Vigor",
+        "titulo": "Despertar do Vigor",
         "tipoRecompensa": "atributo",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -454,7 +476,7 @@ export const ARVORES_PADRAO = [
         "requisitos": [
           "pad_1a_3"
         ],
-        "_depth": 5,
+        "_depth": 6,
         "opcoesAmbiguas": [
           {
             "idOpcao": "a",
@@ -492,9 +514,9 @@ export const ARVORES_PADRAO = [
         "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "pad_c1_ini"
+          "pad_1_1"
         ],
-        "_depth": 2,
+        "_depth": 3,
         "conteudo": {
           "cat": "passivo",
           "f": 0,
@@ -507,28 +529,6 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "pad_1b_2",
-        "titulo": "Empurrão Firme",
-        "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 2,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "pad_1b_1"
-        ],
-        "_depth": 3,
-        "conteudo": {
-          "cat": "ativo",
-          "f": 1,
-          "m": 0,
-          "efTipo": "teste",
-          "efVal": 2,
-          "critMod": 0,
-          "descricao": "Gasta 1 PE-F para receber +2 em um teste de empurrar, agarrar ou romper Ocupação."
-        }
-      },
-      {
-        "id": "pad_1b_3",
         "titulo": "+3 PE-F",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
@@ -536,7 +536,7 @@ export const ARVORES_PADRAO = [
         "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "pad_1b_2"
+          "pad_1b_1"
         ],
         "_depth": 4,
         "conteudo": {
@@ -550,8 +550,30 @@ export const ARVORES_PADRAO = [
         }
       },
       {
+        "id": "pad_1b_3",
+        "titulo": "Postura de Guarda",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_1b_2"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 2,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "1 vez por cena, gasta 1 Ação Simples e 2 PE-F: até o início do seu próximo turno, recebe +2 em testes de Bloqueio e não pode ser empurrado ou derrubado."
+        }
+      },
+      {
         "id": "pad_1b_4",
-        "titulo": "Firmeza da Potência",
+        "titulo": "Despertar da Potência",
         "tipoRecompensa": "atributo",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -560,7 +582,7 @@ export const ARVORES_PADRAO = [
         "requisitos": [
           "pad_1b_3"
         ],
-        "_depth": 5,
+        "_depth": 6,
         "opcoesAmbiguas": [
           {
             "idOpcao": "a",
@@ -578,21 +600,43 @@ export const ARVORES_PADRAO = [
           }
         ],
         "conteudo": {
-          "descricao": "Ápice da força física (+1 POT, ou +2 Atletismo se já estiver no teto)."
+          "descricao": "Ápice do impacto físico (+1 POT, ou +2 Atletismo se já estiver no teto)."
         }
       },
       {
-        "id": "pad_c2_ini",
-        "titulo": "Passo Ligeiro",
+        "id": "pad_2_0",
+        "titulo": "+2 PE-F",
         "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "restritiva",
-        "limiteNosSecundarios": 2,
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
         "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [
           "pad_no_0"
         ],
         "_depth": 1,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "pef",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "pad_2_1",
+        "titulo": "Passo Ligeiro",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "restritiva",
+        "limiteNosSecundarios": 2,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_2_0"
+        ],
+        "_depth": 2,
         "conteudo": {
           "cat": "ativo",
           "f": 1,
@@ -612,9 +656,9 @@ export const ARVORES_PADRAO = [
         "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "pad_c2_ini"
+          "pad_2_1"
         ],
-        "_depth": 2,
+        "_depth": 3,
         "conteudo": {
           "descricao": "Agilidade corporal para desviar de golpes e perigos imediatos.",
           "bonusPericia": {
@@ -624,28 +668,6 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "pad_2a_2",
-        "titulo": "+2 PE-F",
-        "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 2,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "pad_2a_1"
-        ],
-        "_depth": 3,
-        "conteudo": {
-          "cat": "passivo",
-          "f": 0,
-          "m": 0,
-          "efTipo": "pef",
-          "efVal": 2,
-          "critMod": 0,
-          "descricao": ""
-        }
-      },
-      {
-        "id": "pad_2a_3",
         "titulo": "Iniciativa",
         "tipoRecompensa": "pericia",
         "tipoRamificacao": "livre",
@@ -653,7 +675,7 @@ export const ARVORES_PADRAO = [
         "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "pad_2a_2"
+          "pad_2a_1"
         ],
         "_depth": 4,
         "conteudo": {
@@ -664,8 +686,30 @@ export const ARVORES_PADRAO = [
         }
       },
       {
+        "id": "pad_2a_3",
+        "titulo": "Saque Prático",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_2a_2"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Reduz em 2 pontos o custo de Iniciativa para saque rápido (armas Leves/Médias custam -1 na Iniciativa; Pesadas custam -3)."
+        }
+      },
+      {
         "id": "pad_2a_4",
-        "titulo": "Firmeza da Destreza",
+        "titulo": "Despertar da Destreza",
         "tipoRecompensa": "atributo",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -674,7 +718,7 @@ export const ARVORES_PADRAO = [
         "requisitos": [
           "pad_2a_3"
         ],
-        "_depth": 5,
+        "_depth": 6,
         "opcoesAmbiguas": [
           {
             "idOpcao": "a",
@@ -704,9 +748,9 @@ export const ARVORES_PADRAO = [
         "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "pad_c2_ini"
+          "pad_2_1"
         ],
-        "_depth": 2,
+        "_depth": 3,
         "conteudo": {
           "descricao": "Leitura básica de combate em equipe e posicionamento.",
           "bonusPericia": {
@@ -716,7 +760,7 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "pad_2b_2",
-        "titulo": "Saque Prático",
+        "titulo": "+3 PE-F",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -725,15 +769,15 @@ export const ARVORES_PADRAO = [
         "requisitos": [
           "pad_2b_1"
         ],
-        "_depth": 3,
+        "_depth": 4,
         "conteudo": {
           "cat": "passivo",
           "f": 0,
           "m": 0,
-          "efTipo": "nenhum",
-          "efVal": 0,
+          "efTipo": "pef",
+          "efVal": 3,
           "critMod": 0,
-          "descricao": "Reduz em 2 pontos o custo de Iniciativa para saque rápido (armas Leves/Médias custam -1 na Iniciativa; Pesadas custam -3)."
+          "descricao": ""
         }
       },
       {
@@ -742,12 +786,12 @@ export const ARVORES_PADRAO = [
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
-        "custoPontos": 2,
+        "custoPontos": 3,
         "condicaoRequerida": "todas",
         "requisitos": [
           "pad_2b_2"
         ],
-        "_depth": 4,
+        "_depth": 5,
         "conteudo": {
           "cat": "ativo",
           "f": 1,
@@ -760,7 +804,7 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "pad_2b_4",
-        "titulo": "Firmeza da Percepção",
+        "titulo": "Despertar da Percepção",
         "tipoRecompensa": "atributo",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -769,7 +813,7 @@ export const ARVORES_PADRAO = [
         "requisitos": [
           "pad_2b_3"
         ],
-        "_depth": 5,
+        "_depth": 6,
         "opcoesAmbiguas": [
           {
             "idOpcao": "a",
@@ -791,10 +835,10 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "pad_c3_ini",
+        "id": "pad_3_0",
         "titulo": "+3 SAN",
         "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "exclusiva",
+        "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 1,
         "condicaoRequerida": "todas",
@@ -813,15 +857,15 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "pad_3a_1",
+        "id": "pad_3_1",
         "titulo": "Vontade",
         "tipoRecompensa": "pericia",
-        "tipoRamificacao": "livre",
+        "tipoRamificacao": "exclusiva",
         "limiteNosSecundarios": 1,
         "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "pad_c3_ini"
+          "pad_3_0"
         ],
         "_depth": 2,
         "conteudo": {
@@ -832,15 +876,15 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "pad_3a_2",
+        "id": "pad_3a_1",
         "titulo": "+2 PE-M",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
-        "custoPontos": 2,
+        "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "pad_3a_1"
+          "pad_3_1"
         ],
         "_depth": 3,
         "conteudo": {
@@ -854,15 +898,15 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "pad_3a_3",
-        "titulo": "+4 SAN",
+        "id": "pad_3a_2",
+        "titulo": "+5 SAN",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "pad_3a_2"
+          "pad_3a_1"
         ],
         "_depth": 4,
         "conteudo": {
@@ -870,14 +914,36 @@ export const ARVORES_PADRAO = [
           "f": 0,
           "m": 0,
           "efTipo": "san",
-          "efVal": 4,
+          "efVal": 5,
           "critMod": 0,
           "descricao": ""
         }
       },
       {
+        "id": "pad_3a_3",
+        "titulo": "Firmeza no Caos",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_3a_2"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "cat": "reativo",
+          "f": 0,
+          "m": 2,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "1 vez por cena, ao falhar em um teste de Vontade para evitar Abalado ou Pânico, gasta 2 PE-M para rolar 1d20 novamente."
+        }
+      },
+      {
         "id": "pad_3a_4",
-        "titulo": "Firmeza do Ímpeto",
+        "titulo": "Despertar do Ímpeto",
         "tipoRecompensa": "atributo",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -886,7 +952,7 @@ export const ARVORES_PADRAO = [
         "requisitos": [
           "pad_3a_3"
         ],
-        "_depth": 5,
+        "_depth": 6,
         "opcoesAmbiguas": [
           {
             "idOpcao": "a",
@@ -916,9 +982,9 @@ export const ARVORES_PADRAO = [
         "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "pad_c3_ini"
+          "pad_3_1"
         ],
-        "_depth": 2,
+        "_depth": 3,
         "conteudo": {
           "descricao": "Atenção para notar armadilhas, emboscadas e detalhes escondidos.",
           "bonusPericia": {
@@ -928,25 +994,6 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "pad_3b_2",
-        "titulo": "Intuição",
-        "tipoRecompensa": "pericia",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 2,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "pad_3b_1"
-        ],
-        "_depth": 3,
-        "conteudo": {
-          "descricao": "Instinto apurado para ler intenções ocultas e perigos imediatos.",
-          "bonusPericia": {
-            "Intuição": 2
-          }
-        }
-      },
-      {
-        "id": "pad_3b_3",
         "titulo": "+3 PE-M",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
@@ -954,7 +1001,7 @@ export const ARVORES_PADRAO = [
         "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "pad_3b_2"
+          "pad_3b_1"
         ],
         "_depth": 4,
         "conteudo": {
@@ -968,8 +1015,30 @@ export const ARVORES_PADRAO = [
         }
       },
       {
+        "id": "pad_3b_3",
+        "titulo": "Ler Abertura",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "pad_3b_2"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 0,
+          "m": 2,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "1 vez por cena, gasta 1 Ação Simples e 2 PE-M para analisar 1 inimigo visível em alcance médio e ganhar +2 no próximo ataque contra ele."
+        }
+      },
+      {
         "id": "pad_3b_4",
-        "titulo": "Firmeza da Erudição",
+        "titulo": "Despertar da Erudição",
         "tipoRecompensa": "atributo",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -978,7 +1047,7 @@ export const ARVORES_PADRAO = [
         "requisitos": [
           "pad_3b_3"
         ],
-        "_depth": 5,
+        "_depth": 6,
         "opcoesAmbiguas": [
           {
             "idOpcao": "a",
@@ -1008,7 +1077,7 @@ export const ARVORES_PADRAO = [
     "raizAssociada": "Órfão",
     "isPadrao": false,
     "isEstigma": false,
-    "descricao": "Árvore maior exclusiva para quem cresceu sem ofício familiar. Como é a única árvore de infância do personagem, oferece bônus mais altos de HP, SAN e PEs em 3 trilhas completas.",
+    "descricao": "Árvore maior exclusiva para quem cresceu sem ofício familiar. Oferece bônus maiores de HP, SAN e PEs em 3 trilhas e limita os ganhos de Atributo da árvore a no máximo 2 (somando no máximo 3 com o ponto inicial).",
     "nos": [
       {
         "id": "orf_no_0",
@@ -1117,7 +1186,7 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "orf_1a_4",
-        "titulo": "Saque Oculto",
+        "titulo": "Sumir na Cobertura",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -1128,13 +1197,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 5,
         "conteudo": {
-          "cat": "passivo",
-          "f": 0,
+          "cat": "ativo",
+          "f": 1,
           "m": 0,
-          "efTipo": "nenhum",
-          "efVal": 0,
+          "efTipo": "teste",
+          "efVal": 2,
           "critMod": 0,
-          "descricao": "Reduz em 2 pontos o custo de Iniciativa para sacar armas Leves sem gastar ação (custa -1 na Iniciativa)."
+          "descricao": "Gasta 1 PE-F para ganhar +2 em Furtividade ao tentar se esconder usando cobertura parcial ou total."
         }
       },
       {
@@ -1543,7 +1612,7 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "orf_c3_ini",
-        "titulo": "+4 SAN",
+        "titulo": "+5 SAN",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "exclusiva",
         "limiteNosSecundarios": 1,
@@ -1558,7 +1627,7 @@ export const ARVORES_PADRAO = [
           "f": 0,
           "m": 0,
           "efTipo": "san",
-          "efVal": 4,
+          "efVal": 5,
           "critMod": 0,
           "descricao": ""
         }
@@ -1603,7 +1672,7 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "orf_3a_3",
-        "titulo": "+3 PE-M",
+        "titulo": "+4 PE-M",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -1618,7 +1687,7 @@ export const ARVORES_PADRAO = [
           "f": 0,
           "m": 0,
           "efTipo": "pem",
-          "efVal": 3,
+          "efVal": 4,
           "critMod": 0,
           "descricao": ""
         }
@@ -1646,38 +1715,6 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "orf_3a_5",
-        "titulo": "Presença de Sobrevivente",
-        "tipoRecompensa": "atributo",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 4,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "orf_3a_4"
-        ],
-        "_depth": 6,
-        "opcoesAmbiguas": [
-          {
-            "idOpcao": "a",
-            "tipo": "atributo",
-            "attr": "autoridade",
-            "val": 1,
-            "efeito": "+1 AUT"
-          },
-          {
-            "idOpcao": "b",
-            "tipo": "pericia",
-            "periciaNome": "Enganação",
-            "periciaVal": 2,
-            "efeito": "+2 Enganação"
-          }
-        ],
-        "conteudo": {
-          "descricao": "Ápice da malandragem (+1 AUT, ou +2 Enganação se já estiver no teto)."
-        }
-      },
-      {
         "id": "orf_3b_1",
         "titulo": "Vontade",
         "tipoRecompensa": "pericia",
@@ -1698,7 +1735,7 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "orf_3b_2",
-        "titulo": "+5 SAN",
+        "titulo": "+6 SAN",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -1713,7 +1750,7 @@ export const ARVORES_PADRAO = [
           "f": 0,
           "m": 0,
           "efTipo": "san",
-          "efVal": 5,
+          "efVal": 6,
           "critMod": 0,
           "descricao": ""
         }
@@ -1739,64 +1776,24 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "orf_3b_4",
-        "titulo": "+3 PE-M",
+        "titulo": "Sangue Frio da Rua",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
-        "custoPontos": 2,
+        "custoPontos": 3,
         "condicaoRequerida": "todas",
         "requisitos": [
           "orf_3b_3"
         ],
         "_depth": 5,
         "conteudo": {
-          "cat": "passivo",
+          "cat": "ativo",
           "f": 0,
-          "m": 0,
-          "efTipo": "pem",
-          "efVal": 3,
+          "m": 2,
+          "efTipo": "nenhum",
+          "efVal": 0,
           "critMod": 0,
-          "descricao": ""
-        }
-      },
-      {
-        "id": "orf_3b_5",
-        "titulo": "Mente Endurecida",
-        "tipoRecompensa": "atributo",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 4,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "orf_3b_4"
-        ],
-        "_depth": 6,
-        "opcoesAmbiguas": [
-          {
-            "idOpcao": "a",
-            "tipo": "atributo",
-            "attr": "impeto",
-            "val": 1,
-            "efeito": "+1 ÍMP"
-          },
-          {
-            "idOpcao": "b",
-            "tipo": "habilidade",
-            "efeito": "+5 SAN",
-            "habilidade": {
-              "nome": "+5 SAN",
-              "cat": "passivo",
-              "f": 0,
-              "m": 0,
-              "efTipo": "san",
-              "efVal": 5,
-              "critMod": 0,
-              "descricao": ""
-            }
-          }
-        ],
-        "conteudo": {
-          "descricao": "Ápice da estabilidade mental (+1 ÍMP, ou +5 SAN se já estiver no teto)."
+          "descricao": "1 vez por cena, ao sofrer a condição Abalado ou Pânico, gasta 2 PE-M para ignorar os efeitos da condição por 1 rodada inteira."
         }
       }
     ]
