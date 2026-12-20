@@ -12,7 +12,7 @@
       "titulo": "Esquiva Garantida",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "restritiva",
-      "limiteNosSecundarios": 3,
+      "limiteNosSecundarios": 5,
       "custoPontos": 1,
       "condicaoRequerida": "todas",
       "requisitos": [],
@@ -64,7 +64,7 @@
       "conteudo": {
         "descricao": "Condicionamento físico para correr, escalar, saltar e empurrar.",
         "bonusPericia": {
-          "Atletismo": 2
+          "Atletismo": 1
         }
       }
     },
@@ -774,7 +774,7 @@
       "conteudo": {
         "descricao": "Lábia, negociação e construção de acordos em cenas sociais.",
         "bonusPericia": {
-          "Persuasão": 2
+          "Persuasão": 1
         }
       }
     },
@@ -926,11 +926,11 @@
       "conteudo": {
         "cat": "ativo",
         "f": 0,
-        "m": 2,
+        "m": 1,
         "efTipo": "teste",
         "efVal": 2,
         "critMod": 0,
-        "descricao": "1 vez por cena social, gasta 2 PE-M para receber +2 em um teste de Persuasão, Enganação ou Intimidação contra um interlocutor."
+        "descricao": "1 vez por cena social, gasta 1 PE-M para receber +2 em um teste de Persuasão, Enganação ou Intimidação contra um interlocutor."
       }
     },
     {
@@ -1155,7 +1155,7 @@
         "efTipo": "teste",
         "efVal": 2,
         "critMod": 0,
-        "descricao": "Você recebe +2 em testes de Medicina (Erudição + Destreza + Medicina) para Estabilizar aliado Morrendo ou aplicar Primeiros Socorros."
+        "descricao": "Você recebe +2 em testes de Medicina (Erudição + Destreza + Medicina) para Estabilizar aliado Morrendo ou aplicar Primeiros Socorros, além de possuir o conhecimento necessário para usar Kit Médico."
       }
     },
     {

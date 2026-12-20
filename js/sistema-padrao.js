@@ -343,7 +343,7 @@ export const ARVORES_PADRAO = [
         "titulo": "Esquiva Garantida",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "restritiva",
-        "limiteNosSecundarios": 3,
+        "limiteNosSecundarios": 5,
         "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [],
@@ -395,7 +395,7 @@ export const ARVORES_PADRAO = [
         "conteudo": {
           "descricao": "Condicionamento físico para correr, escalar, saltar e empurrar.",
           "bonusPericia": {
-            "Atletismo": 2
+            "Atletismo": 1
           }
         }
       },
@@ -1105,7 +1105,7 @@ export const ARVORES_PADRAO = [
         "conteudo": {
           "descricao": "Lábia, negociação e construção de acordos em cenas sociais.",
           "bonusPericia": {
-            "Persuasão": 2
+            "Persuasão": 1
           }
         }
       },
@@ -1257,11 +1257,11 @@ export const ARVORES_PADRAO = [
         "conteudo": {
           "cat": "ativo",
           "f": 0,
-          "m": 2,
+          "m": 1,
           "efTipo": "teste",
           "efVal": 2,
           "critMod": 0,
-          "descricao": "1 vez por cena social, gasta 2 PE-M para receber +2 em um teste de Persuasão, Enganação ou Intimidação contra um interlocutor."
+          "descricao": "1 vez por cena social, gasta 1 PE-M para receber +2 em um teste de Persuasão, Enganação ou Intimidação contra um interlocutor."
         }
       },
       {
@@ -1486,7 +1486,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 2,
           "critMod": 0,
-          "descricao": "Você recebe +2 em testes de Medicina (Erudição + Destreza + Medicina) para Estabilizar aliado Morrendo ou aplicar Primeiros Socorros."
+          "descricao": "Você recebe +2 em testes de Medicina (Erudição + Destreza + Medicina) para Estabilizar aliado Morrendo ou aplicar Primeiros Socorros, além de possuir o conhecimento necessário para usar Kit Médico."
         }
       },
       {
@@ -1530,7 +1530,7 @@ export const ARVORES_PADRAO = [
     "raizAssociada": "Órfão",
     "isPadrao": false,
     "isEstigma": false,
-    "descricao": "Árvore maior exclusiva para quem cresceu sem ofício familiar. Oferece bônus maiores de HP, SAN e PEs em 3 trilhas e limita os ganhos de Atributo da árvore a no máximo 2 (somando no máximo 3 com o ponto inicial).",
+    "descricao": "Árvore única e expandida para quem cresceu sem ofício familiar. Dividida em dois grandes troncos (Instinto Corporal e Astúcia de Rua) com 6 pilares e 12 trilhas abrangendo combate improvisado, furtividade, ermos, lábia, engenhoca e socorros. Limita os ganhos de Atributo da árvore a no máximo 2 (somando no máximo 3 com o ponto extra de criação).",
     "nos": [
       {
         "id": "orf_no_0",
@@ -1549,15 +1549,15 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Você ignora penalidades por usar ferramentas improvisadas fora de combate e reduz em 2 o dano sofrido por quedas ou armadilhas comuns."
+          "descricao": "Você ignora penalidades por usar ferramentas ou utensílios improvisados fora de combate."
         }
       },
       {
-        "id": "orf_c1_ini",
-        "titulo": "+3 PE-F",
+        "id": "orf_A",
+        "titulo": "+5 HP",
         "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "exclusiva",
-        "limiteNosSecundarios": 1,
+        "tipoRamificacao": "restritiva",
+        "limiteNosSecundarios": 4,
         "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [
@@ -1568,14 +1568,36 @@ export const ARVORES_PADRAO = [
           "cat": "passivo",
           "f": 0,
           "m": 0,
-          "efTipo": "pef",
-          "efVal": 3,
+          "efTipo": "hp",
+          "efVal": 5,
           "critMod": 0,
           "descricao": ""
         }
       },
       {
-        "id": "orf_1a_1",
+        "id": "orf_A1",
+        "titulo": "+4 PE-F",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "exclusiva",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_A"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "pef",
+          "efVal": 4,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "orf_A1a_1",
         "titulo": "Furtividade",
         "tipoRecompensa": "pericia",
         "tipoRamificacao": "livre",
@@ -1583,9 +1605,9 @@ export const ARVORES_PADRAO = [
         "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_c1_ini"
+          "orf_A1"
         ],
-        "_depth": 2,
+        "_depth": 3,
         "conteudo": {
           "descricao": "Mover-se sem ser notado em becos, multidões e mata.",
           "bonusPericia": {
@@ -1594,7 +1616,7 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "orf_1a_2",
+        "id": "orf_A1a_2",
         "titulo": "Golpe Sujo",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
@@ -1602,9 +1624,9 @@ export const ARVORES_PADRAO = [
         "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_1a_1"
+          "orf_A1a_1"
         ],
-        "_depth": 3,
+        "_depth": 4,
         "conteudo": {
           "cat": "ativo",
           "f": 1,
@@ -1612,41 +1634,19 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 1,
           "critMod": 0,
-          "descricao": "Gasta 1 PE-F ao atacar (+1 no teste). Se acertar, o alvo fica Distraído (-3 em reações e -2 em percepção) até o próximo turno."
+          "descricao": "Gasta 1 PE-F ao atacar (+1 no teste). Se acertar, o alvo fica Distraído (-3 em reações e -2 em Percepção) até o próximo turno."
         }
       },
       {
-        "id": "orf_1a_3",
-        "titulo": "+4 HP",
-        "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 2,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "orf_1a_2"
-        ],
-        "_depth": 4,
-        "conteudo": {
-          "cat": "passivo",
-          "f": 0,
-          "m": 0,
-          "efTipo": "hp",
-          "efVal": 4,
-          "critMod": 0,
-          "descricao": ""
-        }
-      },
-      {
-        "id": "orf_1a_4",
+        "id": "orf_A1a_3",
         "titulo": "Sumir na Cobertura",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
-        "custoPontos": 2,
+        "custoPontos": 3,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_1a_3"
+          "orf_A1a_2"
         ],
         "_depth": 5,
         "conteudo": {
@@ -1660,7 +1660,7 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "orf_1a_5",
+        "id": "orf_A1a_4",
         "titulo": "Têmpera da Sombra",
         "tipoRecompensa": "atributo",
         "tipoRamificacao": "livre",
@@ -1668,7 +1668,7 @@ export const ARVORES_PADRAO = [
         "custoPontos": 4,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_1a_4"
+          "orf_A1a_3"
         ],
         "_depth": 6,
         "opcoesAmbiguas": [
@@ -1692,7 +1692,7 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "orf_1b_1",
+        "id": "orf_A1b_1",
         "titulo": "Reflexo",
         "tipoRecompensa": "pericia",
         "tipoRamificacao": "livre",
@@ -1700,9 +1700,9 @@ export const ARVORES_PADRAO = [
         "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_c1_ini"
+          "orf_A1"
         ],
-        "_depth": 2,
+        "_depth": 3,
         "conteudo": {
           "descricao": "Esquiva rápida treinada para sair da trajetória de golpes.",
           "bonusPericia": {
@@ -1711,17 +1711,36 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "orf_1b_2",
-        "titulo": "Escorregadio",
-        "tipoRecompensa": "habilidade",
+        "id": "orf_A1b_2",
+        "titulo": "Iniciativa",
+        "tipoRecompensa": "pericia",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_1b_1"
+          "orf_A1b_1"
         ],
-        "_depth": 3,
+        "_depth": 4,
+        "conteudo": {
+          "descricao": "Atenção constante contra emboscadas para agir antes no combate.",
+          "bonusPericia": {
+            "Iniciativa": 2
+          }
+        }
+      },
+      {
+        "id": "orf_A1b_3",
+        "titulo": "Escorregadio",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_A1b_2"
+        ],
+        "_depth": 5,
         "conteudo": {
           "cat": "ativo",
           "f": 1,
@@ -1733,48 +1752,7 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "orf_1b_3",
-        "titulo": "Iniciativa",
-        "tipoRecompensa": "pericia",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 2,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "orf_1b_2"
-        ],
-        "_depth": 4,
-        "conteudo": {
-          "descricao": "Atenção constante contra emboscadas para agir antes no combate.",
-          "bonusPericia": {
-            "Iniciativa": 2
-          }
-        }
-      },
-      {
-        "id": "orf_1b_4",
-        "titulo": "Recuo Instintivo",
-        "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 2,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "orf_1b_3"
-        ],
-        "_depth": 5,
-        "conteudo": {
-          "cat": "reativo",
-          "f": 1,
-          "m": 0,
-          "efTipo": "nenhum",
-          "efVal": 0,
-          "critMod": 0,
-          "descricao": "Reação Básica ao ser cercado por 2 ou mais inimigos: gasta 1 PE-F para se mover metade do deslocamento antes de completar 1 turno Engajado."
-        }
-      },
-      {
-        "id": "orf_1b_5",
+        "id": "orf_A1b_4",
         "titulo": "Olho Vivo",
         "tipoRecompensa": "atributo",
         "tipoRamificacao": "livre",
@@ -1782,7 +1760,7 @@ export const ARVORES_PADRAO = [
         "custoPontos": 4,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_1b_4"
+          "orf_A1b_3"
         ],
         "_depth": 6,
         "opcoesAmbiguas": [
@@ -1806,37 +1784,15 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "orf_c2_ini",
-        "titulo": "+5 HP",
-        "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "restritiva",
-        "limiteNosSecundarios": 3,
-        "custoPontos": 1,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "orf_no_0"
-        ],
-        "_depth": 1,
-        "conteudo": {
-          "cat": "passivo",
-          "f": 0,
-          "m": 0,
-          "efTipo": "hp",
-          "efVal": 5,
-          "critMod": 0,
-          "descricao": ""
-        }
-      },
-      {
-        "id": "orf_2a_1",
+        "id": "orf_A2",
         "titulo": "Tenacidade",
         "tipoRecompensa": "pericia",
-        "tipoRamificacao": "livre",
+        "tipoRamificacao": "exclusiva",
         "limiteNosSecundarios": 1,
         "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_c2_ini"
+          "orf_A"
         ],
         "_depth": 2,
         "conteudo": {
@@ -1847,15 +1803,15 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "orf_2a_2",
+        "id": "orf_A2a_1",
         "titulo": "+6 HP",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
-        "custoPontos": 2,
+        "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_2a_1"
+          "orf_A2"
         ],
         "_depth": 3,
         "conteudo": {
@@ -1869,7 +1825,7 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "orf_2a_3",
+        "id": "orf_A2a_2",
         "titulo": "Defesa",
         "tipoRecompensa": "pericia",
         "tipoRamificacao": "livre",
@@ -1877,7 +1833,7 @@ export const ARVORES_PADRAO = [
         "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_2a_2"
+          "orf_A2a_1"
         ],
         "_depth": 4,
         "conteudo": {
@@ -1888,29 +1844,29 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "orf_2a_4",
-        "titulo": "+4 PE-F",
+        "id": "orf_A2a_3",
+        "titulo": "Pele Calejada",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
-        "custoPontos": 2,
+        "custoPontos": 3,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_2a_3"
+          "orf_A2a_2"
         ],
         "_depth": 5,
         "conteudo": {
-          "cat": "passivo",
-          "f": 0,
+          "cat": "reativo",
+          "f": 2,
           "m": 0,
-          "efTipo": "pef",
-          "efVal": 4,
+          "efTipo": "nenhum",
+          "efVal": 0,
           "critMod": 0,
-          "descricao": ""
+          "descricao": "Reação Básica ao sofrer dano físico: gasta 2 PE-F para reduzir o dano recebido em 3 pontos."
         }
       },
       {
-        "id": "orf_2a_5",
+        "id": "orf_A2a_4",
         "titulo": "Corpo Inquebrável",
         "tipoRecompensa": "atributo",
         "tipoRamificacao": "livre",
@@ -1918,7 +1874,7 @@ export const ARVORES_PADRAO = [
         "custoPontos": 4,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_2a_4"
+          "orf_A2a_3"
         ],
         "_depth": 6,
         "opcoesAmbiguas": [
@@ -1950,7 +1906,7 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "orf_2b_1",
+        "id": "orf_A2b_1",
         "titulo": "Sobrevivência",
         "tipoRecompensa": "pericia",
         "tipoRamificacao": "livre",
@@ -1958,9 +1914,9 @@ export const ARVORES_PADRAO = [
         "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_c2_ini"
+          "orf_A2"
         ],
-        "_depth": 2,
+        "_depth": 3,
         "conteudo": {
           "descricao": "Encontrar água, abrigo e orientação longe da cidade.",
           "bonusPericia": {
@@ -1969,7 +1925,7 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "orf_2b_2",
+        "id": "orf_A2b_2",
         "titulo": "Atletismo",
         "tipoRecompensa": "pericia",
         "tipoRamificacao": "livre",
@@ -1977,9 +1933,9 @@ export const ARVORES_PADRAO = [
         "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_2b_1"
+          "orf_A2b_1"
         ],
-        "_depth": 3,
+        "_depth": 4,
         "conteudo": {
           "descricao": "Esforço corporal em escaladas, corridas e travessias.",
           "bonusPericia": {
@@ -1988,29 +1944,7 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "orf_2b_3",
-        "titulo": "+4 HP",
-        "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 2,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "orf_2b_2"
-        ],
-        "_depth": 4,
-        "conteudo": {
-          "cat": "passivo",
-          "f": 0,
-          "m": 0,
-          "efTipo": "hp",
-          "efVal": 4,
-          "critMod": 0,
-          "descricao": ""
-        }
-      },
-      {
-        "id": "orf_2b_4",
+        "id": "orf_A2b_3",
         "titulo": "Descanso em Qualquer Canto",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
@@ -2018,7 +1952,7 @@ export const ARVORES_PADRAO = [
         "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_2b_3"
+          "orf_A2b_2"
         ],
         "_depth": 5,
         "conteudo": {
@@ -2032,7 +1966,7 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "orf_2b_5",
+        "id": "orf_A2b_4",
         "titulo": "Força dos Ermos",
         "tipoRecompensa": "atributo",
         "tipoRamificacao": "livre",
@@ -2040,7 +1974,7 @@ export const ARVORES_PADRAO = [
         "custoPontos": 4,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_2b_4"
+          "orf_A2b_3"
         ],
         "_depth": 6,
         "opcoesAmbiguas": [
@@ -2064,11 +1998,220 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "orf_c3_ini",
-        "titulo": "+5 SAN",
+        "id": "orf_A3",
+        "titulo": "+4 HP",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "exclusiva",
         "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_A"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "hp",
+          "efVal": 4,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "orf_A3a_1",
+        "titulo": "Luta",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_A3"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "descricao": "Briga de rua sem técnica formal, usando peso, joelhos e improviso.",
+          "bonusPericia": {
+            "Luta": 2
+          }
+        }
+      },
+      {
+        "id": "orf_A3a_2",
+        "titulo": "+4 PE-F",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_A3a_1"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "pef",
+          "efVal": 4,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "orf_A3a_3",
+        "titulo": "Arma de Ocasião",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_A3a_2"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Armas Leves ou improvisadas usadas por você causam +1 de dano adicional em ataques corpo a corpo."
+        }
+      },
+      {
+        "id": "orf_A3a_4",
+        "titulo": "Punho da Sobrevivência",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 4,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_A3a_3"
+        ],
+        "_depth": 6,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "potencia",
+            "val": 1,
+            "efeito": "+1 POT"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Luta",
+            "periciaVal": 2,
+            "efeito": "+2 Luta"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Ápice da briga de rua (+1 POT, ou +2 Luta se já estiver no teto)."
+        }
+      },
+      {
+        "id": "orf_A3b_1",
+        "titulo": "Pontaria",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_A3"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "descricao": "Arremesso certeiro com pedras, facas, estilingues e arcos improvisados.",
+          "bonusPericia": {
+            "Pontaria": 2
+          }
+        }
+      },
+      {
+        "id": "orf_A3b_2",
+        "titulo": "Encontrar",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_A3b_1"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "descricao": "Identificar rotas de fuga, brechas e ameaças escondidas nos telhados ou vielas.",
+          "bonusPericia": {
+            "Encontrar": 2
+          }
+        }
+      },
+      {
+        "id": "orf_A3b_3",
+        "titulo": "Recuo Instintivo",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_A3b_2"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "cat": "reativo",
+          "f": 1,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Reação Básica ao ser cercado por 2 ou mais inimigos: gasta 1 PE-F para se mover metade do deslocamento antes de completar 1 turno Engajado."
+        }
+      },
+      {
+        "id": "orf_A3b_4",
+        "titulo": "Mira de Vielas",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 4,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_A3b_3"
+        ],
+        "_depth": 6,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "destreza",
+            "val": 1,
+            "efeito": "+1 DES"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Pontaria",
+            "periciaVal": 2,
+            "efeito": "+2 Pontaria"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Ápice do disparo rápido (+1 DES, ou +2 Pontaria se já estiver no teto)."
+        }
+      },
+      {
+        "id": "orf_B",
+        "titulo": "+5 SAN",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "restritiva",
+        "limiteNosSecundarios": 4,
         "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [
@@ -2086,55 +2229,17 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "orf_3a_1",
-        "titulo": "Enganação",
-        "tipoRecompensa": "pericia",
-        "tipoRamificacao": "livre",
+        "id": "orf_B1",
+        "titulo": "+4 PE-M",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "exclusiva",
         "limiteNosSecundarios": 1,
         "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_c3_ini"
+          "orf_B"
         ],
         "_depth": 2,
-        "conteudo": {
-          "descricao": "Disfarçar intenções e inventar histórias convincentes sob pressão.",
-          "bonusPericia": {
-            "Enganação": 2
-          }
-        }
-      },
-      {
-        "id": "orf_3a_2",
-        "titulo": "Improviso",
-        "tipoRecompensa": "pericia",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 2,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "orf_3a_1"
-        ],
-        "_depth": 3,
-        "conteudo": {
-          "descricao": "Soluções rápidas e gambiarras úteis sem ferramenta adequada.",
-          "bonusPericia": {
-            "Improviso": 2
-          }
-        }
-      },
-      {
-        "id": "orf_3a_3",
-        "titulo": "+4 PE-M",
-        "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 2,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "orf_3a_2"
-        ],
-        "_depth": 4,
         "conteudo": {
           "cat": "passivo",
           "f": 0,
@@ -2146,15 +2251,53 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "orf_3a_4",
-        "titulo": "Olho Clínico",
-        "tipoRecompensa": "habilidade",
+        "id": "orf_B1a_1",
+        "titulo": "Enganação",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_B1"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "descricao": "Disfarçar intenções e inventar histórias convincentes sob pressão.",
+          "bonusPericia": {
+            "Enganação": 2
+          }
+        }
+      },
+      {
+        "id": "orf_B1a_2",
+        "titulo": "Persuasão",
+        "tipoRecompensa": "pericia",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_3a_3"
+          "orf_B1a_1"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "descricao": "Negociar trocas, pedir abrigo e conquistar confiança em qualquer bairro.",
+          "bonusPericia": {
+            "Persuasão": 2
+          }
+        }
+      },
+      {
+        "id": "orf_B1a_3",
+        "titulo": "Rosto da Rua",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_B1a_2"
         ],
         "_depth": 5,
         "conteudo": {
@@ -2164,11 +2307,43 @@ export const ARVORES_PADRAO = [
           "efTipo": "teste",
           "efVal": 2,
           "critMod": 0,
-          "descricao": "Gasta 1 PE-M para receber +2 em um teste de Enganação ou Intuição."
+          "descricao": "Gasta 1 PE-M para receber +2 em Persuasão ou Enganação ao pechinchar, despistar guardas ou buscar boatos nas ruas."
         }
       },
       {
-        "id": "orf_3b_1",
+        "id": "orf_B1a_4",
+        "titulo": "Voz das Ruas",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 4,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_B1a_3"
+        ],
+        "_depth": 6,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "autoridade",
+            "val": 1,
+            "efeito": "+1 AUT"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Enganação",
+            "periciaVal": 2,
+            "efeito": "+2 Enganação"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Ápice da lábia e presença (+1 AUT, ou +2 Enganação se já estiver no teto)."
+        }
+      },
+      {
+        "id": "orf_B1b_1",
         "titulo": "Vontade",
         "tipoRecompensa": "pericia",
         "tipoRamificacao": "livre",
@@ -2176,9 +2351,9 @@ export const ARVORES_PADRAO = [
         "custoPontos": 1,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_c3_ini"
+          "orf_B1"
         ],
-        "_depth": 2,
+        "_depth": 3,
         "conteudo": {
           "descricao": "Firmeza para resistir a pânico e pressão psicológica.",
           "bonusPericia": {
@@ -2187,17 +2362,296 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "orf_3b_2",
-        "titulo": "+6 SAN",
+        "id": "orf_B1b_2",
+        "titulo": "Intimidação",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_B1b_1"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "descricao": "Postura endurecida para impor respeito mesmo sem sobrenome ou patente.",
+          "bonusPericia": {
+            "Intimidação": 2
+          }
+        }
+      },
+      {
+        "id": "orf_B1b_3",
+        "titulo": "Sangue Frio da Rua",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_B1b_2"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 0,
+          "m": 2,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "1 vez por cena, ao sofrer a condição Abalado ou Pânico, gasta 2 PE-M para ignorar os efeitos da condição por 1 rodada inteira."
+        }
+      },
+      {
+        "id": "orf_B1b_4",
+        "titulo": "Alma Insubmissa",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 4,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_B1b_3"
+        ],
+        "_depth": 6,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "impeto",
+            "val": 1,
+            "efeito": "+1 ÍMP"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Vontade",
+            "periciaVal": 2,
+            "efeito": "+2 Vontade"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Ápice da resistência mental (+1 ÍMP, ou +2 Vontade se já estiver no teto)."
+        }
+      },
+      {
+        "id": "orf_B2",
+        "titulo": "Improviso",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "exclusiva",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_B"
+        ],
+        "_depth": 2,
+        "conteudo": {
+          "descricao": "Soluções rápidas e gambiarras úteis sem ferramenta adequada.",
+          "bonusPericia": {
+            "Improviso": 2
+          }
+        }
+      },
+      {
+        "id": "orf_B2a_1",
+        "titulo": "Ferramentas",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_B2"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "descricao": "Manuseio autodidata de chaves, arames, fechaduras e reparos rápidos.",
+          "bonusPericia": {
+            "Ferramentas": 2
+          }
+        }
+      },
+      {
+        "id": "orf_B2a_2",
+        "titulo": "+4 HP",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_3b_1"
+          "orf_B2a_1"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "hp",
+          "efVal": 4,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "orf_B2a_3",
+        "titulo": "Gazua Improvisada",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_B2a_2"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 1,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Gasta 1 PE-F para ganhar +2 em Ferramentas ou Improviso ao destrancar fechaduras, desarmar armadilhas mecânicas ou fazer reparos de campo."
+        }
+      },
+      {
+        "id": "orf_B2a_4",
+        "titulo": "Mãos Hábeis",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 4,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_B2a_3"
+        ],
+        "_depth": 6,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "destreza",
+            "val": 1,
+            "efeito": "+1 DES"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Ferramentas",
+            "periciaVal": 2,
+            "efeito": "+2 Ferramentas"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Ápice da destreza manual (+1 DES, ou +2 Ferramentas se já estiver no teto)."
+        }
+      },
+      {
+        "id": "orf_B2b_1",
+        "titulo": "Investigação",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_B2"
         ],
         "_depth": 3,
+        "conteudo": {
+          "descricao": "Ligar pistas dispersas, farejar armadilhas sociais e notar mudanças de rotina.",
+          "bonusPericia": {
+            "Investigação": 2
+          }
+        }
+      },
+      {
+        "id": "orf_B2b_2",
+        "titulo": "Intuição",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_B2b_1"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "descricao": "Ler intenções ocultas, mentiras e ameaças imediatas antes que aconteçam.",
+          "bonusPericia": {
+            "Intuição": 2
+          }
+        }
+      },
+      {
+        "id": "orf_B2b_3",
+        "titulo": "Olho Clínico",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_B2b_2"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "cat": "ativo",
+          "f": 0,
+          "m": 1,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Gasta 1 PE-M para receber +2 em um teste de Investigação ou Intuição."
+        }
+      },
+      {
+        "id": "orf_B2b_4",
+        "titulo": "Leitura Afiada",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 4,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_B2b_3"
+        ],
+        "_depth": 6,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "percepcao",
+            "val": 1,
+            "efeito": "+1 PER"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Intuição",
+            "periciaVal": 2,
+            "efeito": "+2 Intuição"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Ápice da percepção humana (+1 PER, ou +2 Intuição se já estiver no teto)."
+        }
+      },
+      {
+        "id": "orf_B3",
+        "titulo": "+6 SAN",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "exclusiva",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_B"
+        ],
+        "_depth": 2,
         "conteudo": {
           "cat": "passivo",
           "f": 0,
@@ -2209,44 +2663,190 @@ export const ARVORES_PADRAO = [
         }
       },
       {
-        "id": "orf_3b_3",
-        "titulo": "Intuição",
+        "id": "orf_B3a_1",
+        "titulo": "Medicina",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_B3"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "descricao": "Aprender na prática a limpar feridas, estancar sangue e cuidar de si mesmo.",
+          "bonusPericia": {
+            "Medicina": 2
+          }
+        }
+      },
+      {
+        "id": "orf_B3a_2",
+        "titulo": "Culinária",
         "tipoRecompensa": "pericia",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_3b_2"
+          "orf_B3a_1"
         ],
         "_depth": 4,
         "conteudo": {
-          "descricao": "Ler intenções ocultas, mentiras e ameaças imediatas.",
+          "descricao": "Aproveitar sobras, preparar rações simples e reconhecer comida estragada.",
           "bonusPericia": {
-            "Intuição": 2
+            "Culinária": 2
           }
         }
       },
       {
-        "id": "orf_3b_4",
-        "titulo": "Sangue Frio da Rua",
+        "id": "orf_B3a_3",
+        "titulo": "Remendo de Emergência",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 3,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "orf_3b_3"
+          "orf_B3a_2"
+        ],
+        "_depth": 5,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Concede a habilidade necessária para curar HP com Item Improvisado ou usar Kit Médico, e soma +2 em Medicina ao tratar ou estabilizar a si mesmo."
+        }
+      },
+      {
+        "id": "orf_B3a_4",
+        "titulo": "Senso Prático",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 4,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_B3a_3"
+        ],
+        "_depth": 6,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "erudicao",
+            "val": 1,
+            "efeito": "+1 ERU"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Medicina",
+            "periciaVal": 2,
+            "efeito": "+2 Medicina"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Ápice dos socorros autodidatas (+1 ERU, ou +2 Medicina se já estiver no teto)."
+        }
+      },
+      {
+        "id": "orf_B3b_1",
+        "titulo": "Erudição",
+        "tipoRecompensa": "pericia",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 1,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_B3"
+        ],
+        "_depth": 3,
+        "conteudo": {
+          "descricao": "Conhecimento reunido por conta própria em livros velhos, conversas e observação.",
+          "bonusPericia": {
+            "Erudição": 2
+          }
+        }
+      },
+      {
+        "id": "orf_B3b_2",
+        "titulo": "+5 PE-M",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 2,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_B3b_1"
+        ],
+        "_depth": 4,
+        "conteudo": {
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "pem",
+          "efVal": 5,
+          "critMod": 0,
+          "descricao": ""
+        }
+      },
+      {
+        "id": "orf_B3b_3",
+        "titulo": "Aprender Olhando",
+        "tipoRecompensa": "habilidade",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_B3b_2"
         ],
         "_depth": 5,
         "conteudo": {
           "cat": "ativo",
           "f": 0,
           "m": 2,
-          "efTipo": "nenhum",
-          "efVal": 0,
+          "efTipo": "teste",
+          "efVal": 2,
           "critMod": 0,
-          "descricao": "1 vez por cena, ao sofrer a condição Abalado ou Pânico, gasta 2 PE-M para ignorar os efeitos da condição por 1 rodada inteira."
+          "descricao": "1 vez por cena, gasta 2 PE-M após observar alguém executar uma tarefa técnica ou manual para ganhar +2 no seu próximo teste de Erudição, Ferramentas ou Improviso."
+        }
+      },
+      {
+        "id": "orf_B3b_4",
+        "titulo": "Mente Autodidata",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 4,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "orf_B3b_3"
+        ],
+        "_depth": 6,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "erudicao",
+            "val": 1,
+            "efeito": "+1 ERU"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Erudição",
+            "periciaVal": 2,
+            "efeito": "+2 Erudição"
+          }
+        ],
+        "conteudo": {
+          "descricao": "Ápice do saber conquistado sozinho (+1 ERU, ou +2 Erudição se já estiver no teto)."
         }
       }
     ]
