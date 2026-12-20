@@ -513,7 +513,7 @@
       doc, getDoc, updateDoc, addDoc, collection, serverTimestamp
     } from '../js/firebase-config.js';
 
-    import { PERICIAS_LIVRO } from '../js/sistema-padrao.js';
+    import { PERICIAS_LIVRO, ARVORES_PADRAO } from '../js/sistema-padrao.js';
 
     // Popula o datalist de perícias oficiais para autocompletar
     document.getElementById('datalist-pericias').innerHTML =
@@ -576,11 +576,23 @@
       usuarioAtual = user;
       if (mesaId && user) {
         await carregarContextoMesa(user);
+      } else {
+        carregarContextoLocal();
       }
       loadTreeIntoInputs();
       renderTreeVisual();
       centralizarCanvas();
     });
+
+    function carregarContextoLocal() {
+      const selArvore = document.getElementById('select-arvore-mesa');
+      selArvore.classList.remove('hidden');
+      atualizarSeletorArvoresMesa();
+      if (ARVORES_PADRAO.length > 0) {
+        treeData = JSON.parse(JSON.stringify(ARVORES_PADRAO[0]));
+        selArvore.value = treeData.id;
+      }
+    }
 
     async function carregarContextoMesa(user) {
       const snap = await getDoc(doc(db, "mesas", mesaId));
@@ -630,13 +642,24 @@
 
     function atualizarSeletorArvoresMesa() {
       const selArvore = document.getElementById('select-arvore-mesa');
-      const lista = mesaDados?.arvores || [];
-      selArvore.innerHTML = `<option value="__nova__">+ Criar Nova Árvore na Mesa</option>` +
-        lista.map(a => {
-          const cat = inferirCategoriaArvore(a);
-          const sufixo = (cat === 'estigma' || cat === 'padrao') ? '' : ` (${a.raizAssociada || 'Sem raiz'})`;
-          return `<option value="${a.id}">${prefixoCategoria(cat)}${a.nome}${sufixo}</option>`;
-        }).join('');
+      const listaMesa = mesaDados?.arvores || [];
+      const idsMesa = new Set(listaMesa.map(a => a.id));
+      const listaBase = ARVORES_PADRAO.filter(a => !idsMesa.has(a.id));
+
+      const formatarOpt = (a) => {
+        const cat = inferirCategoriaArvore(a);
+        const sufixo = (cat === 'estigma' || cat === 'padrao') ? '' : ` (${a.raizAssociada || 'Sem raiz'})`;
+        return `<option value="${a.id}">${prefixoCategoria(cat)}${a.nome}${sufixo}</option>`;
+      };
+
+      let html = `<option value="__nova__">+ Criar Nova Árvore</option>`;
+      if (listaMesa.length) {
+        html += `<optgroup label="Árvores desta Mesa">${listaMesa.map(formatarOpt).join('')}</optgroup>`;
+      }
+      if (listaBase.length) {
+        html += `<optgroup label="Árvores Base / Teste do Sistema">${listaBase.map(formatarOpt).join('')}</optgroup>`;
+      }
+      selArvore.innerHTML = html;
     }
 
     document.getElementById('select-arvore-mesa').onchange = (e) => {
@@ -644,7 +667,7 @@
       if (val === '__nova__') {
         criarNovaArvore();
       } else {
-        const encontrada = (mesaDados.arvores || []).find(a => a.id === val);
+        const encontrada = (mesaDados?.arvores || []).find(a => a.id === val) || ARVORES_PADRAO.find(a => a.id === val);
         if (encontrada) {
           treeData = JSON.parse(JSON.stringify(encontrada));
           loadTreeIntoInputs();

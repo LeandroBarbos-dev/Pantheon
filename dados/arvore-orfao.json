@@ -24,27 +24,27 @@
         "efTipo": "nenhum",
         "efVal": 0,
         "critMod": 0,
-        "descricao": "Acostumado a se virar sem recursos: ignora a penalidade de ferramentas improvisadas em testes simples e reduz em 1 o dano de quedas ou armadilhas comuns."
+        "descricao": "Você ignora penalidades por usar ferramentas improvisadas em testes fora de combate."
       }
     },
     {
       "id": "orf_no_2",
       "titulo": "Olhos nas Costas",
       "tipoRecompensa": "pericia",
-      "tipoRamificacao": "restritiva",
-      "limiteNosSecundarios": 2,
+      "tipoRamificacao": "exclusiva",
+      "limiteNosSecundarios": 1,
       "custoPontos": 1,
       "condicaoRequerida": "todas",
       "requisitos": ["orf_no_1"],
       "_depth": 1,
       "conteudo": {
-        "descricao": "Atenção constante contra emboscadas e batedores.",
-        "bonusPericia": { "Encontrar": 1, "Iniciativa": 1 }
+        "descricao": "Atenção constante contra emboscadas e aproximações sorrateiras.",
+        "bonusPericia": { "Iniciativa": 1 }
       }
     },
     {
       "id": "orf_no_3",
-      "titulo": "Esquiva de Beco",
+      "titulo": "Reflexo",
       "tipoRecompensa": "pericia",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
@@ -53,40 +53,20 @@
       "requisitos": ["orf_no_2"],
       "_depth": 2,
       "conteudo": {
-        "descricao": "Reflexo rápido para sair da trajetória de golpes e sair de cantos apertados.",
+        "descricao": "Esquiva rápida treinada para sair da trajetória de golpes.",
         "bonusPericia": { "Reflexo": 2 }
       }
     },
     {
       "id": "orf_no_4",
-      "titulo": "Escorregadio",
-      "tipoRecompensa": "habilidade",
-      "tipoRamificacao": "livre",
-      "limiteNosSecundarios": 1,
-      "custoPontos": 2,
-      "condicaoRequerida": "todas",
-      "requisitos": ["orf_no_3"],
-      "_depth": 3,
-      "conteudo": {
-        "cat": "ativo",
-        "f": 1,
-        "m": 0,
-        "efTipo": "teste",
-        "efVal": 2,
-        "critMod": 0,
-        "descricao": "Gasta 1 PE-F para ganhar +2 em testes para escapar de agarrões, amarras ou sair de brechas em Ocupação."
-      }
-    },
-    {
-      "id": "orf_no_5",
       "titulo": "+2 PE-F",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 1,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_no_4"],
-      "_depth": 4,
+      "requisitos": ["orf_no_3"],
+      "_depth": 3,
       "conteudo": {
         "cat": "passivo",
         "f": 0,
@@ -94,27 +74,47 @@
         "efTipo": "pef",
         "efVal": 2,
         "critMod": 0,
-        "descricao": "Energia física adicional para correr, escalar e reagir."
+        "descricao": ""
       }
     },
     {
-      "id": "orf_no_6",
-      "titulo": "Sombra Urbana",
-      "tipoRecompensa": "pericia",
+      "id": "orf_no_5",
+      "titulo": "Escorregadio",
+      "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 2,
       "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_4"],
+      "_depth": 4,
+      "conteudo": {
+        "cat": "ativo",
+        "f": 1,
+        "m": 0,
+        "efTipo": "teste",
+        "efVal": 2,
+        "critMod": 0,
+        "descricao": "Gasta 1 PE-F para ganhar +2 no teste para escapar de Brechas em Ocupação ou de agarrões."
+      }
+    },
+    {
+      "id": "orf_no_6",
+      "titulo": "Furtividade",
+      "tipoRecompensa": "pericia",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
       "requisitos": ["orf_no_2"],
       "_depth": 2,
       "conteudo": {
-        "descricao": "Mover-se sem chamar atenção em multidões, becos e mato.",
+        "descricao": "Mover-se sem chamar atenção em becos, multidões e mata.",
         "bonusPericia": { "Furtividade": 2 }
       }
     },
     {
       "id": "orf_no_7",
-      "titulo": "Golpe Sujo",
+      "titulo": "+3 HP",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
@@ -123,19 +123,39 @@
       "requisitos": ["orf_no_6"],
       "_depth": 3,
       "conteudo": {
-        "cat": "ativo",
-        "f": 1,
+        "cat": "passivo",
+        "f": 0,
         "m": 0,
-        "efTipo": "teste",
-        "efVal": 1,
+        "efTipo": "hp",
+        "efVal": 3,
         "critMod": 0,
-        "descricao": "Gasta 1 PE-F para atacar usando areia, poeira ou finta baixa (+1 no teste). Se acertar, o alvo fica Distraído (-2 em percepção e -3 em reações) até o próximo turno."
+        "descricao": ""
       }
     },
     {
       "id": "orf_no_8",
-      "titulo": "Estômago de Ferro",
+      "titulo": "Recuo Instintivo",
       "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_7"],
+      "_depth": 4,
+      "conteudo": {
+        "cat": "reativo",
+        "f": 1,
+        "m": 0,
+        "efTipo": "nenhum",
+        "efVal": 0,
+        "critMod": 0,
+        "descricao": "Reação Básica ao ser cercado por 2 ou mais inimigos: gasta 1 PE-F para se mover metade do seu deslocamento antes de completar 1 turno Engajado."
+      }
+    },
+    {
+      "id": "orf_no_9",
+      "titulo": "Malandragem",
+      "tipoRecompensa": "pericia",
       "tipoRamificacao": "restritiva",
       "limiteNosSecundarios": 2,
       "custoPontos": 1,
@@ -143,40 +163,55 @@
       "requisitos": ["orf_no_1"],
       "_depth": 1,
       "conteudo": {
-        "cat": "passivo",
-        "f": 0,
-        "m": 0,
-        "efTipo": "hp",
-        "efVal": 3,
-        "critMod": 0,
-        "descricao": "Concede +3 HP máximo e resistência natural contra comida estragada e água turva."
+        "descricao": "Lábia e improvisação aprendidas para sair de apuros.",
+        "bonusPericia": { "Enganação": 1 }
       }
     },
     {
-      "id": "orf_no_9",
-      "titulo": "Pele Dura",
+      "id": "orf_no_10",
+      "titulo": "Improviso",
       "tipoRecompensa": "pericia",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 1,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_no_8"],
+      "requisitos": ["orf_no_9"],
       "_depth": 2,
       "conteudo": {
-        "descricao": "Aguenta fome, frio e desgaste sem ceder.",
-        "bonusPericia": { "Tenacidade": 2 }
+        "descricao": "Soluções rápidas e gambiarras úteis sem ferramenta apropriada.",
+        "bonusPericia": { "Improviso": 2 }
       }
     },
     {
-      "id": "orf_no_10",
-      "titulo": "Descanso em Qualquer Canto",
+      "id": "orf_no_11",
+      "titulo": "+2 PE-M",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_10"],
+      "_depth": 3,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "pem",
+        "efVal": 2,
+        "critMod": 0,
+        "descricao": ""
+      }
+    },
+    {
+      "id": "orf_no_12",
+      "titulo": "Saque Oculto",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 2,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_no_9"],
-      "_depth": 3,
+      "requisitos": ["orf_no_11"],
+      "_depth": 4,
       "conteudo": {
         "cat": "passivo",
         "f": 0,
@@ -184,18 +219,118 @@
         "efTipo": "nenhum",
         "efVal": 0,
         "critMod": 0,
-        "descricao": "Durante Pausa Curta mesmo sem ração completa, recupera +1 PE-F adicional; em Descanso Longo inóspito, recupera +1 SAN extra."
+        "descricao": "Reduz em 2 pontos o custo de Iniciativa para sacar armas Leves sem gastar ação (passa de -3 para -1)."
       }
     },
     {
-      "id": "orf_no_11",
+      "id": "orf_no_13",
+      "titulo": "Intuição",
+      "tipoRecompensa": "pericia",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_9"],
+      "_depth": 2,
+      "conteudo": {
+        "descricao": "Ler intenções ocultas, mentiras e ameaças antes do ataque.",
+        "bonusPericia": { "Intuição": 2 }
+      }
+    },
+    {
+      "id": "orf_no_14",
+      "titulo": "Encontrar",
+      "tipoRecompensa": "pericia",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_13"],
+      "_depth": 3,
+      "conteudo": {
+        "descricao": "Perceber rotas de fuga, passagens discretas e detalhes do ambiente.",
+        "bonusPericia": { "Encontrar": 1 }
+      }
+    },
+    {
+      "id": "orf_no_15",
+      "titulo": "Olho Clínico",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_14"],
+      "_depth": 4,
+      "conteudo": {
+        "cat": "ativo",
+        "f": 0,
+        "m": 1,
+        "efTipo": "teste",
+        "efVal": 2,
+        "critMod": 0,
+        "descricao": "Gasta 1 PE-M para receber +2 em um teste de Enganação ou Intuição."
+      }
+    },
+    {
+      "id": "orf_no_16",
+      "titulo": "Tenacidade",
+      "tipoRecompensa": "pericia",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_1"],
+      "_depth": 1,
+      "conteudo": {
+        "descricao": "Resistência física aprendida na escassez e no relento.",
+        "bonusPericia": { "Tenacidade": 2 }
+      }
+    },
+    {
+      "id": "orf_no_17",
+      "titulo": "+3 HP",
+      "tipoRecompensa": "habilidade",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 2,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_16"],
+      "_depth": 2,
+      "conteudo": {
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "hp",
+        "efVal": 3,
+        "critMod": 0,
+        "descricao": ""
+      }
+    },
+    {
+      "id": "orf_no_18",
+      "titulo": "Sobrevivência",
+      "tipoRecompensa": "pericia",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 1,
+      "condicaoRequerida": "todas",
+      "requisitos": ["orf_no_17"],
+      "_depth": 3,
+      "conteudo": {
+        "descricao": "Encontrar água, abrigo e orientação longe da cidade.",
+        "bonusPericia": { "Sobrevivência": 2 }
+      }
+    },
+    {
+      "id": "orf_no_19",
       "titulo": "+2 SAN",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 1,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_no_10"],
+      "requisitos": ["orf_no_18"],
       "_depth": 4,
       "conteudo": {
         "cat": "passivo",
@@ -204,89 +339,19 @@
         "efTipo": "san",
         "efVal": 2,
         "critMod": 0,
-        "descricao": "Equilibra o trauma da solidão com resiliência mental."
+        "descricao": ""
       }
     },
     {
-      "id": "orf_no_12",
-      "titulo": "Malandragem",
-      "tipoRecompensa": "pericia",
-      "tipoRamificacao": "livre",
-      "limiteNosSecundarios": 1,
-      "custoPontos": 1,
-      "condicaoRequerida": "todas",
-      "requisitos": ["orf_no_1"],
-      "_depth": 1,
-      "conteudo": {
-        "descricao": "Ler intenções e inventar desculpas convincentes sob pressão.",
-        "bonusPericia": { "Intuição": 1, "Enganação": 1 }
-      }
-    },
-    {
-      "id": "orf_no_13",
-      "titulo": "Mãos Leves",
-      "tipoRecompensa": "pericia",
-      "tipoRamificacao": "livre",
-      "limiteNosSecundarios": 1,
-      "custoPontos": 2,
-      "condicaoRequerida": "todas",
-      "requisitos": ["orf_no_12"],
-      "_depth": 2,
-      "conteudo": {
-        "descricao": "Destreza fina para abrir trancas simples, esconder objetos e improvisar.",
-        "bonusPericia": { "Improviso": 2 }
-      }
-    },
-    {
-      "id": "orf_no_14",
-      "titulo": "Olho de Oportunista",
-      "tipoRecompensa": "habilidade",
-      "tipoRamificacao": "livre",
-      "limiteNosSecundarios": 1,
-      "custoPontos": 2,
-      "condicaoRequerida": "todas",
-      "requisitos": ["orf_no_13"],
-      "_depth": 3,
-      "conteudo": {
-        "cat": "ativo",
-        "f": 0,
-        "m": 1,
-        "efTipo": "teste",
-        "efVal": 2,
-        "critMod": 0,
-        "descricao": "Gasta 1 PE-M para receber +2 em um teste de Enganação, Intuição ou Investigação rápida em busca de rotas de fuga."
-      }
-    },
-    {
-      "id": "orf_no_15",
-      "titulo": "+2 PE-M",
-      "tipoRecompensa": "habilidade",
-      "tipoRamificacao": "livre",
-      "limiteNosSecundarios": 1,
-      "custoPontos": 1,
-      "condicaoRequerida": "todas",
-      "requisitos": ["orf_no_14"],
-      "_depth": 4,
-      "conteudo": {
-        "cat": "passivo",
-        "f": 0,
-        "m": 0,
-        "efTipo": "pem",
-        "efVal": 2,
-        "critMod": 0,
-        "descricao": "Astúcia mental extra para sustentar blefes e atenção."
-      }
-    },
-    {
-      "id": "orf_no_16",
+      "id": "orf_no_20",
       "titulo": "Têmpera da Rua",
       "tipoRecompensa": "atributo",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 3,
       "condicaoRequerida": "todas",
-      "requisitos": ["orf_no_7"],
-      "_depth": 4,
+      "requisitos": ["orf_no_19"],
+      "_depth": 5,
       "opcoesAmbiguas": [
         {
           "idOpcao": "a",
@@ -305,41 +370,6 @@
       ],
       "conteudo": {
         "descricao": "Escolha entre agilidade corporal (+1 DES) ou garra instintiva (+1 ÍMP)."
-      }
-    },
-    {
-      "id": "orf_no_17",
-      "titulo": "Faro para Abrigo",
-      "tipoRecompensa": "pericia",
-      "tipoRamificacao": "livre",
-      "limiteNosSecundarios": 1,
-      "custoPontos": 1,
-      "condicaoRequerida": "todas",
-      "requisitos": ["orf_no_8"],
-      "_depth": 2,
-      "conteudo": {
-        "descricao": "Achar água, esconderijos e passagens seguras nos ermos ou ruínas.",
-        "bonusPericia": { "Sobrevivência": 1 }
-      }
-    },
-    {
-      "id": "orf_no_18",
-      "titulo": "Correr do Perigo",
-      "tipoRecompensa": "habilidade",
-      "tipoRamificacao": "livre",
-      "limiteNosSecundarios": 1,
-      "custoPontos": 2,
-      "condicaoRequerida": "todas",
-      "requisitos": ["orf_no_17"],
-      "_depth": 3,
-      "conteudo": {
-        "cat": "reativo",
-        "f": 1,
-        "m": 0,
-        "efTipo": "nenhum",
-        "efVal": 0,
-        "critMod": 0,
-        "descricao": "Reação ao iniciar o combate ou ao ser cercado por 2+ inimigos: gasta 1 PE-F para mover-se metade do deslocamento antes de ficar Engajado."
       }
     }
   ]
