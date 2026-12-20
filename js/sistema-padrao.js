@@ -1530,7 +1530,7 @@ export const ARVORES_PADRAO = [
     "raizAssociada": "Órfão",
     "isPadrao": false,
     "isEstigma": false,
-    "descricao": "Árvore única e expandida para quem cresceu sem ofício familiar. Dividida em dois grandes troncos (Instinto Corporal e Astúcia de Rua) com 6 pilares e 12 trilhas abrangendo combate improvisado, furtividade, ermos, lábia, engenhoca e socorros. Limita os ganhos de Atributo da árvore a no máximo 2 (somando no máximo 3 com o ponto extra de criação).",
+    "descricao": "Árvore única e expandida para quem cresceu sem ofício familiar. Dividida em dois grandes troncos (Instinto Corporal e Astúcia de Rua) com 6 pilares e 12 trilhas focadas em habilidades de sobrevivência, combate com armas leves/duplas, furtividade, ermos, lábia, engenhoca e socorros. Limita os ganhos de Atributo da árvore a no máximo 2 (somando no máximo 3 com o ponto extra de criação).",
     "nos": [
       {
         "id": "orf_no_0",
@@ -1712,8 +1712,8 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "orf_A1b_2",
-        "titulo": "Iniciativa",
-        "tipoRecompensa": "pericia",
+        "titulo": "Passo de Beco",
+        "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 2,
@@ -1723,10 +1723,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 4,
         "conteudo": {
-          "descricao": "Atenção constante contra emboscadas para agir antes no combate.",
-          "bonusPericia": {
-            "Iniciativa": 2
-          }
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "Você ignora penalidades de deslocamento em Terreno Difícil por escombros, vielas estreitas ou vegetação."
         }
       },
       {
@@ -1742,13 +1745,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 5,
         "conteudo": {
+          "descricao": "Gasta 1 PE-F para ganhar +2 no teste para escapar por Brechas em Ocupação ou de agarrões.",
           "cat": "ativo",
           "f": 1,
           "m": 0,
           "efTipo": "teste",
           "efVal": 2,
-          "critMod": 0,
-          "descricao": "Gasta 1 PE-F para ganhar +2 no teste para escapar de Brechas em Ocupação ou de agarrões."
+          "critMod": 0
         }
       },
       {
@@ -1856,13 +1859,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 5,
         "conteudo": {
+          "descricao": "Reação Básica ao sofrer dano físico: gasta 2 PE-F para reduzir o dano recebido em 1d6 pontos.",
           "cat": "reativo",
           "f": 2,
           "m": 0,
           "efTipo": "nenhum",
           "efVal": 0,
-          "critMod": 0,
-          "descricao": "Reação Básica ao sofrer dano físico: gasta 2 PE-F para reduzir o dano recebido em 3 pontos."
+          "critMod": 0
         }
       },
       {
@@ -1926,8 +1929,8 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "orf_A2b_2",
-        "titulo": "Atletismo",
-        "tipoRecompensa": "pericia",
+        "titulo": "Vigília Resistente",
+        "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 2,
@@ -1937,10 +1940,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 4,
         "conteudo": {
-          "descricao": "Esforço corporal em escaladas, corridas e travessias.",
-          "bonusPericia": {
-            "Atletismo": 2
-          }
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 3,
+          "critMod": 0,
+          "descricao": "Em Sono Parcial (4–6h), recebe +3 no teste de Ímpeto + Vigor (DT 13) para não acionar a condição Cansado."
         }
       },
       {
@@ -1956,13 +1962,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 5,
         "conteudo": {
+          "descricao": "Em Pausa Curta sem ração, recupera +3 PE-F e +2 PE-M adicionais; em Descanso Longo inóspito, recupera +1 SAN adicional.",
           "cat": "passivo",
           "f": 0,
           "m": 0,
           "efTipo": "nenhum",
           "efVal": 0,
-          "critMod": 0,
-          "descricao": "Em Pausa Curta sem ração, recupera +1 PE-F adicional; em Descanso Longo inóspito, recupera +1 SAN adicional."
+          "critMod": 0
         }
       },
       {
@@ -2040,7 +2046,7 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "orf_A3a_2",
-        "titulo": "+4 PE-F",
+        "titulo": "Arma de Ocasião",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -2051,18 +2057,18 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 4,
         "conteudo": {
+          "descricao": "Armas Leves ou improvisadas usadas por você causam +2 de dano adicional em ataques corpo a corpo.",
           "cat": "passivo",
           "f": 0,
           "m": 0,
-          "efTipo": "pef",
-          "efVal": 4,
-          "critMod": 0,
-          "descricao": ""
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0
         }
       },
       {
         "id": "orf_A3a_3",
-        "titulo": "Arma de Ocasião",
+        "titulo": "Gume Duplo",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -2073,13 +2079,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 5,
         "conteudo": {
-          "cat": "passivo",
-          "f": 0,
+          "descricao": "Permite lutar empunhando 2 armas Leves simultaneamente: após realizar seu ataque corpo a corpo (Ação Simples), gasta 2 PE-F para desferir 1 ataque adicional com a segunda arma Leve no mesmo turno (sem somar Potência no dano extra).",
+          "cat": "ativo",
+          "f": 2,
           "m": 0,
           "efTipo": "nenhum",
           "efVal": 0,
-          "critMod": 0,
-          "descricao": "Armas Leves ou improvisadas usadas por você causam +1 de dano adicional em ataques corpo a corpo."
+          "critMod": 0
         }
       },
       {
@@ -2135,8 +2141,8 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "orf_A3b_2",
-        "titulo": "Encontrar",
-        "tipoRecompensa": "pericia",
+        "titulo": "Saque Oculto",
+        "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 2,
@@ -2146,10 +2152,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 4,
         "conteudo": {
-          "descricao": "Identificar rotas de fuga, brechas e ameaças escondidas nos telhados ou vielas.",
-          "bonusPericia": {
-            "Encontrar": 2
-          }
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 1,
+          "critMod": 0,
+          "descricao": "1 vez por turno, você pode sacar ou esconder uma arma Leve ou arremessável como Ação Livre sem custo de Iniciativa, e ganha +1 no ataque no turno em que sacar uma arma oculta."
         }
       },
       {
@@ -2271,8 +2280,8 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "orf_B1a_2",
-        "titulo": "Persuasão",
-        "tipoRecompensa": "pericia",
+        "titulo": "Despistamento Rápido",
+        "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 2,
@@ -2282,10 +2291,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 4,
         "conteudo": {
-          "descricao": "Negociar trocas, pedir abrigo e conquistar confiança em qualquer bairro.",
-          "bonusPericia": {
-            "Persuasão": 2
-          }
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 1,
+          "critMod": 0,
+          "descricao": "Em cenas urbanas ou multidões, você pode usar Enganação no lugar de Furtividade com +1 no teste para sumir sem chamar atenção."
         }
       },
       {
@@ -2363,8 +2375,8 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "orf_B1b_2",
-        "titulo": "Intimidação",
-        "tipoRecompensa": "pericia",
+        "titulo": "Postura Endurecida",
+        "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 2,
@@ -2374,10 +2386,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 4,
         "conteudo": {
-          "descricao": "Postura endurecida para impor respeito mesmo sem sobrenome ou patente.",
-          "bonusPericia": {
-            "Intimidação": 2
-          }
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Você recebe +2 em testes de Intimidação quando estiver abaixo da metade do HP máximo ou em desvantagem numérica."
         }
       },
       {
@@ -2393,13 +2408,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 5,
         "conteudo": {
+          "descricao": "1 vez por cena, ao sofrer a condição Abalado ou Pânico, gasta 1 PE-M para ignorar os efeitos da condição por 1 rodada inteira.",
           "cat": "ativo",
           "f": 0,
-          "m": 2,
+          "m": 1,
           "efTipo": "nenhum",
           "efVal": 0,
-          "critMod": 0,
-          "descricao": "1 vez por cena, ao sofrer a condição Abalado ou Pânico, gasta 2 PE-M para ignorar os efeitos da condição por 1 rodada inteira."
+          "critMod": 0
         }
       },
       {
@@ -2474,7 +2489,7 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "orf_B2a_2",
-        "titulo": "+4 HP",
+        "titulo": "Armadilha de Sucata",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -2485,13 +2500,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 4,
         "conteudo": {
-          "cat": "passivo",
-          "f": 0,
+          "cat": "ativo",
+          "f": 2,
           "m": 0,
-          "efTipo": "hp",
-          "efVal": 4,
+          "efTipo": "nenhum",
+          "efVal": 0,
           "critMod": 0,
-          "descricao": ""
+          "descricao": "Gasta 2 PE-F e 1 Ação Completa (usando sucata ou corda) para armar um laço no chão (Destreza + Erudição + Improviso). Quem pisar sofre 1d6 de dano e fica Distraído (-3 em reações) até o próximo turno."
         }
       },
       {
@@ -2569,8 +2584,8 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "orf_B2b_2",
-        "titulo": "Intuição",
-        "tipoRecompensa": "pericia",
+        "titulo": "Faro de Emboscada",
+        "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 2,
@@ -2580,10 +2595,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 4,
         "conteudo": {
-          "descricao": "Ler intenções ocultas, mentiras e ameaças imediatas antes que aconteçam.",
-          "bonusPericia": {
-            "Intuição": 2
-          }
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Você recebe +2 em testes de Encontrar ou Intuição para perceber emboscadas, armadilhas e segundas intenções."
         }
       },
       {
@@ -2631,13 +2649,13 @@ export const ARVORES_PADRAO = [
           {
             "idOpcao": "b",
             "tipo": "pericia",
-            "periciaNome": "Intuição",
+            "periciaNome": "Investigação",
             "periciaVal": 2,
-            "efeito": "+2 Intuição"
+            "efeito": "+2 Investigação"
           }
         ],
         "conteudo": {
-          "descricao": "Ápice da percepção humana (+1 PER, ou +2 Intuição se já estiver no teto)."
+          "descricao": "Ápice da percepção humana (+1 PER, ou +2 Investigação se já estiver no teto)."
         }
       },
       {
@@ -2683,8 +2701,8 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "orf_B3a_2",
-        "titulo": "Culinária",
-        "tipoRecompensa": "pericia",
+        "titulo": "Estancar na Marra",
+        "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 2,
@@ -2694,10 +2712,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 4,
         "conteudo": {
-          "descricao": "Aproveitar sobras, preparar rações simples e reconhecer comida estragada.",
-          "bonusPericia": {
-            "Culinária": 2
-          }
+          "cat": "ativo",
+          "f": 1,
+          "m": 0,
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0,
+          "descricao": "1 vez por cena, gasta 1 Ação Simples e 1 PE-F para tentar estabilizar 1 aliado Morrendo ou conter o próprio sangramento sem gastar carga de Kit Médico (rolagem sem bônus de item)."
         }
       },
       {
@@ -2808,13 +2829,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 5,
         "conteudo": {
+          "descricao": "1 vez por cena, gasta 2 PE-M após observar alguém executar uma tarefa técnica ou manual para ganhar +2 no mesmo teste que observou, ignorando debuffs que teria caso não saiba fazer ou não tenha habilidade necessária.",
           "cat": "ativo",
           "f": 0,
           "m": 2,
           "efTipo": "teste",
           "efVal": 2,
-          "critMod": 0,
-          "descricao": "1 vez por cena, gasta 2 PE-M após observar alguém executar uma tarefa técnica ou manual para ganhar +2 no seu próximo teste de Erudição, Ferramentas ou Improviso."
+          "critMod": 0
         }
       },
       {
