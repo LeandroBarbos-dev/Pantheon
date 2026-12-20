@@ -1773,6 +1773,26 @@
                 contra-golpe.</li>
             </ul>
           </div>
+
+          <!-- Ataque de Oportunidade (Punição de Brecha) -->
+          <div class="bg-stone-950 p-4 rounded border border-red-900/60 space-y-2">
+            <div class="flex justify-between items-center">
+              <h4 class="font-cinzel font-bold text-red-400 text-sm flex items-center gap-2">
+                <i class="fa-solid fa-triangle-exclamation text-red-500"></i> Ataque de Oportunidade (Punição de Brecha)
+              </h4>
+              <span class="px-1.5 py-0.5 rounded bg-red-950 text-red-300 border border-red-800 font-mono text-[10px]">
+                Reação Complexa
+              </span>
+            </div>
+            <p class="text-stone-300 text-xs leading-relaxed">
+              Golpe corpo a corpo imediato disparado <strong>fora do seu turno</strong> quando um inimigo ao alcance baixa a guarda ou tenta escapar sem cuidado (ex.: sair de <em>Engajado</em>/<em>Haste 3m</em> sem Desengajar, tentar sair na marra de uma <em>Ocupação</em>, recarregar, curar ou mexer na mochila colado).
+            </p>
+            <ul class="text-stone-400 space-y-1 list-disc list-inside text-[11px]">
+              <li><strong class="text-amber-300">Guarda Aberta (-5 na Reação):</strong> O alvo que provocou oportunidade sofre <strong>-5 em Bloqueio ou Esquiva</strong> e <strong>não pode Contra-Atacar</strong>.</li>
+              <li><strong class="text-red-400">Fuga de Ocupação / Alvo Sem Defesa:</strong> Ao tentar sair na marra de uma <em>Ocupação</em> (ou se estiver <em>Vulnerável / Preso</em>), o alvo <strong>não pode reagir</strong> (acerto contra <strong>DT 10</strong>).</li>
+              <li><strong class="text-emerald-400">Golpe Punitivo (+1d6 de Dano):</strong> Por pegar o oponente exposto no movimento, causa <strong>+1d6 de dano extra</strong> (e em <em>Ocupação</em>, ignora a redução de 50% de dano do ocupador).</li>
+            </ul>
+          </div>
         </div>
 
         <!-- 3. Sistema de Combos -->
@@ -1793,82 +1813,80 @@
             <!-- 1. Ataque em Sequência -->
             <div class="bg-stone-950 p-3.5 rounded border border-stone-800 space-y-1.5">
               <strong class="text-gold-300 block font-cinzel text-sm">1. Ataque em Sequência</strong>
-              <p class="text-stone-400">2+ aliados com o mesmo alvo, agindo em ordem seguida na iniciativa.</p>
+              <p class="text-stone-400">2+ aliados contra o mesmo alvo, agindo em ordem seguida na iniciativa.</p>
               <div class="text-gold-500 font-mono text-[11px]">
-                <strong>Efeito:</strong> Cada acerto dá +1 acumulativo no teste do próximo aliado.<br>
-                <strong>Risco:</strong> Se um errar, quebra a sequência e o alvo ganha +2 para reagir contra a
-                investida.
+                <strong>Efeito:</strong> Cada acerto dá <strong>+2 acumulativo</strong> (máx. +4) no teste do próximo aliado.<br>
+                <strong>Risco:</strong> Se alguém errar, quebra a sequência e o alvo ganha uma <strong>chance gratuita de Contra-Ataque</strong> contra quem errou.
               </div>
             </div>
 
-            <!-- 2. Golpe Sincronizado -->
+            <!-- 2. Luta Sincronizada -->
             <div class="bg-stone-950 p-3.5 rounded border border-stone-800 space-y-1.5">
-              <strong class="text-gold-300 block font-cinzel text-sm">2. Golpe Sincronizado</strong>
-              <p class="text-stone-400">2 aliados, um deles realizando um teste de Tática (DT 17).</p>
+              <strong class="text-gold-300 block font-cinzel text-sm">2. Luta Sincronizada</strong>
+              <p class="text-stone-400">2 aliados lutam juntos; um realiza teste de <strong>Tática (DT 17)</strong>.</p>
               <div class="text-gold-500 font-mono text-[11px]">
-                <strong>Efeito:</strong> Ajusta a iniciativa para agir logo após e ambos recebem +1d6 de dano.<br>
-                <strong>Risco:</strong> Ações fora do plano exigem novo teste para manter o bônus.
+                <strong>Efeito:</strong> Ajustam a iniciativa para agir juntos e ambos recebem <strong>+1d6 de dano</strong> nos ataques.<br>
+                <strong>Risco:</strong> Só podem realizar ações de ataque (qualquer outra ação encerra o combo e exige novo teste). Se <strong>falhar na DT 17</strong>, ambos sofrem <strong>-2 para acertar</strong> no turno.
               </div>
             </div>
 
             <!-- 3. Ataque Concentrado -->
             <div class="bg-stone-950 p-3.5 rounded border border-stone-800 space-y-1.5">
               <strong class="text-gold-300 block font-cinzel text-sm">3. Ataque Concentrado</strong>
-              <p class="text-stone-400">3+ aliados declaram ataque ao mesmo alvo antes de rolar dados.</p>
+              <p class="text-stone-400">3+ aliados em <strong>ordem de iniciativa</strong> declaram ataque ao mesmo alvo antes de rolar.</p>
               <div class="text-gold-500 font-mono text-[11px]">
-                <strong>Efeito:</strong> +2 no acerto a partir do primeiro golpe conectado e +50% de dano total
-                somado.<br>
-                <strong>Risco:</strong> Se a maioria errar, o último fica Exposto (-2 GD, -5 Reflexo).
+                <strong>Efeito:</strong> Cada ataque bem-sucedido reduz em <strong>-1 cumulativo</strong> a margem de crítico para o próximo aliado da fila.<br>
+                <strong>Risco:</strong> O <strong>1º erro</strong> dá <strong>+5 em Esquiva/Defesa</strong> ao alvo contra o resto do combo; um <strong>2º erro</strong> concede ao alvo um <strong>Ataque Crítico garantido</strong> em qualquer participante.
               </div>
             </div>
 
             <!-- 4. Compensação de Erro -->
             <div class="bg-stone-950 p-3.5 rounded border border-stone-800 space-y-1.5">
               <strong class="text-gold-300 block font-cinzel text-sm">4. Compensação de Erro</strong>
-              <p class="text-stone-400">Se um aliado próximo errar, o outro usa 1 Reação Complexa.</p>
+              <p class="text-stone-400">Se um aliado próximo errar, outro gasta <strong>1 Reação Complexa + 1 PE-F</strong>.</p>
               <div class="text-gold-500 font-mono text-[11px]">
-                <strong>Efeito:</strong> Realiza um ataque imediato de compensação com +2 no teste.<br>
-                <strong>Risco:</strong> Se errar, o inimigo ganha +2 no ataque contra ele no próximo turno.
+                <strong>Efeito:</strong> Realiza um ataque imediato de compensação (sem bônus extra) para manter a pressão.<br>
+                <strong>Risco:</strong> Se errar, o inimigo ganha <strong>+2 no ataque</strong> contra esse aliado no próximo turno.
               </div>
             </div>
 
             <!-- 5. Engano Forçado -->
             <div class="bg-stone-950 p-3.5 rounded border border-stone-800 space-y-1.5">
               <strong class="text-gold-300 block font-cinzel text-sm">5. Engano Forçado</strong>
-              <p class="text-stone-400">O primeiro aliado faz um ataque "falso" e rola Tática para distrair.</p>
+              <p class="text-stone-400">O 1º aliado gasta Ação Padrão numa finta e rola <strong>Tática (DT 15)</strong>.</p>
               <div class="text-gold-500 font-mono text-[11px]">
-                <strong>Efeito:</strong> O segundo aliado recebe -3 na margem necessária para Acerto Crítico.<br>
-                <strong>Risco:</strong> Se o teste de Tática falhar, o alvo não é distraído e o bônus é anulado.
+                <strong>Efeito:</strong> O próximo aliado recebe <strong>-2 na margem de Crítico</strong> e <strong>+2 no acerto</strong>.<br>
+                <strong>Risco:</strong> Se falhar na Tática, o alvo lê a finta e ganha <strong>+2 para reagir/atacar</strong> quem fintou.
               </div>
             </div>
 
             <!-- 6. Flanqueamento -->
             <div class="bg-stone-950 p-3.5 rounded border border-stone-800 space-y-1.5">
               <strong class="text-gold-300 block font-cinzel text-sm">6. Flanqueamento</strong>
-              <p class="text-stone-400">2+ aliados em posições exatamente opostas em relação ao alvo.</p>
+              <p class="text-stone-400">2+ aliados em <strong>Corpo a Corpo (0–1,5m)</strong> em lados exatamente opostos do alvo.</p>
               <div class="text-gold-500 font-mono text-[11px]">
-                <strong>Efeito:</strong> Concede bônus fixo de +3 no teste de ataque para ambos.<br>
-                <strong>Risco:</strong> Se um aliado sair da posição antes de atacar, o bônus se perde.
+                <strong>Efeito:</strong> Concede <strong>+2 no teste de ataque</strong> para ambos (acumula com <em>Engajado</em> após 1 turno).<br>
+                <strong>Risco:</strong> Ficam expostos a golpes em varredura/área e sujeitos às travas do combate colado.
               </div>
             </div>
 
             <!-- 7. Ataque Perfeito -->
             <div class="bg-stone-950 p-3.5 rounded border border-stone-800 space-y-1.5">
               <strong class="text-gold-300 block font-cinzel text-sm">7. Ataque Perfeito</strong>
-              <p class="text-stone-400">Participantes realizam teste de Destreza + Atletismo/Luta (DT 13).</p>
+              <p class="text-stone-400">2+ aliados em Corpo a Corpo rolam <strong>DES + Atletismo/Luta (DT 15</strong> ou oposto vs Vigor).</p>
               <div class="text-gold-500 font-mono text-[11px]">
-                <strong>Efeito:</strong> Se todos acertarem, inimigos pequenos/médios ficam imobilizados.<br>
-                <strong>Risco:</strong> Se alguém falhar, não imobiliza e o grupo fica com -2 em Defesa.
+                <strong>Efeito:</strong> Se todos passarem, alvos pequenos/médios ficam <strong>Imobilizados por 1 rodada</strong> (gasta Ação Padrão para tentar se soltar).<br>
+                <strong>Risco:</strong> Se qualquer um falhar, não imobiliza e o grupo sofre <strong>-2 em Defesa/Esquiva</strong> até o próximo turno.
               </div>
             </div>
 
             <!-- 8. Proteção Cruzada -->
             <div class="bg-stone-950 p-3.5 rounded border border-stone-800 space-y-1.5">
               <strong class="text-gold-300 block font-cinzel text-sm">8. Proteção Cruzada</strong>
-              <p class="text-stone-400">2 ou 3 aliados próximos (um com GD ≥ 2) gastam 1 Reação Complexa.</p>
+              <p class="text-stone-400">2 ou 3 aliados próximos (um com GD ≥ 2) gastam <strong>1 Reação Complexa</strong>.</p>
               <div class="text-gold-500 font-mono text-[11px]">
-                <strong>Efeito:</strong> Usa o maior GD do grupo +2 por integrante no teste de defesa.<br>
-                <strong>Risco:</strong> Se falharem no teste, todos os defensores recebem o dano.
+                <strong>Efeito:</strong> Usa o maior <strong>GD × 2</strong> do grupo <strong>+2 por aliado adicional</strong> (+2 em dupla, +4 em trio) no bloqueio.<br>
+                <strong>Risco:</strong> Se falharem, o alvo principal sofre dano integral e os aliados que ajudaram sofrem <strong>metade do dano</strong>.
               </div>
             </div>
 
@@ -1880,48 +1898,39 @@
           <div class="border-b border-gold-600/40 pb-2 flex flex-col sm:flex-row justify-between sm:items-center gap-2">
             <div>
               <h3 class="font-cinzel text-lg text-gold-400 font-bold flex items-center gap-2 glow-gold">
-                <i class="fa-solid fa-handshake-slash text-amber-500"></i> Mecânica de Ocupar um Inimigo
+                <i class="fa-solid fa-handshake-slash text-amber-500"></i> Mecânica de Ocupar um Inimigo (Contenção / Tank)
               </h3>
-              <p class="text-xs text-stone-400">Manter um alvo preso em combate para proteger aliados. Durante a
-                ocupação, todos os ocupadores causam metade do dano (50%).</p>
+              <p class="text-xs text-stone-400">Diferente do <em>Engajado</em> (duelo ofensivo), <strong>Ocupar</strong> sacrifica dano (causa <strong>50% do dano</strong>) para travar o alvo numa área curta, impedindo que avance, fuja ou alcance aliados de fora.</p>
             </div>
-            <span class="text-xs text-stone-400 font-mono">Foco: Controle Tático</span>
+            <span class="text-xs text-stone-400 font-mono">Foco: Contenção &amp; Proteção</span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
 
             <!-- Ocupação Individual & Grupo -->
             <div class="bg-stone-950 p-4 rounded border border-stone-800 space-y-2">
-              <h4 class="font-cinzel font-bold text-amber-400 text-sm">1. Ocupação Individual & em Grupo</h4>
+              <h4 class="font-cinzel font-bold text-amber-400 text-sm">1. Como Ocupar &amp; Efeitos de Contenção</h4>
               <p class="text-stone-300">
-                <strong>Distância:</strong> Manter-se dentro de até metade do seu raio de ataque do alvo.
+                <strong>Teste Inicial:</strong> Estando em distância curta/corpo a corpo, declare a postura de contenção e faça um teste de <strong>Tática</strong> contra a DT do alvo (em grupo, pelo menos metade deve passar).
               </p>
-              <p class="text-stone-300">
-                <strong>Teste Inicial:</strong> Fazer um teste de <strong>Tática</strong> contra a DT do alvo. No grupo,
-                pelo menos metade dos participantes deve passar no teste (DT menor que individual).
-              </p>
-              <p class="text-stone-300">
-                <strong>Manutenção:</strong> Os ocupadores só podem realizar ataques e defesas. Tentar qualquer outra
-                ação cria brechas, expondo o personagem a ataques de oportunidade.
-              </p>
+              <ul class="text-stone-300 space-y-1 list-disc list-inside text-[11px]">
+                <li><strong class="text-emerald-400">Postura Defensiva:</strong> Ocupadores causam <strong>metade do dano (50%)</strong>, mas ganham <strong>+2 em Defesa/Bloqueio</strong> contra o alvo ocupado.</li>
+                <li><strong class="text-amber-300">Área Travada:</strong> O inimigo <strong>não pode sair da área curta</strong> da ocupação nem usar <em>Desengajar</em> comum (nem por 2 PE-F nem por Ação Padrão simples).</li>
+                <li><strong class="text-sky-300">Proteção de Aliados:</strong> O inimigo não consegue avançar sobre quem está fora da ocupação; tentar atacar alguém de fora (ex.: disparo) sofre <strong>-1 d20 e -4</strong> e provoca <strong>Ataque de Oportunidade</strong> imediato dos ocupadores.</li>
+              </ul>
             </div>
 
-            <!-- Brechas, Quebra & Ataque de Oportunidade -->
+            <!-- Como Escapar & Quebra da Ocupação -->
             <div class="bg-stone-950 p-4 rounded border border-stone-800 space-y-2">
-              <h4 class="font-cinzel font-bold text-amber-400 text-sm">2. Brechas, Quebra & Oportunidade</h4>
+              <h4 class="font-cinzel font-bold text-amber-400 text-sm">2. Como o Inimigo Escapa &amp; Quebra</h4>
               <p class="text-stone-300">
-                <strong>Brechas:</strong> Ocorrem quando um ocupador se afasta demais, realiza ações fora de
-                ataque/defesa, é atacado exposto ou fica atordoado.
+                <strong>Manutenção:</strong> Enquanto ocupam, os defensores só podem atacar, defender e acompanhar o alvo dentro da área curta. Qualquer outra ação cria uma <strong>brecha</strong>.
               </p>
-              <p class="text-stone-300">
-                <strong>Quebra de Ocupação:</strong> Se o alvo sair da metade da área de ataque, os ocupadores têm 1
-                turno para se reposicionar. Se o alvo sair da área total de ataque, a ocupação rompe imediatamente
-                (exige novo teste de Tática para retomar).
-              </p>
-              <p class="text-stone-300">
-                <strong>Ataque de Oportunidade:</strong> Disparado imediatamente fora do turno sempre que um alvo tenta
-                fugir ou um ocupador se expõe abrindo uma brecha.
-              </p>
+              <ul class="text-stone-300 space-y-1 list-disc list-inside text-[11px]">
+                <li><strong class="text-red-400">Tentar Sair na Marra (Ação Simples):</strong> O inimigo pode tentar sair gastando apenas <strong>1 Ação Simples</strong>, mas fica totalmente aberto a <strong>Ataque de Oportunidade</strong> dos ocupadores — <strong>se errarem o ataque, ele consegue escapar</strong> (se acertarem, sofre o golpe e permanece contido).</li>
+                <li><strong class="text-amber-300">Escape por Brecha (DT 18 · Cumulativo):</strong> Derrubar, matar, atordoar um membro da ocupação (ou um ocupador gastar ações fora de ataque/defesa) abre uma <strong>Brecha</strong>. Uma Brecha libera um teste para sair contra <strong>DT 18</strong>; <strong>Brechas são cumulativas</strong> e reduzem a DT a cada nova brecha aberta (ex.: 1 brecha = DT 18, 2 = DT 15, 3 = DT 12).</li>
+                <li><strong class="text-gold-300">Queda Total:</strong> Se todos os ocupadores forem incapacitados ou afastados da área curta, a ocupação se encerra imediatamente.</li>
+              </ul>
             </div>
 
           </div>
@@ -1978,6 +1987,7 @@
                 <ul class="text-stone-300 text-[11px] space-y-0.5 list-disc list-inside">
                   <li><strong class="text-emerald-400">Pressão de Duelo:</strong> Ataques corpo a corpo ganham <strong>+2 no acerto</strong> e <strong>Contra-Ataques</strong> exigem apenas <strong>Ataque + 1</strong> (em vez de +2).</li>
                   <li><strong class="text-amber-300">Atiradores Engajados:</strong> Sofrem <strong>-1 d20</strong> para disparar arcos, bestas ou mosquetes e provocam <strong>Ataque de Oportunidade</strong> ao recarregar <em>(Pistolas ignoram o -1 d20 no disparo, mas ainda provocam oportunidade ao recarregar)</em>.</li>
+                  <li><strong class="text-purple-300">Outras Ações Engajado:</strong> Você <strong>pode</strong> realizar qualquer ação além de atacar e defender (habilidades, itens, cura, etc.), mas ações que baixam a guarda (recarregar, aplicar cura, mexer na mochila) provocam <strong>Ataque de Oportunidade</strong> do oponente colado.</li>
                   <li><strong class="text-sky-300">Desengajar (sair sem Ataque de Oportunidade):</strong> Exige gastar <strong>1 Ação Padrão</strong> <em>ou</em> <strong>2 PE-F</strong>.</li>
                 </ul>
               </div>
@@ -2023,36 +2033,36 @@
 
       <!-- ================= ABA 5: EQUIPAMENTOS & CONDIÇÕES ================= -->
       <section id="sec-equipamentos" class="tab-content hidden space-y-6">
-        <!-- CARD: ARMAS, GRAU DE ATAQUE (GA) & REQUISITOS DE POT -->
+        <!-- CARD: ARMAS, GRAU DE ATAQUE (GA) & GRAU DE DEFESA (GD) -->
         <div class="bg-parchment gold-border p-5 rounded-lg space-y-4">
           <div class="border-b border-gold-600/40 pb-2 flex flex-col sm:flex-row justify-between sm:items-center gap-2">
             <div>
               <h3 class="font-cinzel text-lg text-gold-400 font-bold flex items-center gap-2 glow-gold">
-                <i class="fa-solid fa-swords text-gold-500"></i> Armas, Grau de Ataque (GA) &amp; Requisitos
+                <i class="fa-solid fa-swords text-gold-500"></i> Armas, Grau de Ataque (GA), Defesa (GD) &amp; Requisitos
               </h3>
-              <p class="text-xs text-stone-400">Como o peso da arma influencia o acerto, bloqueio, dano com Potência e exigências físicas.</p>
+              <p class="text-xs text-stone-400">Como o peso da arma define os bônus de ataque (<strong>GA × 2</strong>), bloqueio/aparo (<strong>GD × 2</strong>), dano com Potência e exigências físicas.</p>
             </div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
             <div class="bg-stone-950 p-3 rounded border border-emerald-900/40 space-y-1">
-              <strong class="text-emerald-400 font-cinzel block">Armas Leves · GA 1 (+2)</strong>
-              <p class="text-stone-400 text-[11px]">Adagas, facas, arco curto, pistola. Ágeis, fáceis de sacar (<code>-3</code> Iniciativa) e ideais para emboscadas.</p>
+              <strong class="text-emerald-400 font-cinzel block">Armas Leves · GA 1 / GD 1 (+2)</strong>
+              <p class="text-stone-400 text-[11px]">Adagas, facas, arco curto, pistola. Corpo a corpo somam <strong>+2</strong> no ataque (GA) e <strong>+2</strong> no bloqueio (GD). Saque rápido: <code>-3</code> Iniciativa.</p>
             </div>
             <div class="bg-stone-950 p-3 rounded border border-amber-900/40 space-y-1">
-              <strong class="text-amber-400 font-cinzel block">Armas Médias · GA 2 (+4)</strong>
-              <p class="text-stone-400 text-[11px]">Espada, machado médio, lança (Haste 3m), arco longo, besta leve. Equilíbrio entre dano e versatilidade.</p>
+              <strong class="text-amber-400 font-cinzel block">Armas Médias · GA 2 / GD 2 (+4)</strong>
+              <p class="text-stone-400 text-[11px]">Espada (defensiva: GD 3), machado médio, lança (Haste 3m), arco longo, besta leve. Corpo a corpo somam <strong>+4</strong> no ataque e no bloqueio. Saque: <code>-3</code> Iniciativa.</p>
             </div>
             <div class="bg-stone-950 p-3 rounded border border-red-900/40 space-y-1">
-              <strong class="text-red-400 font-cinzel block">Armas Pesadas · GA 3 (+6)</strong>
-              <p class="text-stone-400 text-[11px]">Espada longa (GD 3), foice grande (Haste 3m), espadão, martelão, mosquete. Saque rápido custa <code>-5</code> Iniciativa.</p>
+              <strong class="text-red-400 font-cinzel block">Armas Pesadas · GA 3 / GD 3 (+6)</strong>
+              <p class="text-stone-400 text-[11px]">Espada longa, foice grande (Haste 3m), espadão, martelão, mosquete. Corpo a corpo somam <strong>+6</strong> no ataque e no bloqueio. Saque: <code>-5</code> Iniciativa.</p>
             </div>
           </div>
 
           <div class="bg-stone-950 p-3.5 rounded border border-stone-800 text-xs space-y-1.5">
-            <div class="font-cinzel font-bold text-gold-300 text-[11px] uppercase">Regras de Dano, Requisitos de POT &amp; Habilidades de Item</div>
+            <div class="font-cinzel font-bold text-gold-300 text-[11px] uppercase">Regras de GA/GD, Dano, Requisitos de POT &amp; Habilidades de Item</div>
             <ul class="text-stone-300 text-[11px] space-y-1 list-disc list-inside">
-              <li><strong>Bônus de Ataque:</strong> Armas equipadas somam <strong>GA × 2</strong> no teste de ataque (e <strong>GD × 2</strong> no teste de bloqueio).</li>
+              <li><strong>Ataque (GA × 2) e Bloqueio (GD × 2):</strong> Armas corpo a corpo possuem <strong>GA</strong> e <strong>GD</strong> iguais ao peso (armas <em>defensivas</em> ganham +1 GD). <strong>Armas à distância</strong> possuem <strong>GD 0</strong> (não servem para aparar golpes). <strong>Escudos</strong> possuem <strong>GD = Peso + 1</strong>.</li>
               <li><strong>Potência (POT) no Dano:</strong> Soma apenas em ataques <strong>corpo a corpo</strong> e <strong>arremessados à mão</strong> (ex.: lança, faca). Arcos, bestas, estilingue e armas de fogo <strong>não somam POT</strong>.</li>
               <li><strong>Requisitos de Força (Armas Pesadas):</strong> <em>Espadão</em> exige <strong>POT 3+</strong> para ser empunhado; <em>Maça Giratória</em> e <em>Martelão</em> podem ser usados com POT &lt; 3, mas o usuário <strong>perde a Ação de Movimento</strong> ao atacar.</li>
               <li><strong>Habilidades Ativas de Arma:</strong> Armas com técnicas especiais (como <em>Golpe Giratório</em> da Maça Giratória, <strong>1 PE-F</strong>) descontam automaticamente o custo de PE na ficha ao serem ativadas.</li>
