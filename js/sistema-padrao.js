@@ -2879,11 +2879,11 @@ export const ARVORES_PADRAO = [
     "raizAssociada": "Caçador",
     "isPadrao": false,
     "isEstigma": false,
-    "descricao": "Árvore de infância e formação para caçadores iniciantes (48 nós): mantém a estrutura de 5 trilhas comuns (36 nós) + ★ Legado Familiar (6 nós) + ✦ Ensinamento Único (6 nós), com regras estritas e mecânicas exatas do livro.",
+    "descricao": "Árvore de infância e formação para caçadores (46 nós): tronco comum com 5 trilhas e no máximo 1 Atributo desbloqueável (via escolha Restritiva 3), somado às trilhas exclusivas ★ Legado Familiar e ✦ Ensinamento Único com habilidades fortalecidas e +1 Atributo Escolhível.",
     "nos": [
       {
         "id": "cac_no_0",
-        "titulo": "Arco de Treino",
+        "titulo": "Arco de Prontidão",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -2892,13 +2892,13 @@ export const ARVORES_PADRAO = [
         "requisitos": [],
         "_depth": 0,
         "conteudo": {
+          "descricao": "Ao usar arcos ou bestas em Alcance Curto (1,5–9m) no 1º turno contra alvos abaixo de você na Iniciativa (Abertura), soma +3 adicional no teste de ataque e diminui 1 na faixa de crítico.",
           "cat": "passivo",
           "f": 0,
           "m": 0,
           "efTipo": "teste",
-          "efVal": 1,
-          "critMod": 0,
-          "descricao": "Ao usar arcos ou bestas em Alcance Curto (1,5–9m) no 1º turno contra alvos abaixo de você na Iniciativa (Abertura), soma +1 adicional no ataque (total +4 com a regra de Abertura)."
+          "efVal": 3,
+          "critMod": -1
         }
       },
       {
@@ -2914,13 +2914,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 1,
         "conteudo": {
+          "descricao": "Se não usar sua Ação de Movimento nem reações neste turno, recebe +3 no teste de Pontaria ao atacar à distância (fica sem reações até seu próximo turno).",
           "cat": "passivo",
           "f": 0,
           "m": 0,
           "efTipo": "teste",
-          "efVal": 1,
-          "critMod": 0,
-          "descricao": "Se não usar sua Ação de Movimento neste turno, você recebe +1 no teste de Pontaria ao realizar um ataque à distância."
+          "efVal": 3,
+          "critMod": 0
         }
       },
       {
@@ -2955,13 +2955,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 3,
         "conteudo": {
+          "descricao": "Ao disparar estando protegido por Cobertura Parcial, você pode realizar um segundo disparo no mesmo ataque causando metade do dano.",
           "cat": "passivo",
           "f": 0,
           "m": 0,
-          "efTipo": "teste",
-          "efVal": 1,
-          "critMod": 0,
-          "descricao": "Ao disparar estando protegido por Cobertura Parcial, você recebe +1 no teste de Pontaria."
+          "efTipo": "nenhum",
+          "efVal": 0,
+          "critMod": 0
         }
       },
       {
@@ -2988,34 +2988,24 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "cac_1a_5",
-        "titulo": "Pulso de Caçadorzinho",
-        "tipoRecompensa": "atributo",
+        "titulo": "+4 PE-F",
+        "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
-        "custoPontos": 3,
+        "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
           "cac_1a_4"
         ],
         "_depth": 5,
-        "opcoesAmbiguas": [
-          {
-            "idOpcao": "a",
-            "tipo": "atributo",
-            "attr": "potencia",
-            "val": 1,
-            "efeito": "+1 POT"
-          },
-          {
-            "idOpcao": "b",
-            "tipo": "pericia",
-            "periciaNome": "Luta",
-            "periciaVal": 2,
-            "efeito": "+2 Luta"
-          }
-        ],
         "conteudo": {
-          "descricao": "Tensão firme para puxar a corda (+1 POT, ou +2 Luta se já estiver no teto)."
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "pef",
+          "efVal": 4,
+          "critMod": 0,
+          "descricao": ""
         }
       },
       {
@@ -3031,13 +3021,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 6,
         "conteudo": {
+          "descricao": "Gasta 1 PE-F ao usar um arco ou besta para disparar 1 faixa acima, ignorando a penalidade de -1 d20 dessa regra nesse ataque.",
           "cat": "ativo",
           "f": 1,
           "m": 0,
           "efTipo": "nenhum",
           "efVal": 0,
-          "critMod": 0,
-          "descricao": "Gasta 1 PE-F ao usar uma arma de Alcance Curto para disparar 1 faixa acima (Alcance Médio), ignorando a penalidade de -1 d20 dessa regra nesse ataque."
+          "critMod": 0
         }
       },
       {
@@ -3053,13 +3043,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 7,
         "conteudo": {
+          "descricao": "Ao usar Ação Principal para disparar com arco ou besta gastando 2 PE-F, se o alvo optar por Bloquear (sem preparo prévio), a penalidade normal de -5 no Bloqueio passa para -8 neste ataque e ignora a RD da armadura.",
           "cat": "ativo",
-          "f": 1,
+          "f": 2,
           "m": 0,
           "efTipo": "nenhum",
           "efVal": 0,
-          "critMod": 0,
-          "descricao": "Ao usar Ação Principal para disparar com arco ou besta gastando 1 PE-F, se o alvo optar por Bloquear (sem preparo prévio), a penalidade normal de -5 no Bloqueio passa para -6 neste ataque."
+          "critMod": 0
         }
       },
       {
@@ -3138,13 +3128,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 5,
         "conteudo": {
+          "descricao": "Gasta 3 PE-F ao atacar com faca ou flecha: se acertar, o alvo perde a Ação de Movimento e as reações até o próximo turno dele.",
           "cat": "ativo",
-          "f": 1,
+          "f": 3,
           "m": 0,
           "efTipo": "nenhum",
           "efVal": 0,
-          "critMod": 0,
-          "descricao": "1 vez por cena, gasta 1 PE-F ao acertar um ataque com faca ou flecha: o alvo perde 1,5m (1 quadrado) do deslocamento máximo no próximo turno dele."
+          "critMod": 0
         }
       },
       {
@@ -3160,13 +3150,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 6,
         "conteudo": {
+          "descricao": "Em ambiente natural fora de combate, com um teste de Sobrevivência (DT 13) durante 15 minutos, prepara 1 porção de carne equivalente a 1 Ração de Viagem para Pausa Curta (recupera 1d6+VIG PE-F e 1d6+ÍMP PE-M).",
           "cat": "passivo",
           "f": 0,
           "m": 0,
           "efTipo": "nenhum",
           "efVal": 0,
-          "critMod": 0,
-          "descricao": "Em ambiente natural fora de combate, com um teste de Sobrevivência (DT 12) durante 15 minutos, prepara 1 porção de carne equivalente a 1 Ração de Viagem para Pausa Curta (recupera 1d6+VIG PE-F e 1d6+ÍMP PE-M)."
+          "critMod": 0
         }
       },
       {
@@ -3182,13 +3172,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 7,
         "conteudo": {
+          "descricao": "Reação Básica ao ser atacado sob a condição [Desprevenido]: gasta 1 PE-F para ganhar +2 na rolagem daquela reação defensiva (mesmo tendo apenas 1 d20). Pode gastar +1 PE-F para adicionar mais +2 (máximo +4).",
           "cat": "reativo",
-          "f": 2,
+          "f": 1,
           "m": 0,
           "efTipo": "teste",
           "efVal": 2,
-          "critMod": 0,
-          "descricao": "Reação Básica ao ser atacado sob a condição [Desprevenido]: gasta 2 PE-F para ganhar +2 na rolagem daquela reação defensiva (mesmo tendo apenas 1 d20)."
+          "critMod": 0
         }
       },
       {
@@ -3245,13 +3235,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 3,
         "conteudo": {
+          "descricao": "Com 1 minuto (ou 1 Ação Completa em combate) aplicando folhagem ou barro em ambiente natural, recebe +2 em testes de Furtividade enquanto não sair do lugar em vegetação.",
           "cat": "passivo",
           "f": 0,
           "m": 0,
           "efTipo": "teste",
           "efVal": 2,
-          "critMod": 0,
-          "descricao": "Com 1 minuto aplicando folhagem ou barro em ambiente natural, recebe +2 em testes de Furtividade enquanto não sair do lugar em vegetação."
+          "critMod": 0
         }
       },
       {
@@ -3336,42 +3326,20 @@ export const ARVORES_PADRAO = [
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
-        "custoPontos": 2,
+        "custoPontos": 3,
         "condicaoRequerida": "todas",
         "requisitos": [
           "cac_2a_6"
         ],
         "_depth": 7,
         "conteudo": {
+          "descricao": "Ao atirar estando sob Cobertura Parcial em vegetação, gasta 1 PE-F para impor -2 no teste de Encontrar de quem tentar localizar sua posição à distância.",
           "cat": "ativo",
           "f": 1,
           "m": 0,
           "efTipo": "nenhum",
           "efVal": 0,
-          "critMod": 0,
-          "descricao": "Ao atirar estando sob Cobertura Parcial em vegetação, gasta 1 PE-F para impor -2 no teste de Encontrar de quem tentar localizar sua posição à distância."
-        }
-      },
-      {
-        "id": "cac_2a_8",
-        "titulo": "Recuo de Cobertura",
-        "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 3,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "cac_2a_7"
-        ],
-        "_depth": 8,
-        "conteudo": {
-          "cat": "reativo",
-          "f": 2,
-          "m": 0,
-          "efTipo": "nenhum",
-          "efVal": 0,
-          "critMod": 0,
-          "descricao": "1 vez por cena, Reação Básica ao fim do seu turno sem estar Engajado: gasta 2 PE-F para deslocar-se 1,5m (1 quadrado) até uma Cobertura Parcial ou Total próxima."
+          "critMod": 0
         }
       },
       {
@@ -3406,13 +3374,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 3,
         "conteudo": {
+          "descricao": "Fora de combate, gasta 1 PE-F e 1 corda/cipó para armar um laço no chão (Destreza + Sobrevivência DT 12). A primeira criatura pequena ou média que pisar sofre as condições [Caído] e [Desprevenido].",
           "cat": "ativo",
           "f": 1,
           "m": 0,
           "efTipo": "nenhum",
           "efVal": 0,
-          "critMod": 0,
-          "descricao": "Fora de combate, gasta 1 PE-F e 1 corda/cipó para armar um laço no chão (Destreza + Sobrevivência DT 12). A primeira criatura pequena ou média que pisar sofre a condição [Caído]."
+          "critMod": 0
         }
       },
       {
@@ -3461,7 +3429,7 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "cac_2b_6",
-        "titulo": "Discernimento de Campo",
+        "titulo": "Instinto de Batedor",
         "tipoRecompensa": "atributo",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -3475,9 +3443,9 @@ export const ARVORES_PADRAO = [
           {
             "idOpcao": "a",
             "tipo": "atributo",
-            "attr": "erudicao",
+            "attr": "percepcao",
             "val": 1,
-            "efeito": "+1 ERU"
+            "efeito": "+1 PER"
           },
           {
             "idOpcao": "b",
@@ -3488,51 +3456,29 @@ export const ARVORES_PADRAO = [
           }
         ],
         "conteudo": {
-          "descricao": "Conhecimento prático sobre fauna e sinais (+1 ERU, ou +2 Investigação se já estiver no teto)."
-        }
-      },
-      {
-        "id": "cac_2b_7",
-        "titulo": "Leitura de Vento",
-        "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 2,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "cac_2b_6"
-        ],
-        "_depth": 7,
-        "conteudo": {
-          "cat": "ativo",
-          "f": 0,
-          "m": 1,
-          "efTipo": "teste",
-          "efVal": 2,
-          "critMod": 0,
-          "descricao": "Gasta 1 PE-M ao ar livre para ler direção do vento e fumaça/odores, recebendo +2 em Encontrar para localizar acampamentos ou criaturas a favor do vento em Alcance Longo."
+          "descricao": "Conhecimento prático sobre fauna e sinais (+1 PER, ou +2 Investigação se já estiver no teto)."
         }
       },
       {
         "id": "cac_2b_8",
-        "titulo": "Gravetos Ruidosos",
+        "titulo": "Armadilha de Ruídos",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 3,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "cac_2b_7"
+          "cac_2b_6"
         ],
-        "_depth": 8,
+        "_depth": 7,
         "conteudo": {
+          "descricao": "Gasta 30 minutos e 1 PE-F fora de combate para montar fios e guizos ao redor do acampamento: impede que o grupo comece [Desprevenido] caso seja emboscado durante o descanso.",
           "cat": "ativo",
           "f": 1,
           "m": 0,
           "efTipo": "nenhum",
           "efVal": 0,
-          "critMod": 0,
-          "descricao": "Gasta 1 Ação Principal e 1 PE-F para espalhar galhos secos em 1 quadrado (1,5m): quem pisar sofre -3 em Furtividade naquele turno pelo estalo audível até Alcance Médio e perde 1,5m do deslocamento restante."
+          "critMod": 0
         }
       },
       {
@@ -3548,13 +3494,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 1,
         "conteudo": {
+          "descricao": "Fora de combate, gasta 1 PE-M e testa Autoridade + Enganação/Sobrevivência vs Percepção + Intuição do alvo (ou grupo) em Alcance Médio. Se vencer, escolha 1 efeito: Atrair o inimigo com barulho de pássaro; Espantar animais/alvos comuns com som de predador; ou Distrair, dando +2 em Furtividade para outros membros do grupo que estejam em teste separado de você.",
           "cat": "ativo",
           "f": 0,
           "m": 1,
           "efTipo": "nenhum",
           "efVal": 0,
-          "critMod": 0,
-          "descricao": "Fora de combate, gasta 1 PE-M e testa Autoridade + Enganação/Sobrevivência vs Percepção + Intuição de 1 alvo em Alcance Médio: se vencer, o som atrai o olhar dele para outra direção, concedendo +2 em Furtividade a você e aliados até o fim da rodada."
+          "critMod": 0
         }
       },
       {
@@ -3600,34 +3546,24 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "cac_3_4",
-        "titulo": "Sentidos de Aprendiz",
-        "tipoRecompensa": "atributo",
+        "titulo": "+3 SAN",
+        "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
-        "custoPontos": 3,
+        "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
           "cac_3_3"
         ],
         "_depth": 4,
-        "opcoesAmbiguas": [
-          {
-            "idOpcao": "a",
-            "tipo": "atributo",
-            "attr": "percepcao",
-            "val": 1,
-            "efeito": "+1 PER"
-          },
-          {
-            "idOpcao": "b",
-            "tipo": "pericia",
-            "periciaNome": "Atletismo",
-            "periciaVal": 2,
-            "efeito": "+2 Atletismo"
-          }
-        ],
         "conteudo": {
-          "descricao": "Instinto atento aos arredores (+1 PER, ou +2 Atletismo se já estiver no teto)."
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "san",
+          "efVal": 3,
+          "critMod": 0,
+          "descricao": ""
         }
       },
       {
@@ -3665,13 +3601,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 6,
         "conteudo": {
+          "descricao": "1 vez por cena fora de combate em ambiente natural, gasta 1 PE-M e 10 minutos (Erudição + Sobrevivência DT 12) para montar 1 Item Improvisado de cura (estanca [Sangrando] com +1 no teste, ou cura 1d4 HP).",
           "cat": "ativo",
           "f": 0,
           "m": 1,
           "efTipo": "nenhum",
           "efVal": 0,
-          "critMod": 0,
-          "descricao": "Em ambiente natural, gasta 1 PE-M e 10 minutos (Erudição + Sobrevivência DT 12) para montar 1 Item Improvisado de cura (estanca [Sangrando] com +1 no teste, ou cura 1d4 HP caso tenha habilidade de Medicina)."
+          "critMod": 0
         }
       },
       {
@@ -3698,7 +3634,7 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "cac_leg_1",
-        "titulo": "+4 PE-F",
+        "titulo": "+5 PE-F",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -3713,7 +3649,7 @@ export const ARVORES_PADRAO = [
           "f": 0,
           "m": 0,
           "efTipo": "pef",
-          "efVal": 4,
+          "efVal": 5,
           "critMod": 0,
           "descricao": ""
         }
@@ -3731,13 +3667,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 2,
         "conteudo": {
+          "descricao": "Empunhando arco ou besta sob a tradição familiar, seus acertos à distância em Alcance Curto causam +(Destreza × 2) de dano adicional (em Alcance Médio soma +Destreza).",
           "cat": "passivo",
           "f": 0,
           "m": 0,
           "efTipo": "nenhum",
           "efVal": 0,
-          "critMod": 0,
-          "descricao": "Empunhando arco ou besta sob a tradição familiar, seus acertos à distância em Alcance Curto causam +1 de dano adicional."
+          "critMod": 0
         }
       },
       {
@@ -3761,7 +3697,7 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "cac_leg_4",
-        "titulo": "Recuperar Flechas",
+        "titulo": "Recuperar Flechas & Farpas",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -3772,13 +3708,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 4,
         "conteudo": {
+          "descricao": "Após o fim de um combate, recupera metade das flechas ou virotes disparados (arredondado para cima) e, em Pausa Curta na mata, fabrica 1d4 munições simples sem custo.",
           "cat": "passivo",
           "f": 0,
           "m": 0,
           "efTipo": "nenhum",
           "efVal": 0,
-          "critMod": 0,
-          "descricao": "Após o fim de um combate, consegue recuperar metade das flechas ou virotes disparados (arredondado para cima) que não acertaram superfícies sólidas."
+          "critMod": 0
         }
       },
       {
@@ -3798,14 +3734,14 @@ export const ARVORES_PADRAO = [
           "f": 2,
           "m": 0,
           "efTipo": "teste",
-          "efVal": 2,
-          "critMod": 0,
-          "descricao": "Quando um aliado em Alcance Curto acertar um alvo neste turno, gasta 2 PE-F para ganhar +2 no seu próximo disparo contra esse mesmo alvo."
+          "efVal": 3,
+          "critMod": -1,
+          "descricao": "Quando um aliado em Alcance Curto acertar um alvo neste turno, gasta 2 PE-F para ganhar +3 no próximo disparo contra esse alvo e reduzir em -1 a margem de crítico desse ataque."
         }
       },
       {
         "id": "cac_leg_6",
-        "titulo": "Sangue de Montaria",
+        "titulo": "Herança do Caçador",
         "tipoRecompensa": "atributo",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -3815,13 +3751,14 @@ export const ARVORES_PADRAO = [
           "cac_leg_5"
         ],
         "_depth": 6,
+        "atributoEscolhivel": true,
+        "valAtributoLivre": 1,
         "opcoesAmbiguas": [
           {
             "idOpcao": "a",
-            "tipo": "atributo",
-            "attr": "percepcao",
+            "tipo": "atributo_livre",
             "val": 1,
-            "efeito": "+1 PER"
+            "efeito": "+1 Atributo à Escolha"
           },
           {
             "idOpcao": "b",
@@ -3832,12 +3769,12 @@ export const ARVORES_PADRAO = [
           }
         ],
         "conteudo": {
-          "descricao": "Legado da linhagem de batedores (+1 PER, ou +2 Encontrar se já estiver no teto)."
+          "descricao": "Legado completo da linhagem (+1 em qualquer Atributo abaixo do teto, ou +2 Encontrar)."
         }
       },
       {
         "id": "cac_uni_1",
-        "titulo": "+4 SAN",
+        "titulo": "+5 SAN",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -3852,7 +3789,7 @@ export const ARVORES_PADRAO = [
           "f": 0,
           "m": 0,
           "efTipo": "san",
-          "efVal": 4,
+          "efVal": 5,
           "critMod": 0,
           "descricao": ""
         }
@@ -3876,12 +3813,12 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Com 5 minutos em solo natural (Sobrevivência/Enganação), oculta pegadas recentes ou cria trilha falsa (+3 na DT de Encontrar/Sobrevivência para quem tentar rastrear você)."
+          "descricao": "Com 5 minutos em solo natural (Sobrevivência/Enganação), apaga rastros de todo o grupo ou cria trilha falsa (+5 na DT de Encontrar/Sobrevivência para quem tentar rastrear)."
         }
       },
       {
         "id": "cac_uni_3",
-        "titulo": "+3 PE-M",
+        "titulo": "+4 PE-M",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -3896,7 +3833,7 @@ export const ARVORES_PADRAO = [
           "f": 0,
           "m": 0,
           "efTipo": "pem",
-          "efVal": 3,
+          "efVal": 4,
           "critMod": 0,
           "descricao": ""
         }
@@ -3914,22 +3851,22 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 4,
         "conteudo": {
+          "descricao": "Gasta 2 PE-M para preparar e aplicar resina vegetal em até 3 munições ou 1 lâmina (requer coleta prévia): o alvo atingido sofre -2 em testes de ataque e reação por 2 turnos e perde 1,5m de deslocamento.",
           "cat": "ativo",
           "f": 0,
           "m": 2,
           "efTipo": "nenhum",
           "efVal": 0,
-          "critMod": 0,
-          "descricao": "Gasta 2 PE-M para aplicar resina vegetal em 1 flecha ou lâmina (requer coleta prévia): se acertar, o alvo sofre -1 em testes de ataque e reação até o fim do próximo turno dele."
+          "critMod": 0
         }
       },
       {
         "id": "cac_uni_5",
-        "titulo": "Paciência de Tocaia",
+        "titulo": "Bote do Emboscador",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
-        "custoPontos": 2,
+        "custoPontos": 3,
         "condicaoRequerida": "unico",
         "requisitos": [
           "cac_uni_4"
@@ -3940,14 +3877,14 @@ export const ARVORES_PADRAO = [
           "f": 0,
           "m": 0,
           "efTipo": "teste",
-          "efVal": 2,
-          "critMod": 0,
-          "descricao": "Ao iniciar um combate estando escondido (Furtividade bem-sucedida) aguardando emboscada, ganha +2 no teste de Iniciativa."
+          "efVal": 3,
+          "critMod": -1,
+          "descricao": "Ao iniciar combate estando [Furtivo], ganha +3 na Iniciativa e seu primeiro ataque contra um alvo [Desprevenido] causa +1d6 de dano adicional com -1 na faixa de crítico."
         }
       },
       {
         "id": "cac_uni_6",
-        "titulo": "Instinto Solitário",
+        "titulo": "Segredo do Tutor",
         "tipoRecompensa": "atributo",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -3957,13 +3894,14 @@ export const ARVORES_PADRAO = [
           "cac_uni_5"
         ],
         "_depth": 6,
+        "atributoEscolhivel": true,
+        "valAtributoLivre": 1,
         "opcoesAmbiguas": [
           {
             "idOpcao": "a",
-            "tipo": "atributo",
-            "attr": "destreza",
+            "tipo": "atributo_livre",
             "val": 1,
-            "efeito": "+1 DES"
+            "efeito": "+1 Atributo à Escolha"
           },
           {
             "idOpcao": "b",
@@ -3974,7 +3912,7 @@ export const ARVORES_PADRAO = [
           }
         ],
         "conteudo": {
-          "descricao": "Segredo de emboscada do tutor isolado (+1 DES, ou +2 Furtividade se já estiver no teto)."
+          "descricao": "Domínio do ensinamento isolado (+1 em qualquer Atributo abaixo do teto, ou +2 Furtividade)."
         }
       }
     ]
@@ -3986,7 +3924,7 @@ export const ARVORES_PADRAO = [
     "raizAssociada": "Lenhador",
     "isPadrao": false,
     "isEstigma": false,
-    "descricao": "Árvore de infância e formação para lenhadores iniciantes (48 nós): mantém a estrutura de 5 trilhas comuns (36 nós) + ★ Legado Familiar (6 nós) + ✦ Ensinamento Único (6 nós), com mecânicas exatas e habilidades iniciais baseadas nas regras oficiais.",
+    "descricao": "Árvore de infância e formação para lenhadores (48 nós): tronco comum com 5 trilhas e no máximo 1 Atributo desbloqueável (via escolha Exclusiva do Pilar 1), somado às trilhas exclusivas ★ Legado Familiar e ✦ Ensinamento Único com habilidades fortalecidas e +1 Atributo Escolhível.",
     "nos": [
       {
         "id": "len_no_0",
@@ -4256,28 +4194,6 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "len_1b_6",
-        "titulo": "+3 PE-F",
-        "tipoRecompensa": "habilidade",
-        "tipoRamificacao": "livre",
-        "limiteNosSecundarios": 1,
-        "custoPontos": 2,
-        "condicaoRequerida": "todas",
-        "requisitos": [
-          "len_1b_5"
-        ],
-        "_depth": 6,
-        "conteudo": {
-          "cat": "passivo",
-          "f": 0,
-          "m": 0,
-          "efTipo": "pef",
-          "efVal": 3,
-          "critMod": 0,
-          "descricao": ""
-        }
-      },
-      {
-        "id": "len_1b_7",
         "titulo": "Absorver Pancada",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
@@ -4285,9 +4201,9 @@ export const ARVORES_PADRAO = [
         "custoPontos": 3,
         "condicaoRequerida": "todas",
         "requisitos": [
-          "len_1b_6"
+          "len_1b_5"
         ],
-        "_depth": 7,
+        "_depth": 6,
         "conteudo": {
           "cat": "reativo",
           "f": 2,
@@ -4296,6 +4212,46 @@ export const ARVORES_PADRAO = [
           "efVal": 0,
           "critMod": 0,
           "descricao": "1 vez por cena, Reação Básica ao sofrer dano físico: gasta 2 PE-F para somar +3 de Redução de Dano (RD) contra aquele golpe."
+        }
+      },
+      {
+        "id": "len_1b_7",
+        "titulo": "Corpo de Carvalho",
+        "tipoRecompensa": "atributo",
+        "tipoRamificacao": "livre",
+        "limiteNosSecundarios": 1,
+        "custoPontos": 3,
+        "condicaoRequerida": "todas",
+        "requisitos": [
+          "len_1b_6"
+        ],
+        "_depth": 7,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "vigor",
+            "val": 1,
+            "efeito": "+1 VIG"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "habilidade",
+            "efeito": "+5 HP",
+            "habilidade": {
+              "nome": "+5 HP",
+              "cat": "passivo",
+              "f": 0,
+              "m": 0,
+              "efTipo": "hp",
+              "efVal": 5,
+              "critMod": 0,
+              "descricao": ""
+            }
+          }
+        ],
+        "conteudo": {
+          "descricao": "Estrutura física calejada (+1 VIG, ou +5 HP se já estiver no teto)."
         }
       },
       {
@@ -4385,11 +4341,11 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "len_2a_5",
-        "titulo": "+2 PE-F",
+        "titulo": "+3 PE-F",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
-        "custoPontos": 1,
+        "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
           "len_2a_4"
@@ -4400,41 +4356,31 @@ export const ARVORES_PADRAO = [
           "f": 0,
           "m": 0,
           "efTipo": "pef",
-          "efVal": 2,
+          "efVal": 3,
           "critMod": 0,
           "descricao": ""
         }
       },
       {
         "id": "len_2a_6",
-        "titulo": "Fôlego de Fronteira",
-        "tipoRecompensa": "atributo",
+        "titulo": "+4 HP",
+        "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
-        "custoPontos": 3,
+        "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
           "len_2a_5"
         ],
         "_depth": 6,
-        "opcoesAmbiguas": [
-          {
-            "idOpcao": "a",
-            "tipo": "atributo",
-            "attr": "vigor",
-            "val": 1,
-            "efeito": "+1 VIG"
-          },
-          {
-            "idOpcao": "b",
-            "tipo": "pericia",
-            "periciaNome": "Sobrevivência",
-            "periciaVal": 2,
-            "efeito": "+2 Sobrevivência"
-          }
-        ],
         "conteudo": {
-          "descricao": "Corpo calejado pelos bosques (+1 VIG, ou +2 Sobrevivência se já estiver no teto)."
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "hp",
+          "efVal": 4,
+          "critMod": 0,
+          "descricao": ""
         }
       },
       {
@@ -4569,33 +4515,23 @@ export const ARVORES_PADRAO = [
       {
         "id": "len_2b_6",
         "titulo": "Olho de Serraria",
-        "tipoRecompensa": "atributo",
+        "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
-        "custoPontos": 3,
+        "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
           "len_2b_5"
         ],
         "_depth": 6,
-        "opcoesAmbiguas": [
-          {
-            "idOpcao": "a",
-            "tipo": "atributo",
-            "attr": "percepcao",
-            "val": 1,
-            "efeito": "+1 PER"
-          },
-          {
-            "idOpcao": "b",
-            "tipo": "pericia",
-            "periciaNome": "Investigação",
-            "periciaVal": 2,
-            "efeito": "+2 Investigação"
-          }
-        ],
         "conteudo": {
-          "descricao": "Atenção para rachaduras e pontos frágeis (+1 PER, ou +2 Investigação se já estiver no teto)."
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Recebe +2 em Encontrar para perceber tábuas soltas, passagens ocultas em madeira e armadilhas estruturais."
         }
       },
       {
@@ -4707,42 +4643,24 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "len_3_4",
-        "titulo": "Costas Largas",
-        "tipoRecompensa": "atributo",
+        "titulo": "+4 HP",
+        "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
-        "custoPontos": 3,
+        "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
           "len_3_3"
         ],
         "_depth": 4,
-        "opcoesAmbiguas": [
-          {
-            "idOpcao": "a",
-            "tipo": "atributo",
-            "attr": "vigor",
-            "val": 1,
-            "efeito": "+1 VIG"
-          },
-          {
-            "idOpcao": "b",
-            "tipo": "habilidade",
-            "efeito": "+4 HP",
-            "habilidade": {
-              "nome": "+4 HP",
-              "cat": "passivo",
-              "f": 0,
-              "m": 0,
-              "efTipo": "hp",
-              "efVal": 4,
-              "critMod": 0,
-              "descricao": ""
-            }
-          }
-        ],
         "conteudo": {
-          "descricao": "Estrutura física robusta (+1 VIG, ou +4 HP se já estiver no teto)."
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "hp",
+          "efVal": 4,
+          "critMod": 0,
+          "descricao": ""
         }
       },
       {
@@ -4813,7 +4731,7 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "len_leg_1",
-        "titulo": "+5 HP",
+        "titulo": "+6 HP",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -4828,14 +4746,14 @@ export const ARVORES_PADRAO = [
           "f": 0,
           "m": 0,
           "efTipo": "hp",
-          "efVal": 5,
+          "efVal": 6,
           "critMod": 0,
           "descricao": ""
         }
       },
       {
         "id": "len_leg_2",
-        "titulo": "Ritmo de Serra",
+        "titulo": "Machado da Linhagem",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -4846,13 +4764,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 2,
         "conteudo": {
-          "cat": "ativo",
-          "f": 2,
+          "cat": "passivo",
+          "f": 0,
           "m": 0,
-          "efTipo": "teste",
-          "efVal": 1,
+          "efTipo": "nenhum",
+          "efVal": 0,
           "critMod": 0,
-          "descricao": "Ao agir em Corpo a Corpo (0–1,5m) ao lado de 1 aliado, gasta 2 PE-F para que você e esse aliado somem +1 em Atletismo ou Luta neste turno."
+          "descricao": "Empunhando machado ou arma de corte Média/Pesada, o primeiro ataque que você acertar em cada turno soma +(Vigor) de dano adicional (e +4 contra portas e coberturas)."
         }
       },
       {
@@ -4876,7 +4794,7 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "len_leg_4",
-        "titulo": "Lâmina Bem Afiada",
+        "titulo": "Ritmo de Serra",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -4887,13 +4805,13 @@ export const ARVORES_PADRAO = [
         ],
         "_depth": 4,
         "conteudo": {
-          "cat": "passivo",
-          "f": 0,
+          "cat": "ativo",
+          "f": 2,
           "m": 0,
-          "efTipo": "nenhum",
-          "efVal": 0,
+          "efTipo": "teste",
+          "efVal": 2,
           "critMod": 0,
-          "descricao": "Durante uma Pausa Curta (15–30 min), pode afiar 1 arma branca de corte: o primeiro acerto dela na cena seguinte causa +2 de dano adicional."
+          "descricao": "Ao lutar em Corpo a Corpo ao lado de 1 aliado, gasta 2 PE-F para que ambos somem +2 em Luta ou Atletismo e +1d4 de dano adicional até o fim do turno."
         }
       },
       {
@@ -4913,14 +4831,14 @@ export const ARVORES_PADRAO = [
           "f": 2,
           "m": 0,
           "efTipo": "teste",
-          "efVal": 2,
+          "efVal": 3,
           "critMod": 0,
-          "descricao": "Gasta 2 PE-F ao tentar derrubar um oponente corpo a corpo: recebe +2 no teste de Potência + Atletismo e o alvo sofre [Caído] no quadrado adjacente à sua escolha."
+          "descricao": "Gasta 2 PE-F ao tentar derrubar um oponente corpo a corpo: recebe +3 em Potência + Atletismo e o alvo cai [Caído] e [Exposto] (GD 0 e -5 na esquiva) no quadrado adjacente à sua escolha."
         }
       },
       {
         "id": "len_leg_6",
-        "titulo": "Tronco da Linhagem",
+        "titulo": "Sangue de Lenhador",
         "tipoRecompensa": "atributo",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -4930,37 +4848,38 @@ export const ARVORES_PADRAO = [
           "len_leg_5"
         ],
         "_depth": 6,
+        "atributoEscolhivel": true,
+        "valAtributoLivre": 1,
         "opcoesAmbiguas": [
           {
             "idOpcao": "a",
-            "tipo": "atributo",
-            "attr": "vigor",
+            "tipo": "atributo_livre",
             "val": 1,
-            "efeito": "+1 VIG"
+            "efeito": "+1 Atributo à Escolha"
           },
           {
             "idOpcao": "b",
             "tipo": "habilidade",
-            "efeito": "+5 HP",
+            "efeito": "+6 HP",
             "habilidade": {
-              "nome": "+5 HP",
+              "nome": "+6 HP",
               "cat": "passivo",
               "f": 0,
               "m": 0,
               "efTipo": "hp",
-              "efVal": 5,
+              "efVal": 6,
               "critMod": 0,
               "descricao": ""
             }
           }
         ],
         "conteudo": {
-          "descricao": "Legado de vitalidade dos lenhadores (+1 VIG, ou +5 HP se já estiver no teto)."
+          "descricao": "Legado completo dos lenhadores (+1 em qualquer Atributo abaixo do teto, ou +6 HP)."
         }
       },
       {
         "id": "len_uni_1",
-        "titulo": "+4 PE-F",
+        "titulo": "+5 PE-F",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -4975,7 +4894,7 @@ export const ARVORES_PADRAO = [
           "f": 0,
           "m": 0,
           "efTipo": "pef",
-          "efVal": 4,
+          "efVal": 5,
           "critMod": 0,
           "descricao": ""
         }
@@ -4997,14 +4916,14 @@ export const ARVORES_PADRAO = [
           "f": 0,
           "m": 0,
           "efTipo": "teste",
-          "efVal": 2,
+          "efVal": 4,
           "critMod": 0,
-          "descricao": "Ao usar cunhas, pés de cabra ou barras de ferro para forçar portas, baús ou travar engrenagens, recebe +2 no teste de Potência + Ferramentas/Atletismo."
+          "descricao": "Ao usar cunhas, pés de cabra ou barras de ferro para forçar portas, abrir baús ou derrubar estruturas, recebe +4 em Potência + Ferramentas/Atletismo e reduz o ruído à metade."
         }
       },
       {
         "id": "len_uni_3",
-        "titulo": "+4 SAN",
+        "titulo": "+5 SAN",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -5019,7 +4938,7 @@ export const ARVORES_PADRAO = [
           "f": 0,
           "m": 0,
           "efTipo": "san",
-          "efVal": 4,
+          "efVal": 5,
           "critMod": 0,
           "descricao": ""
         }
@@ -5042,35 +4961,35 @@ export const ARVORES_PADRAO = [
           "m": 0,
           "efTipo": "nenhum",
           "efVal": 0,
-          "critMod": 0,
-          "descricao": "Gasta 2 PE-F ao arremessar machadinha ou arma Leve (Alcance Curto) para alcançar até Alcance Médio (9–24m) sem sofrer a penalidade de -1 d20 por atirar 1 faixa acima."
+          "critMod": -1,
+          "descricao": "Gasta 2 PE-F ao arremessar machadinha ou arma Leve de corte (Alcance Curto) para alcançar até Alcance Médio (9–24m) sem penalidade de distância, somando Potência no dano e com -1 na faixa de crítico."
         }
       },
       {
         "id": "len_uni_5",
-        "titulo": "Queda Silenciosa",
+        "titulo": "Golpe de Racha-Crânio",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
-        "custoPontos": 2,
+        "custoPontos": 3,
         "condicaoRequerida": "unico",
         "requisitos": [
           "len_uni_4"
         ],
         "_depth": 5,
         "conteudo": {
-          "cat": "passivo",
-          "f": 0,
+          "cat": "ativo",
+          "f": 2,
           "m": 0,
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Quando derrubar obstáculos de madeira ou abrir portas à força, impõe -2 no teste de Encontrar de inimigos a mais de 9m (Alcance Médio+) para perceber o ruído."
+          "descricao": "Gasta 2 PE-F ao atacar corpo a corpo um alvo que esteja [Caído] ou que bloqueie com Defesa Parcial: o golpe ignora até 4 pontos da RD de armadura e empurra o alvo 1,5m (1 quadrado)."
         }
       },
       {
         "id": "len_uni_6",
-        "titulo": "Pulso do Ermitão",
+        "titulo": "Segredo do Ermitão",
         "tipoRecompensa": "atributo",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -5080,13 +4999,14 @@ export const ARVORES_PADRAO = [
           "len_uni_5"
         ],
         "_depth": 6,
+        "atributoEscolhivel": true,
+        "valAtributoLivre": 1,
         "opcoesAmbiguas": [
           {
             "idOpcao": "a",
-            "tipo": "atributo",
-            "attr": "potencia",
+            "tipo": "atributo_livre",
             "val": 1,
-            "efeito": "+1 POT"
+            "efeito": "+1 Atributo à Escolha"
           },
           {
             "idOpcao": "b",
@@ -5097,7 +5017,7 @@ export const ARVORES_PADRAO = [
           }
         ],
         "conteudo": {
-          "descricao": "Força refinada pelo tutor isolado (+1 POT, ou +2 Atletismo se já estiver no teto)."
+          "descricao": "Ensinamento completo do tutor isolado (+1 em qualquer Atributo abaixo do teto, ou +2 Atletismo)."
         }
       }
     ]
@@ -5109,7 +5029,7 @@ export const ARVORES_PADRAO = [
     "raizAssociada": "Guarda / Vigia",
     "isPadrao": false,
     "isEstigma": false,
-    "descricao": "Árvore de infância e formação para guardas e vigias iniciantes (48 nós): mantém a estrutura de 5 trilhas comuns (36 nós) + ★ Legado Familiar (6 nós) + ✦ Ensinamento Único (6 nós), com mecânicas exatas e habilidades iniciais baseadas nas regras oficiais.",
+    "descricao": "Árvore de infância e formação para guardas e vigias (48 nós): tronco comum com 5 trilhas e no máximo 1 Atributo desbloqueável (via escolha Exclusiva do Pilar 1), somado às trilhas exclusivas ★ Legado Familiar e ✦ Ensinamento Único com habilidades fortalecidas e +1 Atributo Escolhível.",
     "nos": [
       {
         "id": "gua_no_0",
@@ -5379,11 +5299,11 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "gua_1b_6",
-        "titulo": "+3 PE-F",
+        "titulo": "Parede de Madeira",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
-        "custoPontos": 2,
+        "custoPontos": 3,
         "condicaoRequerida": "todas",
         "requisitos": [
           "gua_1b_5"
@@ -5393,16 +5313,16 @@ export const ARVORES_PADRAO = [
           "cat": "passivo",
           "f": 0,
           "m": 0,
-          "efTipo": "pef",
-          "efVal": 3,
+          "efTipo": "nenhum",
+          "efVal": 0,
           "critMod": 0,
-          "descricao": ""
+          "descricao": "Ao empunhar Escudo Médio ou Pesado e obter apenas Defesa Parcial, o dano restante (após reduzir pela metade) diminui em +2 pontos adicionais."
         }
       },
       {
         "id": "gua_1b_7",
-        "titulo": "Parede de Madeira",
-        "tipoRecompensa": "habilidade",
+        "titulo": "Muralha de Portão",
+        "tipoRecompensa": "atributo",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
         "custoPontos": 3,
@@ -5411,14 +5331,24 @@ export const ARVORES_PADRAO = [
           "gua_1b_6"
         ],
         "_depth": 7,
+        "opcoesAmbiguas": [
+          {
+            "idOpcao": "a",
+            "tipo": "atributo",
+            "attr": "vigor",
+            "val": 1,
+            "efeito": "+1 VIG"
+          },
+          {
+            "idOpcao": "b",
+            "tipo": "pericia",
+            "periciaNome": "Defesa",
+            "periciaVal": 2,
+            "efeito": "+2 Defesa"
+          }
+        ],
         "conteudo": {
-          "cat": "passivo",
-          "f": 0,
-          "m": 0,
-          "efTipo": "nenhum",
-          "efVal": 0,
-          "critMod": 0,
-          "descricao": "Ao empunhar Escudo Médio ou Pesado e obter apenas Defesa Parcial, o dano restante (após reduzir pela metade) diminui em +2 pontos adicionais."
+          "descricao": "Resiliência da linha de frente (+1 VIG, ou +2 Defesa se já estiver no teto)."
         }
       },
       {
@@ -5530,34 +5460,24 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "gua_2a_6",
-        "titulo": "Autoridade de Portão",
-        "tipoRecompensa": "atributo",
+        "titulo": "Olho de Abordagem",
+        "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
-        "custoPontos": 3,
+        "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
           "gua_2a_5"
         ],
         "_depth": 6,
-        "opcoesAmbiguas": [
-          {
-            "idOpcao": "a",
-            "tipo": "atributo",
-            "attr": "autoridade",
-            "val": 1,
-            "efeito": "+1 AUT"
-          },
-          {
-            "idOpcao": "b",
-            "tipo": "pericia",
-            "periciaNome": "Investigação",
-            "periciaVal": 2,
-            "efeito": "+2 Investigação"
-          }
-        ],
         "conteudo": {
-          "descricao": "Postura de comando treinada na guarita (+1 AUT, ou +2 Investigação se já estiver no teto)."
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "teste",
+          "efVal": 2,
+          "critMod": 0,
+          "descricao": "Recebe +2 em Intuição durante abordagens e interrogatórios para perceber se o interlocutor está mentindo ou escondendo nervosismo."
         }
       },
       {
@@ -5669,11 +5589,11 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "gua_2b_5",
-        "titulo": "+2 HP",
+        "titulo": "+3 PE-F",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
-        "custoPontos": 1,
+        "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
           "gua_2b_4"
@@ -5683,42 +5603,32 @@ export const ARVORES_PADRAO = [
           "cat": "passivo",
           "f": 0,
           "m": 0,
-          "efTipo": "hp",
-          "efVal": 2,
+          "efTipo": "pef",
+          "efVal": 3,
           "critMod": 0,
           "descricao": ""
         }
       },
       {
         "id": "gua_2b_6",
-        "titulo": "Vigor de Escolta",
-        "tipoRecompensa": "atributo",
+        "titulo": "+4 HP",
+        "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
-        "custoPontos": 3,
+        "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
           "gua_2b_5"
         ],
         "_depth": 6,
-        "opcoesAmbiguas": [
-          {
-            "idOpcao": "a",
-            "tipo": "atributo",
-            "attr": "vigor",
-            "val": 1,
-            "efeito": "+1 VIG"
-          },
-          {
-            "idOpcao": "b",
-            "tipo": "pericia",
-            "periciaNome": "Tenacidade",
-            "periciaVal": 2,
-            "efeito": "+2 Tenacidade"
-          }
-        ],
         "conteudo": {
-          "descricao": "Resistência para suportar turnos longos em pé (+1 VIG, ou +2 Tenacidade se já estiver no teto)."
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "hp",
+          "efVal": 4,
+          "critMod": 0,
+          "descricao": ""
         }
       },
       {
@@ -5830,34 +5740,24 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "gua_3_4",
-        "titulo": "Instinto de Ronda",
-        "tipoRecompensa": "atributo",
+        "titulo": "+3 PE-M",
+        "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
-        "custoPontos": 3,
+        "custoPontos": 2,
         "condicaoRequerida": "todas",
         "requisitos": [
           "gua_3_3"
         ],
         "_depth": 4,
-        "opcoesAmbiguas": [
-          {
-            "idOpcao": "a",
-            "tipo": "atributo",
-            "attr": "potencia",
-            "val": 1,
-            "efeito": "+1 POT"
-          },
-          {
-            "idOpcao": "b",
-            "tipo": "pericia",
-            "periciaNome": "Reflexo",
-            "periciaVal": 2,
-            "efeito": "+2 Reflexo"
-          }
-        ],
         "conteudo": {
-          "descricao": "Firmeza para agir depressa em tumultos (+1 POT, ou +2 Reflexo se já estiver no teto)."
+          "cat": "passivo",
+          "f": 0,
+          "m": 0,
+          "efTipo": "pem",
+          "efVal": 3,
+          "critMod": 0,
+          "descricao": ""
         }
       },
       {
@@ -5928,7 +5828,7 @@ export const ARVORES_PADRAO = [
       },
       {
         "id": "gua_leg_1",
-        "titulo": "+4 HP",
+        "titulo": "+6 HP",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -5943,7 +5843,7 @@ export const ARVORES_PADRAO = [
           "f": 0,
           "m": 0,
           "efTipo": "hp",
-          "efVal": 4,
+          "efVal": 6,
           "critMod": 0,
           "descricao": ""
         }
@@ -5967,7 +5867,7 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Quando você e pelo menos 1 aliado mantiverem Ocupação sobre o mesmo inimigo, a DT de Brecha para ele escapar da Ocupação aumenta em +2."
+          "descricao": "Quando você e aliados mantiverem Ocupação sobre um inimigo, a DT de Brecha para ele escapar aumenta em +3 e você recebe +3 em Defesa (em vez de +2) contra ele."
         }
       },
       {
@@ -6006,14 +5906,14 @@ export const ARVORES_PADRAO = [
           "f": 0,
           "m": 0,
           "efTipo": "teste",
-          "efVal": 1,
+          "efVal": 2,
           "critMod": 0,
-          "descricao": "Quando estiver adjacente (0–1,5m) a um aliado empunhando escudo, ambos somam +1 em testes de Defesa (Bloqueio) corpo a corpo."
+          "descricao": "Quando estiver adjacente (0–1,5m) a um aliado empunhando escudo ou arma defensiva, ambos somam +2 em testes de Defesa (Bloqueio) e ignoram o -5 de bloqueio rápido contra flechas."
         }
       },
       {
         "id": "gua_leg_5",
-        "titulo": "Quebrar Ritmo",
+        "titulo": "Contra-Golpe de Guarita",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -6030,12 +5930,12 @@ export const ARVORES_PADRAO = [
           "efTipo": "nenhum",
           "efVal": 0,
           "critMod": 0,
-          "descricao": "Reação Complexa ao obter uma Defesa Completa (anular 100% do dano): gasta 2 PE-F para impor -2 na próxima reação de Defesa ou Esquiva do atacante até o próximo turno."
+          "descricao": "Reação Complexa ao obter uma Defesa Completa com escudo ou arma defensiva: gasta 2 PE-F para desferir 1 ataque corpo a corpo de resposta imediato impondo -2 na reação do alvo."
         }
       },
       {
         "id": "gua_leg_6",
-        "titulo": "Sangue de Sentinela",
+        "titulo": "Herança da Guarnição",
         "tipoRecompensa": "atributo",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -6045,13 +5945,14 @@ export const ARVORES_PADRAO = [
           "gua_leg_5"
         ],
         "_depth": 6,
+        "atributoEscolhivel": true,
+        "valAtributoLivre": 1,
         "opcoesAmbiguas": [
           {
             "idOpcao": "a",
-            "tipo": "atributo",
-            "attr": "potencia",
+            "tipo": "atributo_livre",
             "val": 1,
-            "efeito": "+1 POT"
+            "efeito": "+1 Atributo à Escolha"
           },
           {
             "idOpcao": "b",
@@ -6062,12 +5963,12 @@ export const ARVORES_PADRAO = [
           }
         ],
         "conteudo": {
-          "descricao": "Legado marcial da guarda familiar (+1 POT, ou +2 Defesa se já estiver no teto)."
+          "descricao": "Legado completo da guarda familiar (+1 em qualquer Atributo abaixo do teto, ou +2 Defesa)."
         }
       },
       {
         "id": "gua_uni_1",
-        "titulo": "+4 SAN",
+        "titulo": "+5 SAN",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -6082,7 +5983,7 @@ export const ARVORES_PADRAO = [
           "f": 0,
           "m": 0,
           "efTipo": "san",
-          "efVal": 4,
+          "efVal": 5,
           "critMod": 0,
           "descricao": ""
         }
@@ -6104,14 +6005,14 @@ export const ARVORES_PADRAO = [
           "f": 0,
           "m": 0,
           "efTipo": "teste",
-          "efVal": 3,
+          "efVal": 4,
           "critMod": 0,
-          "descricao": "Acostumado a vigílias solitárias à noite, recebe +3 no teste de Ímpeto + Vigor (DT 13) para evitar [Cansado] após Sono Parcial (4–6h)."
+          "descricao": "Recebe +4 no teste de Ímpeto + Vigor (DT 13) contra [Cansado] após Sono Parcial (4–6h) e recupera +2 PE-F e +2 PE-M adicionais nesse descanso."
         }
       },
       {
         "id": "gua_uni_3",
-        "titulo": "+3 PE-M",
+        "titulo": "+4 PE-M",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -6126,14 +6027,14 @@ export const ARVORES_PADRAO = [
           "f": 0,
           "m": 0,
           "efTipo": "pem",
-          "efVal": 3,
+          "efVal": 4,
           "critMod": 0,
           "descricao": ""
         }
       },
       {
         "id": "gua_uni_4",
-        "titulo": "Lanterna no Escuro",
+        "titulo": "Olhar de Coruja no Escuro",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -6148,36 +6049,36 @@ export const ARVORES_PADRAO = [
           "f": 0,
           "m": 0,
           "efTipo": "teste",
-          "efVal": 2,
+          "efVal": 3,
           "critMod": 0,
-          "descricao": "Em ambientes com escuridão parcial ou névoa (sob penalidade de visibilidade ou usando tocha/lanterna), recebe +2 em testes de Encontrar em Alcance Curto."
+          "descricao": "Em locais escuros, neblina ou à noite, recebe +3 em testes de Encontrar e ignora penalidades leves de visibilidade em Alcance Curto e Médio."
         }
       },
       {
         "id": "gua_uni_5",
-        "titulo": "Passo de Ruela",
+        "titulo": "Emboscada de Beco",
         "tipoRecompensa": "habilidade",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
-        "custoPontos": 2,
+        "custoPontos": 3,
         "condicaoRequerida": "unico",
         "requisitos": [
           "gua_uni_4"
         ],
         "_depth": 5,
         "conteudo": {
-          "cat": "passivo",
-          "f": 0,
+          "cat": "ativo",
+          "f": 2,
           "m": 0,
           "efTipo": "teste",
           "efVal": 2,
           "critMod": 0,
-          "descricao": "Em rondas noturnas urbanas, recebe +2 em Furtividade para vigiar suspeitos sem ser percebido antes de abordar."
+          "descricao": "Ao atacar um alvo [Desprevenido] ou sob Abertura (abaixo na Iniciativa no 1º turno), gasta 2 PE-F para ganhar +2 no acerto e aplicar [Atordoado] por 1 turno se o dano passar a RD (Vigor DT 14 evita)."
         }
       },
       {
         "id": "gua_uni_6",
-        "titulo": "Olhos de Coruja",
+        "titulo": "Segredo da Coruja",
         "tipoRecompensa": "atributo",
         "tipoRamificacao": "livre",
         "limiteNosSecundarios": 1,
@@ -6187,13 +6088,14 @@ export const ARVORES_PADRAO = [
           "gua_uni_5"
         ],
         "_depth": 6,
+        "atributoEscolhivel": true,
+        "valAtributoLivre": 1,
         "opcoesAmbiguas": [
           {
             "idOpcao": "a",
-            "tipo": "atributo",
-            "attr": "percepcao",
+            "tipo": "atributo_livre",
             "val": 1,
-            "efeito": "+1 PER"
+            "efeito": "+1 Atributo à Escolha"
           },
           {
             "idOpcao": "b",
@@ -6204,7 +6106,7 @@ export const ARVORES_PADRAO = [
           }
         ],
         "conteudo": {
-          "descricao": "Percepção apurada da escola noturna (+1 PER, ou +2 Intuição se já estiver no teto)."
+          "descricao": "Ensinamento completo da escola noturna (+1 em qualquer Atributo abaixo do teto, ou +2 Intuição)."
         }
       }
     ]

@@ -5,7 +5,7 @@
   "raizAssociada": "Lenhador",
   "isPadrao": false,
   "isEstigma": false,
-  "descricao": "Árvore de infância e formação para lenhadores iniciantes (48 nós): mantém a estrutura de 5 trilhas comuns (36 nós) + ★ Legado Familiar (6 nós) + ✦ Ensinamento Único (6 nós), com mecânicas exatas e habilidades iniciais baseadas nas regras oficiais.",
+  "descricao": "Árvore de infância e formação para lenhadores (48 nós): tronco comum com 5 trilhas e no máximo 1 Atributo desbloqueável (via escolha Exclusiva do Pilar 1), somado às trilhas exclusivas ★ Legado Familiar e ✦ Ensinamento Único com habilidades fortalecidas e +1 Atributo Escolhível.",
   "nos": [
     {
       "id": "len_no_0",
@@ -240,34 +240,14 @@
     },
     {
       "id": "len_1b_6",
-      "titulo": "+3 PE-F",
-      "tipoRecompensa": "habilidade",
-      "tipoRamificacao": "livre",
-      "limiteNosSecundarios": 1,
-      "custoPontos": 2,
-      "condicaoRequerida": "todas",
-      "requisitos": ["len_1b_5"],
-      "_depth": 6,
-      "conteudo": {
-        "cat": "passivo",
-        "f": 0,
-        "m": 0,
-        "efTipo": "pef",
-        "efVal": 3,
-        "critMod": 0,
-        "descricao": ""
-      }
-    },
-    {
-      "id": "len_1b_7",
       "titulo": "Absorver Pancada",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 3,
       "condicaoRequerida": "todas",
-      "requisitos": ["len_1b_6"],
-      "_depth": 7,
+      "requisitos": ["len_1b_5"],
+      "_depth": 6,
       "conteudo": {
         "cat": "reativo",
         "f": 2,
@@ -276,6 +256,24 @@
         "efVal": 0,
         "critMod": 0,
         "descricao": "1 vez por cena, Reação Básica ao sofrer dano físico: gasta 2 PE-F para somar +3 de Redução de Dano (RD) contra aquele golpe."
+      }
+    },
+    {
+      "id": "len_1b_7",
+      "titulo": "Corpo de Carvalho",
+      "tipoRecompensa": "atributo",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 3,
+      "condicaoRequerida": "todas",
+      "requisitos": ["len_1b_6"],
+      "_depth": 7,
+      "opcoesAmbiguas": [
+        { "idOpcao": "a", "tipo": "atributo", "attr": "vigor", "val": 1, "efeito": "+1 VIG" },
+        { "idOpcao": "b", "tipo": "habilidade", "efeito": "+5 HP", "habilidade": { "nome": "+5 HP", "cat": "passivo", "f": 0, "m": 0, "efTipo": "hp", "efVal": 5, "critMod": 0, "descricao": "" } }
+      ],
+      "conteudo": {
+        "descricao": "Estrutura física calejada (+1 VIG, ou +5 HP se já estiver no teto)."
       }
     },
 
@@ -357,11 +355,11 @@
     },
     {
       "id": "len_2a_5",
-      "titulo": "+2 PE-F",
+      "titulo": "+3 PE-F",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
-      "custoPontos": 1,
+      "custoPontos": 2,
       "condicaoRequerida": "todas",
       "requisitos": ["len_2a_4"],
       "_depth": 5,
@@ -370,27 +368,29 @@
         "f": 0,
         "m": 0,
         "efTipo": "pef",
-        "efVal": 2,
+        "efVal": 3,
         "critMod": 0,
         "descricao": ""
       }
     },
     {
       "id": "len_2a_6",
-      "titulo": "Fôlego de Fronteira",
-      "tipoRecompensa": "atributo",
+      "titulo": "+4 HP",
+      "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
-      "custoPontos": 3,
+      "custoPontos": 2,
       "condicaoRequerida": "todas",
       "requisitos": ["len_2a_5"],
       "_depth": 6,
-      "opcoesAmbiguas": [
-        { "idOpcao": "a", "tipo": "atributo", "attr": "vigor", "val": 1, "efeito": "+1 VIG" },
-        { "idOpcao": "b", "tipo": "pericia", "periciaNome": "Sobrevivência", "periciaVal": 2, "efeito": "+2 Sobrevivência" }
-      ],
       "conteudo": {
-        "descricao": "Corpo calejado pelos bosques (+1 VIG, ou +2 Sobrevivência se já estiver no teto)."
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "hp",
+        "efVal": 4,
+        "critMod": 0,
+        "descricao": ""
       }
     },
     {
@@ -512,19 +512,21 @@
     {
       "id": "len_2b_6",
       "titulo": "Olho de Serraria",
-      "tipoRecompensa": "atributo",
+      "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
-      "custoPontos": 3,
+      "custoPontos": 2,
       "condicaoRequerida": "todas",
       "requisitos": ["len_2b_5"],
       "_depth": 6,
-      "opcoesAmbiguas": [
-        { "idOpcao": "a", "tipo": "atributo", "attr": "percepcao", "val": 1, "efeito": "+1 PER" },
-        { "idOpcao": "b", "tipo": "pericia", "periciaNome": "Investigação", "periciaVal": 2, "efeito": "+2 Investigação" }
-      ],
       "conteudo": {
-        "descricao": "Atenção para rachaduras e pontos frágeis (+1 PER, ou +2 Investigação se já estiver no teto)."
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "teste",
+        "efVal": 2,
+        "critMod": 0,
+        "descricao": "Recebe +2 em Encontrar para perceber tábuas soltas, passagens ocultas em madeira e armadilhas estruturais."
       }
     },
     {
@@ -625,20 +627,22 @@
     },
     {
       "id": "len_3_4",
-      "titulo": "Costas Largas",
-      "tipoRecompensa": "atributo",
+      "titulo": "+4 HP",
+      "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
-      "custoPontos": 3,
+      "custoPontos": 2,
       "condicaoRequerida": "todas",
       "requisitos": ["len_3_3"],
       "_depth": 4,
-      "opcoesAmbiguas": [
-        { "idOpcao": "a", "tipo": "atributo", "attr": "vigor", "val": 1, "efeito": "+1 VIG" },
-        { "idOpcao": "b", "tipo": "habilidade", "efeito": "+4 HP", "habilidade": { "nome": "+4 HP", "cat": "passivo", "f": 0, "m": 0, "efTipo": "hp", "efVal": 4, "critMod": 0, "descricao": "" } }
-      ],
       "conteudo": {
-        "descricao": "Estrutura física robusta (+1 VIG, ou +4 HP se já estiver no teto)."
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "hp",
+        "efVal": 4,
+        "critMod": 0,
+        "descricao": ""
       }
     },
     {
@@ -704,7 +708,7 @@
 
     {
       "id": "len_leg_1",
-      "titulo": "+5 HP",
+      "titulo": "+6 HP",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
@@ -717,14 +721,14 @@
         "f": 0,
         "m": 0,
         "efTipo": "hp",
-        "efVal": 5,
+        "efVal": 6,
         "critMod": 0,
         "descricao": ""
       }
     },
     {
       "id": "len_leg_2",
-      "titulo": "Ritmo de Serra",
+      "titulo": "Machado da Linhagem",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
@@ -733,13 +737,13 @@
       "requisitos": ["len_leg_1"],
       "_depth": 2,
       "conteudo": {
-        "cat": "ativo",
-        "f": 2,
+        "cat": "passivo",
+        "f": 0,
         "m": 0,
-        "efTipo": "teste",
-        "efVal": 1,
+        "efTipo": "nenhum",
+        "efVal": 0,
         "critMod": 0,
-        "descricao": "Ao agir em Corpo a Corpo (0–1,5m) ao lado de 1 aliado, gasta 2 PE-F para que você e esse aliado somem +1 em Atletismo ou Luta neste turno."
+        "descricao": "Empunhando machado ou arma de corte Média/Pesada, o primeiro ataque que você acertar em cada turno soma +(Vigor) de dano adicional (e +4 contra portas e coberturas)."
       }
     },
     {
@@ -759,7 +763,7 @@
     },
     {
       "id": "len_leg_4",
-      "titulo": "Lâmina Bem Afiada",
+      "titulo": "Ritmo de Serra",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
@@ -768,13 +772,13 @@
       "requisitos": ["len_leg_3"],
       "_depth": 4,
       "conteudo": {
-        "cat": "passivo",
-        "f": 0,
+        "cat": "ativo",
+        "f": 2,
         "m": 0,
-        "efTipo": "nenhum",
-        "efVal": 0,
+        "efTipo": "teste",
+        "efVal": 2,
         "critMod": 0,
-        "descricao": "Durante uma Pausa Curta (15–30 min), pode afiar 1 arma branca de corte: o primeiro acerto dela na cena seguinte causa +2 de dano adicional."
+        "descricao": "Ao lutar em Corpo a Corpo ao lado de 1 aliado, gasta 2 PE-F para que ambos somem +2 em Luta ou Atletismo e +1d4 de dano adicional até o fim do turno."
       }
     },
     {
@@ -792,14 +796,14 @@
         "f": 2,
         "m": 0,
         "efTipo": "teste",
-        "efVal": 2,
+        "efVal": 3,
         "critMod": 0,
-        "descricao": "Gasta 2 PE-F ao tentar derrubar um oponente corpo a corpo: recebe +2 no teste de Potência + Atletismo e o alvo sofre [Caído] no quadrado adjacente à sua escolha."
+        "descricao": "Gasta 2 PE-F ao tentar derrubar um oponente corpo a corpo: recebe +3 em Potência + Atletismo e o alvo cai [Caído] e [Exposto] (GD 0 e -5 na esquiva) no quadrado adjacente à sua escolha."
       }
     },
     {
       "id": "len_leg_6",
-      "titulo": "Tronco da Linhagem",
+      "titulo": "Sangue de Lenhador",
       "tipoRecompensa": "atributo",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
@@ -807,18 +811,20 @@
       "condicaoRequerida": "legado",
       "requisitos": ["len_leg_5"],
       "_depth": 6,
+      "atributoEscolhivel": true,
+      "valAtributoLivre": 1,
       "opcoesAmbiguas": [
-        { "idOpcao": "a", "tipo": "atributo", "attr": "vigor", "val": 1, "efeito": "+1 VIG" },
-        { "idOpcao": "b", "tipo": "habilidade", "efeito": "+5 HP", "habilidade": { "nome": "+5 HP", "cat": "passivo", "f": 0, "m": 0, "efTipo": "hp", "efVal": 5, "critMod": 0, "descricao": "" } }
+        { "idOpcao": "a", "tipo": "atributo_livre", "val": 1, "efeito": "+1 Atributo à Escolha" },
+        { "idOpcao": "b", "tipo": "habilidade", "efeito": "+6 HP", "habilidade": { "nome": "+6 HP", "cat": "passivo", "f": 0, "m": 0, "efTipo": "hp", "efVal": 6, "critMod": 0, "descricao": "" } }
       ],
       "conteudo": {
-        "descricao": "Legado de vitalidade dos lenhadores (+1 VIG, ou +5 HP se já estiver no teto)."
+        "descricao": "Legado completo dos lenhadores (+1 em qualquer Atributo abaixo do teto, ou +6 HP)."
       }
     },
 
     {
       "id": "len_uni_1",
-      "titulo": "+4 PE-F",
+      "titulo": "+5 PE-F",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
@@ -831,7 +837,7 @@
         "f": 0,
         "m": 0,
         "efTipo": "pef",
-        "efVal": 4,
+        "efVal": 5,
         "critMod": 0,
         "descricao": ""
       }
@@ -851,14 +857,14 @@
         "f": 0,
         "m": 0,
         "efTipo": "teste",
-        "efVal": 2,
+        "efVal": 4,
         "critMod": 0,
-        "descricao": "Ao usar cunhas, pés de cabra ou barras de ferro para forçar portas, baús ou travar engrenagens, recebe +2 no teste de Potência + Ferramentas/Atletismo."
+        "descricao": "Ao usar cunhas, pés de cabra ou barras de ferro para forçar portas, abrir baús ou derrubar estruturas, recebe +4 em Potência + Ferramentas/Atletismo e reduz o ruído à metade."
       }
     },
     {
       "id": "len_uni_3",
-      "titulo": "+4 SAN",
+      "titulo": "+5 SAN",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
@@ -871,7 +877,7 @@
         "f": 0,
         "m": 0,
         "efTipo": "san",
-        "efVal": 4,
+        "efVal": 5,
         "critMod": 0,
         "descricao": ""
       }
@@ -892,33 +898,33 @@
         "m": 0,
         "efTipo": "nenhum",
         "efVal": 0,
-        "critMod": 0,
-        "descricao": "Gasta 2 PE-F ao arremessar machadinha ou arma Leve (Alcance Curto) para alcançar até Alcance Médio (9–24m) sem sofrer a penalidade de -1 d20 por atirar 1 faixa acima."
+        "critMod": -1,
+        "descricao": "Gasta 2 PE-F ao arremessar machadinha ou arma Leve de corte (Alcance Curto) para alcançar até Alcance Médio (9–24m) sem penalidade de distância, somando Potência no dano e com -1 na faixa de crítico."
       }
     },
     {
       "id": "len_uni_5",
-      "titulo": "Queda Silenciosa",
+      "titulo": "Golpe de Racha-Crânio",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
-      "custoPontos": 2,
+      "custoPontos": 3,
       "condicaoRequerida": "unico",
       "requisitos": ["len_uni_4"],
       "_depth": 5,
       "conteudo": {
-        "cat": "passivo",
-        "f": 0,
+        "cat": "ativo",
+        "f": 2,
         "m": 0,
         "efTipo": "nenhum",
         "efVal": 0,
         "critMod": 0,
-        "descricao": "Quando derrubar obstáculos de madeira ou abrir portas à força, impõe -2 no teste de Encontrar de inimigos a mais de 9m (Alcance Médio+) para perceber o ruído."
+        "descricao": "Gasta 2 PE-F ao atacar corpo a corpo um alvo que esteja [Caído] ou que bloqueie com Defesa Parcial: o golpe ignora até 4 pontos da RD de armadura e empurra o alvo 1,5m (1 quadrado)."
       }
     },
     {
       "id": "len_uni_6",
-      "titulo": "Pulso do Ermitão",
+      "titulo": "Segredo do Ermitão",
       "tipoRecompensa": "atributo",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
@@ -926,12 +932,14 @@
       "condicaoRequerida": "unico",
       "requisitos": ["len_uni_5"],
       "_depth": 6,
+      "atributoEscolhivel": true,
+      "valAtributoLivre": 1,
       "opcoesAmbiguas": [
-        { "idOpcao": "a", "tipo": "atributo", "attr": "potencia", "val": 1, "efeito": "+1 POT" },
+        { "idOpcao": "a", "tipo": "atributo_livre", "val": 1, "efeito": "+1 Atributo à Escolha" },
         { "idOpcao": "b", "tipo": "pericia", "periciaNome": "Atletismo", "periciaVal": 2, "efeito": "+2 Atletismo" }
       ],
       "conteudo": {
-        "descricao": "Força refinada pelo tutor isolado (+1 POT, ou +2 Atletismo se já estiver no teto)."
+        "descricao": "Ensinamento completo do tutor isolado (+1 em qualquer Atributo abaixo do teto, ou +2 Atletismo)."
       }
     }
   ]

@@ -1304,8 +1304,9 @@
           if (!no) return;
 
           if (no.tipoRecompensa === 'atributo' || no.tipoRecompensa === 'ambiguo') {
-            const esc = (f.escolhasAmbiguas || {})[no.id] || 'a';
-            const opt = (no.opcoesAmbiguas || []).find(o => o.idOpcao === esc) || no.opcoesAmbiguas?.[0];
+            const esc = (f.escolhasAmbiguas || {})[no.id] || (no.atributoEscolhivel ? '' : 'a');
+            const opcoes = opcoesEfetivasNo(no);
+            const opt = opcoes.find(o => o.idOpcao === esc) || opcoes[0];
             if (opt) {
               const tipoOpt = opt.tipo || (opt.attr ? 'atributo' : (opt.periciaNome ? 'pericia' : (opt.habilidade ? 'habilidade' : 'narrativo')));
               if (tipoOpt === 'atributo' && opt.attr && attrArvore[opt.attr] !== undefined) {
@@ -1313,7 +1314,7 @@
               } else if (tipoOpt === 'pericia' && opt.periciaNome) {
                 addPericia(opt.periciaNome, (parseInt(opt.periciaVal) || 1), no.titulo);
               } else if (tipoOpt === 'habilidade' && opt.habilidade) {
-                addHabilidadeDeObj(`${no.id}_${esc}`, opt.habilidade.nome || no.titulo, opt.habilidade, origemTag);
+                addHabilidadeDeObj(`${no.id}_${esc || opt.idOpcao}`, opt.habilidade.nome || no.titulo, opt.habilidade, origemTag);
               }
             }
           }
@@ -1348,8 +1349,10 @@
       });
 
       const attr = {};
+      const ehAdultoRecalc = estagio >= (regras.estagioMaturidadeVocacao || 3);
       ATRIBUTOS.forEach(([k]) => {
-        attr[k] = (attrBase[k] || 0) + (attrArvore[k] || 0) + (attrMaestria[k] || 0);
+        const bonusAdulto = (ehAdultoRecalc && f.atributoFaseAdulta === k) ? 1 : 0;
+        attr[k] = (attrBase[k] || 0) + (attrArvore[k] || 0) + (attrMaestria[k] || 0) + bonusAdulto;
       });
 
       const b = cond === 'orfao' ? BONUS_ORFAO : (RAIZES[h.r1] || [0, 0, 0, 0]);
@@ -1470,18 +1473,23 @@
         }
       }
 
-      // Chip / Botão de Vocação Adulta
+      // Chip / Botão de Vocação Adulta + Bônus de Atributo da Fase Adulta
       let chipVocacaoHtml = '';
       if (travado) {
         if (ehAdulto) {
           const vocAtual = f.vocacaoPrincipal || '';
           const raizesPers = obterRaizesDoPersonagem();
           const temAfinidade = vocAtual && raizesPers.includes(vocAtual);
-          chipVocacaoHtml = vocAtual
+          const attrAdKey = f.atributoFaseAdulta || '';
+          const attrAdInfo = ATRIBUTOS.find(([k]) => k === attrAdKey);
+          const chipAttrAdulto = attrAdInfo
+            ? `<span class="chip" style="border-color:var(--acc); color:var(--acc)" title="Bônus automático por atingir a Fase Adulta">🌟 Fase Adulta: +1 ${attrAdInfo[1]}</span>`
+            : `<button class="btn pri" onclick="abrirModalAtributoAdulto()">🌟 +1 Atributo (Fase Adulta)</button>`;
+          chipVocacaoHtml = (vocAtual
             ? `<span class="chip" style="border-color:#3da5d9">⚔️ Vocação: <b>${vocAtual}</b> <span class="tag ${temAfinidade ? 'tag-vocacao' : ''}">${temAfinidade ? 'Afinidade' : 'Nova Carreira'}</span> <button class="btn" style="padding:1px 6px; font-size:10px" onclick="abrirModalSeletorVocacao()">Trocar</button></span>`
-            : `<button class="btn pri" onclick="abrirModalSeletorVocacao()">⚔️ Escolher Vocação Adulta</button>`;
+            : `<button class="btn pri" onclick="abrirModalSeletorVocacao()">⚔️ Escolher Vocação Adulta</button>`) + ' ' + chipAttrAdulto;
         } else {
-          chipVocacaoHtml = `<span class="chip" title="Vocações adultas liberam no Estágio ${regras.estagioMaturidadeVocacao || 3} ou pelo Mestre">🌱 Infância/Juventude (Vocação no Estágio ${regras.estagioMaturidadeVocacao || 3})</span>`;
+          chipVocacaoHtml = `<span class="chip" title="Vocações adultas e +1 Atributo liberam no Estágio ${regras.estagioMaturidadeVocacao || 3} ou pelo Mestre">🌱 Infância/Juventude (Vocação & +1 Atributo no Estágio ${regras.estagioMaturidadeVocacao || 3})</span>`;
         }
       }
 
@@ -1613,6 +1621,46 @@
     /* ============================================================ */
     /* MODAL DE SELEÇÃO DE VOCAÇÃO ADULTA                           */
     /* ============================================================ */
+    window.abrirModalAtributoAdulto = () => {
+      if (!personagemEhAdulto()) {
+        return mostrarToast(`Disponível ao atingir a Fase Adulta (Estágio ${regras.estagioMaturidadeVocacao || 3}).`);
+      }
+      if (fichaDoc.atributoFaseAdulta) {
+        return mostrarToast('Bônus de Atributo da Fase Adulta já escolhido.');
+      }
+      const cardsAttr = ATRIBUTOS.map(([k, sig, , desc]) => {
+        const atual = computado.attr[k] || 0;
+        const noTeto = atual >= computado.teto;
+        return `
+          <div class="raiz-card">
+            <div style="display:flex; justify-content:space-between; align-items:center">
+              <b class="cz" style="color:var(--acc); font-size:13px">${desc} (${sig})</b>
+              <span class="tag">Atual: ${atual} / Teto ${computado.teto}</span>
+            </div>
+            <button class="btn ${noTeto ? '' : 'pri'}" style="margin-top:6px" ${noTeto ? 'disabled' : ''} onclick="definirAtributoAdulto('${k}')">
+              ${noTeto ? `Bloqueado (no Teto ${computado.teto})` : `Escolher +1 ${sig}`}
+            </button>
+          </div>
+        `;
+      }).join('');
+      abrirModal(
+        '🌟 Bônus de Atributo · Fase Adulta',
+        `<p class="mut" style="font-style:normal; margin:0 0 8px">Ao entrar na Fase Adulta (Estágio ${regras.estagioMaturidadeVocacao || 3}), você escolhe <b>+1 Ponto</b> em qualquer atributo que ainda não tenha atingido o teto (${computado.teto}).</p><div class="raiz-grid">${cardsAttr}</div>`
+      );
+    };
+
+    window.definirAtributoAdulto = async (attrKey) => {
+      if (!personagemEhAdulto() || fichaDoc.atributoFaseAdulta) return;
+      const atual = computado.attr[attrKey] || 0;
+      if (atual >= computado.teto) {
+        return mostrarToast(`Atributo já atingiu o teto (${computado.teto}).`);
+      }
+      await updateDoc(doc(db, "fichas", fichaId), { atributoFaseAdulta: attrKey });
+      fecharModal();
+      const info = ATRIBUTOS.find(([k]) => k === attrKey);
+      mostrarToast(`+1 ${info ? info[1] : attrKey} aplicado pela Fase Adulta!`);
+    };
+
     window.abrirModalSeletorVocacao = () => {
       if (!personagemEhAdulto()) {
         return mostrarToast(`Vocações adultas são liberadas a partir do Estágio ${regras.estagioMaturidadeVocacao || 3} ou pelo Mestre.`);
@@ -3258,6 +3306,24 @@
       return res;
     }
 
+    function opcoesEfetivasNo(node) {
+      if (!node) return [];
+      const base = node.opcoesAmbiguas || [];
+      if (node.tipoRecompensa === 'atributo' && node.atributoEscolhivel) {
+        const val = parseInt(node.valAtributoLivre || base[0]?.val) || 1;
+        const attrsLivres = ATRIBUTOS.map(([k, sig, , nomeAttr]) => ({
+          idOpcao: `attr_${k}`,
+          tipo: 'atributo',
+          attr: k,
+          val,
+          efeito: `+${val} ${sig} (${nomeAttr})`
+        }));
+        const altB = base[1] ? [{ ...base[1], idOpcao: base[1].idOpcao || 'b' }] : [];
+        return [...attrsLivres, ...altB];
+      }
+      return base;
+    }
+
     function opcaoEstaDisponivel(opt) {
       if (!opt) return false;
       const tipo = opt.tipo || (opt.attr ? 'atributo' : 'outro');
@@ -3345,7 +3411,7 @@
       if (reqs.length && !reqs.every(r => desb.has(r))) return { st: 'lock', msg: 'Requer nó anterior.' };
 
       if (node.tipoRecompensa === 'atributo' || node.tipoRecompensa === 'ambiguo') {
-        const opts = node.opcoesAmbiguas || [];
+        const opts = opcoesEfetivasNo(node);
         if (opts.length && !opts.some(opcaoEstaDisponivel)) {
           return { st: 'block', msg: `Atributo no teto biológico (${computado.teto}).` };
         }
@@ -3410,10 +3476,12 @@
     function infoVisualTipoNo(n) {
       const t = n.tipoRecompensa || 'habilidade';
       if (t === 'atributo' || t === 'ambiguo') {
-        const opA = n.opcoesAmbiguas?.[0]?.efeito || 'Opção A';
+        const opA = n.atributoEscolhivel
+          ? `+${n.valAtributoLivre || 1} À Escolha`
+          : (n.opcoesAmbiguas?.[0]?.efeito || 'Opção A');
         const opB = n.opcoesAmbiguas?.[1]?.efeito || 'Opção B';
         return {
-          badge: t === 'atributo' ? 'ATRIBUTO / ALT' : 'AMBÍGUO',
+          badge: n.atributoEscolhivel ? 'ATRIBUTO LIVRE' : (t === 'atributo' ? 'ATRIBUTO / ALT' : 'AMBÍGUO'),
           cls: t === 'atributo' ? 'tb-atributo' : 'tb-ambiguo',
           resumo: `A: ${opA} · B: ${opB}`
         };
@@ -3582,17 +3650,18 @@
       const box = getEl('#tv-detalhes');
       box.hidden = false;
       const visTipo = infoVisualTipoNo(node);
-      const temOpcoes = (node.tipoRecompensa === 'atributo' || node.tipoRecompensa === 'ambiguo') && node.opcoesAmbiguas?.length >= 2;
+      const listaOpcoes = opcoesEfetivasNo(node);
+      const temOpcoes = (node.tipoRecompensa === 'atributo' || node.tipoRecompensa === 'ambiguo') && listaOpcoes.length >= 2;
       const jaDesbloqueado = st.st === 'done';
       const escolhaSalva = (fichaDoc.escolhasAmbiguas || {})[node.id];
 
       let seletorHtml = '';
       if (temOpcoes) {
         if (jaDesbloqueado) {
-          const optEsc = node.opcoesAmbiguas.find(o => o.idOpcao === escolhaSalva) || node.opcoesAmbiguas[0];
+          const optEsc = listaOpcoes.find(o => o.idOpcao === escolhaSalva) || listaOpcoes[0];
           seletorHtml = `<span class="chip">Escolhido: ${optEsc.efeito}</span>`;
         } else {
-          const optsHtml = node.opcoesAmbiguas.map(o => {
+          const optsHtml = listaOpcoes.map(o => {
             const disp = opcaoEstaDisponivel(o);
             return `<option value="${o.idOpcao}" ${!disp ? 'disabled' : ''}>${o.efeito}${!disp ? ` (Teto ${computado.teto})` : ''}</option>`;
           }).join('');
@@ -3609,12 +3678,14 @@
         : '';
 
       const infoOpcoesTexto = temOpcoes
-        ? `<div style="margin-top:5px; font-size:12px; display:grid; gap:3px">${node.opcoesAmbiguas.map((op, i) => {
-            const letra = op.idOpcao ? op.idOpcao.toUpperCase() : String.fromCharCode(65 + i);
-            const descOp = op.habilidade?.descricao ? ` — <span class="mut" style="font-style:normal">${op.habilidade.descricao}</span>` : '';
-            const pillsOp = op.habilidade ? formatarResumoStatsHabilidade(op.habilidade).map(p => `<span class="stat-pill ${p.cls}">${p.txt}</span>`).join(' ') : '';
-            return `<div><b>Opção ${letra}:</b> ${op.efeito}${descOp} ${pillsOp}</div>`;
-          }).join('')}</div>`
+        ? (node.atributoEscolhivel
+            ? `<div style="margin-top:5px; font-size:12px"><div><b>Escolha Livre:</b> +${node.valAtributoLivre || 1} em qualquer Atributo abaixo do teto (${computado.teto}).</div>${node.opcoesAmbiguas?.[1] ? `<div><b>Alternativa (se todos no teto):</b> ${node.opcoesAmbiguas[1].efeito}</div>` : ''}</div>`
+            : `<div style="margin-top:5px; font-size:12px; display:grid; gap:3px">${listaOpcoes.map((op, i) => {
+                const letra = op.idOpcao ? op.idOpcao.toUpperCase() : String.fromCharCode(65 + i);
+                const descOp = op.habilidade?.descricao ? ` — <span class="mut" style="font-style:normal">${op.habilidade.descricao}</span>` : '';
+                const pillsOp = op.habilidade ? formatarResumoStatsHabilidade(op.habilidade).map(p => `<span class="stat-pill ${p.cls}">${p.txt}</span>`).join(' ') : '';
+                return `<div><b>Opção ${letra}:</b> ${op.efeito}${descOp} ${pillsOp}</div>`;
+              }).join('')}</div>`)
         : '';
 
       const reqNomes = (node.requisitos || [])
@@ -3644,7 +3715,7 @@
 
       if (temOpcoes && !jaDesbloqueado) {
         const sel = getEl('#sel-opt-amb');
-        const primeiraValida = node.opcoesAmbiguas.find(opcaoEstaDisponivel);
+        const primeiraValida = listaOpcoes.find(opcaoEstaDisponivel);
         if (sel && primeiraValida) sel.value = primeiraValida.idOpcao;
       }
 
@@ -3669,7 +3740,7 @@
           }
           if (temOpcoes) {
             const esc = getEl('#sel-opt-amb').value;
-            const opt = node.opcoesAmbiguas.find(o => o.idOpcao === esc);
+            const opt = listaOpcoes.find(o => o.idOpcao === esc);
             if (!opcaoEstaDisponivel(opt)) {
               return mostrarToast(`Atributo já atingiu o teto (${computado.teto})! Escolha a alternativa.`);
             }

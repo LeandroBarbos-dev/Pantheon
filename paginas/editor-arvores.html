@@ -359,10 +359,16 @@
             <p class="text-[10px] text-stone-400 leading-tight mt-0.5">Se o personagem já atingiu o teto biológico no atributo, ele escolhe a Opção B (Perícia ou Habilidade) para não travar a árvore.</p>
           </div>
 
-          <!-- Opção A: Sempre Atributo -->
-          <div class="space-y-1 bg-stone-950/60 p-2 rounded border border-purple-800/40">
-            <span class="text-[10px] font-bold text-purple-300 uppercase">Opção A · Atributo</span>
-            <div class="grid grid-cols-3 gap-1">
+          <!-- Opção A: Sempre Atributo (Fixo ou Livre/Escolhível) -->
+          <div class="space-y-1.5 bg-stone-950/60 p-2 rounded border border-purple-800/40">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold text-purple-300 uppercase">Opção A · Atributo</span>
+              <label class="flex items-center gap-1 text-[10px] text-amber-300 cursor-pointer" title="Jogador escolhe qualquer um dos 7 atributos que não esteja no teto">
+                <input type="checkbox" id="attr-escolhivel" class="accent-purple-500">
+                <span>Escolhível</span>
+              </label>
+            </div>
+            <div id="attr-opta-fixed-box" class="grid grid-cols-3 gap-1">
               <select id="attr-opta-key" class="col-span-2 bg-stone-950 border border-stone-700 rounded px-1.5 py-1 text-stone-200">
                 <option value="potencia">Potência (POT)</option>
                 <option value="vigor">Vigor (VIG)</option>
@@ -1003,7 +1009,7 @@
 
           let innerContent = '';
           if (node.tipoRecompensa === 'atributo' || node.tipoRecompensa === 'ambiguo') {
-            const optA = escHtml(node.opcoesAmbiguas?.[0]?.efeito || 'Opção A');
+            const optA = escHtml(node.atributoEscolhivel ? `+${node.valAtributoLivre || 1} À Escolha` : (node.opcoesAmbiguas?.[0]?.efeito || 'Opção A'));
             const optB = escHtml(node.opcoesAmbiguas?.[1]?.efeito || 'Opção B');
             const clsB = node.tipoRecompensa === 'atributo'
               ? 'bg-sky-950/80 border-sky-600/50 text-sky-300'
@@ -1251,8 +1257,9 @@
       const optA = node.opcoesAmbiguas?.[0] || {};
       const optB = node.opcoesAmbiguas?.[1] || {};
 
+      document.getElementById('attr-escolhivel').checked = Boolean(node.atributoEscolhivel);
       document.getElementById('attr-opta-key').value = optA.attr || 'potencia';
-      document.getElementById('attr-opta-val').value = optA.val || 1;
+      document.getElementById('attr-opta-val').value = node.valAtributoLivre || optA.val || 1;
 
       const tipoOptB = (optB.tipo === 'habilidade') ? 'habilidade' : 'pericia';
       document.getElementById('attr-optb-tipo').value = tipoOptB;
@@ -1285,6 +1292,7 @@
       document.getElementById('sec-config-dilema').classList.toggle('hidden', type !== 'ambiguo');
 
       const optBTipo = document.getElementById('attr-optb-tipo').value;
+      document.getElementById('attr-opta-key').classList.toggle('hidden', document.getElementById('attr-escolhivel').checked);
       document.getElementById('attr-optb-box-pericia').classList.toggle('hidden', optBTipo !== 'pericia');
       document.getElementById('attr-optb-box-habilidade').classList.toggle('hidden', optBTipo !== 'habilidade');
 
@@ -1327,15 +1335,25 @@
         delete node.opcoesAmbiguas;
       } else if (node.tipoRecompensa === 'atributo') {
         node.conteudo = { descricao: descricaoGeral };
-        const attrA = document.getElementById('attr-opta-key').value;
+        const escolhivel = document.getElementById('attr-escolhivel').checked;
         const valA = parseInt(document.getElementById('attr-opta-val').value) || 1;
-        const optA = {
-          idOpcao: 'a',
-          tipo: 'atributo',
-          attr: attrA,
-          val: valA,
-          efeito: `+${valA} ${SIGLAS_ATTR[attrA]}`
-        };
+        const attrA = document.getElementById('attr-opta-key').value;
+        if (escolhivel) {
+          node.atributoEscolhivel = true;
+          node.valAtributoLivre = valA;
+        } else {
+          delete node.atributoEscolhivel;
+          delete node.valAtributoLivre;
+        }
+        const optA = escolhivel
+          ? { idOpcao: 'a', tipo: 'atributo_livre', val: valA, efeito: `+${valA} Atributo à Escolha` }
+          : {
+              idOpcao: 'a',
+              tipo: 'atributo',
+              attr: attrA,
+              val: valA,
+              efeito: `+${valA} ${SIGLAS_ATTR[attrA]}`
+            };
 
         const tipoB = document.getElementById('attr-optb-tipo').value;
         let optB;
@@ -1378,7 +1396,7 @@
     [
       'inspector-type', 'inspector-branch-type', 'inspector-condicao-req',
       'inspector-hab-cat', 'inspector-hab-ef-tipo', 'inspector-hab-crit-mod',
-      'attr-opta-key', 'attr-optb-tipo', 'attr-optb-hab-cat'
+      'attr-escolhivel', 'attr-opta-key', 'attr-optb-tipo', 'attr-optb-hab-cat'
     ].forEach(id => document.getElementById(id).onchange = () => {
       atualizarSecoesInspetor();
       saveInspectorChanges();

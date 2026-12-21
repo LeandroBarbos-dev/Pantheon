@@ -5,7 +5,7 @@
   "raizAssociada": "Guarda / Vigia",
   "isPadrao": false,
   "isEstigma": false,
-  "descricao": "Árvore de infância e formação para guardas e vigias iniciantes (48 nós): mantém a estrutura de 5 trilhas comuns (36 nós) + ★ Legado Familiar (6 nós) + ✦ Ensinamento Único (6 nós), com mecânicas exatas e habilidades iniciais baseadas nas regras oficiais.",
+  "descricao": "Árvore de infância e formação para guardas e vigias (48 nós): tronco comum com 5 trilhas e no máximo 1 Atributo desbloqueável (via escolha Exclusiva do Pilar 1), somado às trilhas exclusivas ★ Legado Familiar e ✦ Ensinamento Único com habilidades fortalecidas e +1 Atributo Escolhível.",
   "nos": [
     {
       "id": "gua_no_0",
@@ -240,34 +240,14 @@
     },
     {
       "id": "gua_1b_6",
-      "titulo": "+3 PE-F",
-      "tipoRecompensa": "habilidade",
-      "tipoRamificacao": "livre",
-      "limiteNosSecundarios": 1,
-      "custoPontos": 2,
-      "condicaoRequerida": "todas",
-      "requisitos": ["gua_1b_5"],
-      "_depth": 6,
-      "conteudo": {
-        "cat": "passivo",
-        "f": 0,
-        "m": 0,
-        "efTipo": "pef",
-        "efVal": 3,
-        "critMod": 0,
-        "descricao": ""
-      }
-    },
-    {
-      "id": "gua_1b_7",
       "titulo": "Parede de Madeira",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
       "custoPontos": 3,
       "condicaoRequerida": "todas",
-      "requisitos": ["gua_1b_6"],
-      "_depth": 7,
+      "requisitos": ["gua_1b_5"],
+      "_depth": 6,
       "conteudo": {
         "cat": "passivo",
         "f": 0,
@@ -276,6 +256,24 @@
         "efVal": 0,
         "critMod": 0,
         "descricao": "Ao empunhar Escudo Médio ou Pesado e obter apenas Defesa Parcial, o dano restante (após reduzir pela metade) diminui em +2 pontos adicionais."
+      }
+    },
+    {
+      "id": "gua_1b_7",
+      "titulo": "Muralha de Portão",
+      "tipoRecompensa": "atributo",
+      "tipoRamificacao": "livre",
+      "limiteNosSecundarios": 1,
+      "custoPontos": 3,
+      "condicaoRequerida": "todas",
+      "requisitos": ["gua_1b_6"],
+      "_depth": 7,
+      "opcoesAmbiguas": [
+        { "idOpcao": "a", "tipo": "atributo", "attr": "vigor", "val": 1, "efeito": "+1 VIG" },
+        { "idOpcao": "b", "tipo": "pericia", "periciaNome": "Defesa", "periciaVal": 2, "efeito": "+2 Defesa" }
+      ],
+      "conteudo": {
+        "descricao": "Resiliência da linha de frente (+1 VIG, ou +2 Defesa se já estiver no teto)."
       }
     },
 
@@ -377,20 +375,22 @@
     },
     {
       "id": "gua_2a_6",
-      "titulo": "Autoridade de Portão",
-      "tipoRecompensa": "atributo",
+      "titulo": "Olho de Abordagem",
+      "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
-      "custoPontos": 3,
+      "custoPontos": 2,
       "condicaoRequerida": "todas",
       "requisitos": ["gua_2a_5"],
       "_depth": 6,
-      "opcoesAmbiguas": [
-        { "idOpcao": "a", "tipo": "atributo", "attr": "autoridade", "val": 1, "efeito": "+1 AUT" },
-        { "idOpcao": "b", "tipo": "pericia", "periciaNome": "Investigação", "periciaVal": 2, "efeito": "+2 Investigação" }
-      ],
       "conteudo": {
-        "descricao": "Postura de comando treinada na guarita (+1 AUT, ou +2 Investigação se já estiver no teto)."
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "teste",
+        "efVal": 2,
+        "critMod": 0,
+        "descricao": "Recebe +2 em Intuição durante abordagens e interrogatórios para perceber se o interlocutor está mentindo ou escondendo nervosismo."
       }
     },
     {
@@ -491,11 +491,11 @@
     },
     {
       "id": "gua_2b_5",
-      "titulo": "+2 HP",
+      "titulo": "+3 PE-F",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
-      "custoPontos": 1,
+      "custoPontos": 2,
       "condicaoRequerida": "todas",
       "requisitos": ["gua_2b_4"],
       "_depth": 5,
@@ -503,28 +503,30 @@
         "cat": "passivo",
         "f": 0,
         "m": 0,
-        "efTipo": "hp",
-        "efVal": 2,
+        "efTipo": "pef",
+        "efVal": 3,
         "critMod": 0,
         "descricao": ""
       }
     },
     {
       "id": "gua_2b_6",
-      "titulo": "Vigor de Escolta",
-      "tipoRecompensa": "atributo",
+      "titulo": "+4 HP",
+      "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
-      "custoPontos": 3,
+      "custoPontos": 2,
       "condicaoRequerida": "todas",
       "requisitos": ["gua_2b_5"],
       "_depth": 6,
-      "opcoesAmbiguas": [
-        { "idOpcao": "a", "tipo": "atributo", "attr": "vigor", "val": 1, "efeito": "+1 VIG" },
-        { "idOpcao": "b", "tipo": "pericia", "periciaNome": "Tenacidade", "periciaVal": 2, "efeito": "+2 Tenacidade" }
-      ],
       "conteudo": {
-        "descricao": "Resistência para suportar turnos longos em pé (+1 VIG, ou +2 Tenacidade se já estiver no teto)."
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "hp",
+        "efVal": 4,
+        "critMod": 0,
+        "descricao": ""
       }
     },
     {
@@ -625,20 +627,22 @@
     },
     {
       "id": "gua_3_4",
-      "titulo": "Instinto de Ronda",
-      "tipoRecompensa": "atributo",
+      "titulo": "+3 PE-M",
+      "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
-      "custoPontos": 3,
+      "custoPontos": 2,
       "condicaoRequerida": "todas",
       "requisitos": ["gua_3_3"],
       "_depth": 4,
-      "opcoesAmbiguas": [
-        { "idOpcao": "a", "tipo": "atributo", "attr": "potencia", "val": 1, "efeito": "+1 POT" },
-        { "idOpcao": "b", "tipo": "pericia", "periciaNome": "Reflexo", "periciaVal": 2, "efeito": "+2 Reflexo" }
-      ],
       "conteudo": {
-        "descricao": "Firmeza para agir depressa em tumultos (+1 POT, ou +2 Reflexo se já estiver no teto)."
+        "cat": "passivo",
+        "f": 0,
+        "m": 0,
+        "efTipo": "pem",
+        "efVal": 3,
+        "critMod": 0,
+        "descricao": ""
       }
     },
     {
@@ -704,7 +708,7 @@
 
     {
       "id": "gua_leg_1",
-      "titulo": "+4 HP",
+      "titulo": "+6 HP",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
@@ -717,7 +721,7 @@
         "f": 0,
         "m": 0,
         "efTipo": "hp",
-        "efVal": 4,
+        "efVal": 6,
         "critMod": 0,
         "descricao": ""
       }
@@ -739,7 +743,7 @@
         "efTipo": "nenhum",
         "efVal": 0,
         "critMod": 0,
-        "descricao": "Quando você e pelo menos 1 aliado mantiverem Ocupação sobre o mesmo inimigo, a DT de Brecha para ele escapar da Ocupação aumenta em +2."
+        "descricao": "Quando você e aliados mantiverem Ocupação sobre um inimigo, a DT de Brecha para ele escapar aumenta em +3 e você recebe +3 em Defesa (em vez de +2) contra ele."
       }
     },
     {
@@ -772,14 +776,14 @@
         "f": 0,
         "m": 0,
         "efTipo": "teste",
-        "efVal": 1,
+        "efVal": 2,
         "critMod": 0,
-        "descricao": "Quando estiver adjacente (0–1,5m) a um aliado empunhando escudo, ambos somam +1 em testes de Defesa (Bloqueio) corpo a corpo."
+        "descricao": "Quando estiver adjacente (0–1,5m) a um aliado empunhando escudo ou arma defensiva, ambos somam +2 em testes de Defesa (Bloqueio) e ignoram o -5 de bloqueio rápido contra flechas."
       }
     },
     {
       "id": "gua_leg_5",
-      "titulo": "Quebrar Ritmo",
+      "titulo": "Contra-Golpe de Guarita",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
@@ -794,12 +798,12 @@
         "efTipo": "nenhum",
         "efVal": 0,
         "critMod": 0,
-        "descricao": "Reação Complexa ao obter uma Defesa Completa (anular 100% do dano): gasta 2 PE-F para impor -2 na próxima reação de Defesa ou Esquiva do atacante até o próximo turno."
+        "descricao": "Reação Complexa ao obter uma Defesa Completa com escudo ou arma defensiva: gasta 2 PE-F para desferir 1 ataque corpo a corpo de resposta imediato impondo -2 na reação do alvo."
       }
     },
     {
       "id": "gua_leg_6",
-      "titulo": "Sangue de Sentinela",
+      "titulo": "Herança da Guarnição",
       "tipoRecompensa": "atributo",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
@@ -807,18 +811,20 @@
       "condicaoRequerida": "legado",
       "requisitos": ["gua_leg_5"],
       "_depth": 6,
+      "atributoEscolhivel": true,
+      "valAtributoLivre": 1,
       "opcoesAmbiguas": [
-        { "idOpcao": "a", "tipo": "atributo", "attr": "potencia", "val": 1, "efeito": "+1 POT" },
+        { "idOpcao": "a", "tipo": "atributo_livre", "val": 1, "efeito": "+1 Atributo à Escolha" },
         { "idOpcao": "b", "tipo": "pericia", "periciaNome": "Defesa", "periciaVal": 2, "efeito": "+2 Defesa" }
       ],
       "conteudo": {
-        "descricao": "Legado marcial da guarda familiar (+1 POT, ou +2 Defesa se já estiver no teto)."
+        "descricao": "Legado completo da guarda familiar (+1 em qualquer Atributo abaixo do teto, ou +2 Defesa)."
       }
     },
 
     {
       "id": "gua_uni_1",
-      "titulo": "+4 SAN",
+      "titulo": "+5 SAN",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
@@ -831,7 +837,7 @@
         "f": 0,
         "m": 0,
         "efTipo": "san",
-        "efVal": 4,
+        "efVal": 5,
         "critMod": 0,
         "descricao": ""
       }
@@ -851,14 +857,14 @@
         "f": 0,
         "m": 0,
         "efTipo": "teste",
-        "efVal": 3,
+        "efVal": 4,
         "critMod": 0,
-        "descricao": "Acostumado a vigílias solitárias à noite, recebe +3 no teste de Ímpeto + Vigor (DT 13) para evitar [Cansado] após Sono Parcial (4–6h)."
+        "descricao": "Recebe +4 no teste de Ímpeto + Vigor (DT 13) contra [Cansado] após Sono Parcial (4–6h) e recupera +2 PE-F e +2 PE-M adicionais nesse descanso."
       }
     },
     {
       "id": "gua_uni_3",
-      "titulo": "+3 PE-M",
+      "titulo": "+4 PE-M",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
@@ -871,14 +877,14 @@
         "f": 0,
         "m": 0,
         "efTipo": "pem",
-        "efVal": 3,
+        "efVal": 4,
         "critMod": 0,
         "descricao": ""
       }
     },
     {
       "id": "gua_uni_4",
-      "titulo": "Lanterna no Escuro",
+      "titulo": "Olhar de Coruja no Escuro",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
@@ -891,34 +897,34 @@
         "f": 0,
         "m": 0,
         "efTipo": "teste",
-        "efVal": 2,
+        "efVal": 3,
         "critMod": 0,
-        "descricao": "Em ambientes com escuridão parcial ou névoa (sob penalidade de visibilidade ou usando tocha/lanterna), recebe +2 em testes de Encontrar em Alcance Curto."
+        "descricao": "Em locais escuros, neblina ou à noite, recebe +3 em testes de Encontrar e ignora penalidades leves de visibilidade em Alcance Curto e Médio."
       }
     },
     {
       "id": "gua_uni_5",
-      "titulo": "Passo de Ruela",
+      "titulo": "Emboscada de Beco",
       "tipoRecompensa": "habilidade",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
-      "custoPontos": 2,
+      "custoPontos": 3,
       "condicaoRequerida": "unico",
       "requisitos": ["gua_uni_4"],
       "_depth": 5,
       "conteudo": {
-        "cat": "passivo",
-        "f": 0,
+        "cat": "ativo",
+        "f": 2,
         "m": 0,
         "efTipo": "teste",
         "efVal": 2,
         "critMod": 0,
-        "descricao": "Em rondas noturnas urbanas, recebe +2 em Furtividade para vigiar suspeitos sem ser percebido antes de abordar."
+        "descricao": "Ao atacar um alvo [Desprevenido] ou sob Abertura (abaixo na Iniciativa no 1º turno), gasta 2 PE-F para ganhar +2 no acerto e aplicar [Atordoado] por 1 turno se o dano passar a RD (Vigor DT 14 evita)."
       }
     },
     {
       "id": "gua_uni_6",
-      "titulo": "Olhos de Coruja",
+      "titulo": "Segredo da Coruja",
       "tipoRecompensa": "atributo",
       "tipoRamificacao": "livre",
       "limiteNosSecundarios": 1,
@@ -926,12 +932,14 @@
       "condicaoRequerida": "unico",
       "requisitos": ["gua_uni_5"],
       "_depth": 6,
+      "atributoEscolhivel": true,
+      "valAtributoLivre": 1,
       "opcoesAmbiguas": [
-        { "idOpcao": "a", "tipo": "atributo", "attr": "percepcao", "val": 1, "efeito": "+1 PER" },
+        { "idOpcao": "a", "tipo": "atributo_livre", "val": 1, "efeito": "+1 Atributo à Escolha" },
         { "idOpcao": "b", "tipo": "pericia", "periciaNome": "Intuição", "periciaVal": 2, "efeito": "+2 Intuição" }
       ],
       "conteudo": {
-        "descricao": "Percepção apurada da escola noturna (+1 PER, ou +2 Intuição se já estiver no teto)."
+        "descricao": "Ensinamento completo da escola noturna (+1 em qualquer Atributo abaixo do teto, ou +2 Intuição)."
       }
     }
   ]
